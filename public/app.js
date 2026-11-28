@@ -41,7 +41,7 @@
   // Takt: Die Simulation läuft weiter, auch wenn gerade niemand spricht (AED alle 2 Minuten, Auskühlen …)
   const tickDue = () => scenario && startedAt && !debriefDone && nextEventAt != null && netSec() >= nextEventAt;
   setInterval(() => {
-    if (!tickDue() || busy) return;
+    if (!tickDue() || busy || queued) return;
     if (listening) {
       // nur unterbrechen, wenn gerade nichts erkannt wurde – onend schickt dann den Takt
       if (!$("textInput").value.trim() && recognition) { try { recognition.stop(); } catch {} }
@@ -450,7 +450,7 @@
       if (FATAL.includes(lastError)) { setStatus(errorText(lastError), true); return; }
       if (lastError && !["no-speech", "aborted"].includes(lastError)) setStatus(errorText(lastError), true);
       else setStatus("");
-      if (tickDue() && !busy) { turn({ tick: true }); return; }
+      if (tickDue() && !busy && !queued) { turn({ tick: true }); return; }
       if (!settings.handsfree || !scenario || busy || debriefDone || document.hidden) return;
       // Normales „nichts gesagt“ dauert einige Sekunden. Endet es sofort, ist die Erkennung gestört:
       // mit wachsender Pause neu versuchen und nach ein paar Fehlversuchen Freisprechen anhalten.
@@ -476,6 +476,7 @@
     setMicUi(false);
   }
   function stopAll() {
+    speechEpoch++;  // auch den Rest einer mehrteiligen Antwort nicht mehr vorlesen
     abortListening();
     stopClip();
     if ("speechSynthesis" in window) speechSynthesis.cancel();
@@ -512,9 +513,18 @@
   function beginBusy(text) { busy = true; busySince = Date.now(); setStatus(text); }
   function endBusy() { busyMs += Date.now() - busySince; busySince = null; busy = false; }
 
+  // Wer abschickt, während noch eine Antwort läuft (Anfrage oder Vorlesen), wird hinten angestellt statt verworfen –
+  // stopAll() beim Absenden beendet das Vorlesen, dann kommt der neue Satz sofort dran.
+  let running = Promise.resolve(), queued = 0;
+  function turn(args) {
+    const s = scenario;
+    queued++;
+    running = running.then(() => { queued--; if (scenario === s) return runTurn(args); });
+    return running;
+  }
   const send = (text) => turn({ text });
 
-  async function turn({ text = "", tick = false }) {
+  async function runTurn({ text = "", tick = false }) {
     if (!scenario || busy) return;
     startClock();
     userLog.push(tick ? { t: Math.round(netSec() * 10) / 10, text: "", tick: true } : { t: Math.round(netSec() * 10) / 10, text });
@@ -535,7 +545,7 @@
     } finally {
       endBusy();
     }
-    if (ok && settings.handsfree && scenario) startListening();
+    if (ok && settings.handsfree && scenario && !queued) startListening();
   }
 
   async function debrief() {
