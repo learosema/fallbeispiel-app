@@ -325,6 +325,8 @@
   function startListening({ byUser = false } = {}) {
     if (!SR) { setStatus("Spracherkennung wird von diesem Browser nicht unterstützt. Bitte tippen.", true); return; }
     if (listening || busy || document.hidden) return;
+    // Tippen hat Vorrang: solange das Eingabefeld aktiv ist, startet das Mikrofon nicht von selbst
+    if (!byUser && document.activeElement === $("textInput")) return;
     clearTimeout(restartTimer); restartTimer = null;
     if (byUser) quickEnds = 0;
     if ("speechSynthesis" in window && (speechSynthesis.speaking || speechSynthesis.pending)) { speechSynthesis.cancel(); lastSpokeAt = Date.now(); }
@@ -339,6 +341,7 @@
     rec.interimResults = true;
     rec.continuous = false;
     let finalText = "", lastError = "", recStartedAt = 0, silence = null;
+    let written = null; // was die Erkennung zuletzt ins Feld geschrieben hat – nur das wird automatisch abgeschickt
     listening = true; // schon jetzt, damit kein zweiter Start dazwischenkommt
     const noStart = setTimeout(() => { if (!recStartedAt && recognition === rec) { try { rec.abort(); } catch {} } }, 5000);
 
@@ -349,7 +352,8 @@
         const t = e.results[i][0].transcript;
         if (e.results[i].isFinal) finalText += t; else interim += t;
       }
-      $("textInput").value = (finalText + interim).trim();
+      written = (finalText + interim).trim();
+      $("textInput").value = written;
       // iOS meldet oft kein isFinal und hört nicht von selbst auf: nach kurzer Pause selbst beenden
       if (IOS) { clearTimeout(silence); silence = setTimeout(() => { try { rec.stop(); } catch {} }, 1500); }
     };
@@ -360,7 +364,13 @@
       recognition = null;
       listening = false;
       setMicUi(false);
-      const text = (finalText || $("textInput").value).trim();
+      const value = $("textInput").value.trim();
+      if (written !== null && value !== written) {
+        // Feld wurde von Hand geändert: nicht ungefragt abschicken, Freisprechen wartet aufs Absenden
+        setStatus("Text bearbeitet – zum Senden Enter drücken.");
+        return;
+      }
+      const text = (finalText.trim() || written || "").trim();
       if (text) { quickEnds = 0; $("textInput").value = ""; send(text); return; }
       if (FATAL.includes(lastError)) { setStatus(errorText(lastError), true); return; }
       if (lastError && !["no-speech", "aborted"].includes(lastError)) setStatus(errorText(lastError), true);
@@ -519,6 +529,14 @@
     settings.handsfree = e.target.checked; saveSettings();
     if (settings.handsfree && !busy) startListening({ byUser: true });
     else if (!settings.handsfree) clearTimeout(restartTimer);
+  });
+  // Tippen pausiert die Spracheingabe (der bisher erkannte Text bleibt zum Korrigieren stehen);
+  // Freisprechen geht weiter, sobald das Feld nicht mehr aktiv ist (Tastatur zu, aufs Mikro getippt).
+  const pauseForTyping = () => { if (listening || restartTimer) { abortListening(); setStatus(""); } };
+  $("textInput").addEventListener("focus", pauseForTyping);
+  $("textInput").addEventListener("input", pauseForTyping);
+  $("textInput").addEventListener("blur", () => {
+    if (settings.handsfree && scenario && !busy && !debriefDone && !$("textInput").value.trim()) scheduleListening(600);
   });
   $("inputBar").addEventListener("submit", (e) => {
     e.preventDefault();
