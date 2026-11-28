@@ -1,4 +1,4 @@
-const CACHE = "xabcde-v30";
+const CACHE = "xabcde-v31";
 // Clips heißen nach ihrem Inhalt (Hash) und ändern sich nie: eigener Cache, übersteht App-Updates
 const AUDIO_CACHE = "xabcde-audio";
 const ASSETS = ["./", "index.html", "info.html", "spicker.html", "loesungen.html", "training.html", "zusammenarbeit.html", "style.css", "app.js", "manifest.webmanifest", "icon.svg", "icon-192.png", "icon-512.png", "apple-touch-icon.png"];
