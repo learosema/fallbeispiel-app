@@ -265,6 +265,27 @@ Bitte nicht „wegoptimieren“ – im Zweifel nachfragen.
   - **Kühlen bei Verbrennungen:** nach DRK-Lehrbuch nur unter 5 % KOF und kurzzeitig (siehe „Allgemein“).
 - **Schlaganfall (Entwurf, gegenlesen):** Herr Brandt (72), Supermarkt, Symptombeginn 10:42 (Ehefrau weiß es genau).
   Früher Funk mit Verdacht Schlaganfall als kritische Schlüsselmaßnahme `within: 90`; BZ als Hypo-Ausschluss.
+- **Komplexe Fallbeispiele (Entwurf, gegenlesen, 01.12.2026):** eigene Gruppe mit Fällen, deren erster Eindruck
+  in die Irre führt. Titel, Teaser und Fall-ID verraten die Diagnose nicht. Maßstab (Lea): Die San muss die Diagnose
+  nicht kennen (steht nicht im San-Buch), sondern erkennen, dass es kein harmloser Fall ist, und nach ABCDE handeln.
+  Die Diagnose steht nur als „Hintergrund für Neugierige“ in der Auswertung; Hinweise darauf sind nie Pflicht.
+  - **Atemnot am Weihnachtsmarkt** (`k-atemnot`, Übungsfall aus dem San-Kurs, dahinter eine Lungenembolie): wirkt wie
+    eine Panikattacke, aber SpO2 89 % → B-Problem, Sauerstoff, nicht laufen lassen, Notarzt. Die
+    Hyperventilationsmaske lehnt der Kollege ab (`rueckatmung`, zählt nicht).
+  - **„Aua, mein Rücken“** (`k-ruecken`, dahinter eine Aortendissektion): Den reißenden, wandernden Schmerz hört nur,
+    wer nach dem Schmerz fragt (`schmerz_beschreiben`) → C-Problem mit Schockgefahr, absolute Ruhe, Notarzt.
+    „Blutdruck“ misst nur rechts; `rr_beidseits` zeigt die Differenz, ist aber keine Pflicht.
+  - **Gestürzter Motorradfahrer** (`k-motorrad`, dahinter ein Schlaganfall als Unfallursache): bewusstlos in Bauchlage,
+    Helm auf, Motor läuft. Absichern/Zündung aus → achsengerecht drehen (`drehen`, Zeuge hilft am Becken) → Helm zu
+    zweit ab (`helm_abnehmen`; „ich halte den Kopf“ gehört dazu und bindet nicht) → Atemwege, Atemkontrolle,
+    Seitenlage. Vorher lehnt der Fall Atemkontrolle, Atemwege und Seitenlage ab. Im D: rechts schlaff, Mundwinkel
+    hängt; „ohne zu bremsen umgekippt“ gehört in Funk und Übergabe. Offen (Lea): Schaufeltrage/Vakuummatratze vom Wagen
+    und eine zweite Streife als Verstärkung nachfordern.
+- **Ungünstige Lagerung (Lea, 01.12.2026, Entwurf):** Schocklage bei Atemnot (Asthma, Pyro-Asthma, Atemnot am
+  Weihnachtsmarkt), beim Schlaganfall (Schluckstörung) und bei Bewusstlosen mit normaler Atmung wird ausgeführt, der
+  Patient meldet sich aber sofort. Wer innerhalb von 30 s umlagert (Oberkörper hoch bzw. Seitenlage), hat nichts falsch
+  gemacht; sonst verschlechtert er sich (Warnzeichen „Ungünstige Lagerung korrigiert“, 20 s Reaktionszeit). Umsetzung
+  ohne Engine-Änderung: Flag `flach`, Ereignis `since: schocklage` mit `expect`.
 - **Sturz auf nasser Treppe:** Herr Petersen will nach Hause → Aufklärung (Kopfanprall unter Blutverdünner). Kennt
   man den Blutverdünner, willigt er sofort ein, sonst beim zweiten Anlauf.
 - **Bolus:** Husten kann im Einzelfall noch möglich sein – „zum Husten auffordern“ bleibt eine (nicht kritische)
@@ -316,7 +337,8 @@ INTENT_EMBEDDINGS=0 uv run pytest    # schnell, nur Regex
   falsch erkannte Sätze in `regressions.yaml` übernehmen.
 - **Bekannte Grenzfälle** (als `xfail` markiert): „Puls fühlt sich gut an“ (Befundsprache), „Können Sie das bitte
   halten“ (landet bei „nicht aufstehen“).
-- **Fachlich gegenlesen:** Schlaganfall-Fall (Befunde, Zeitziel 90 s, ob Symptombeginn in die 1. Minute gehört);
+- **Fachlich gegenlesen:** Komplexe Fallbeispiele (Befunde, Eskalation, Schlüsselmaßnahmen; Satz des Kollegen zur
+  Hyperventilationsmaske); Schlaganfall-Fall (Befunde, Zeitziel 90 s, ob Symptombeginn in die 1. Minute gehört);
   ab wann der Kollege in den `funk_early`-Fällen den Funk vorschlägt; Atembefunde (`atmung_beurteilen`) aller Fälle; Phase von Sauerstoffgabe und Kühlen
   (derzeit „ganzer Fall“); Decke bei „Verwirrte Person“ und „Pyro-Rauch“ (derzeit gefordert).
 - Erzählte Handlungen sagen immer „Patient …“, auch bei Patientinnen.

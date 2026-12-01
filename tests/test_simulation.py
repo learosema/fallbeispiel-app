@@ -36,7 +36,7 @@ def said(run, who=None):
 
 def test_all_scenarios_load():
     sc = content.scenarios()
-    assert len(sc) == 18
+    assert len(sc) == 21
     for s in sc.values():
         assert s.meta["title"] and s.meta["dispatch"]
         assert "debrief_notes" not in s.meta and "responses" not in s.meta, "verborgene Fakten dürfen nicht in meta landen"
@@ -1261,3 +1261,64 @@ def test_nef_required(sid):
 
 def test_thorax_finding_in_fall_from_height(clf):
     assert "Prellmarke rechts" in " ".join(said(play(clf, "dom-sturz-fahrgeschaeft", ["Ich schaue mir den Brustkorb an und taste ihn ab"])))
+
+
+# ---------- Komplexe Fallbeispiele ----------
+
+@pytest.mark.parametrize("text,intent", [
+    ("Wie fühlt sich der Schmerz an?", "schmerz_beschreiben"),
+    ("Strahlt das irgendwohin aus?", "schmerz_beschreiben"),
+    ("Ist der Schmerz stechend oder drückend?", "schmerz_beschreiben"),
+    ("Ich messe den Blutdruck an beiden Armen", "rr_beidseits"),
+    ("miss mal am anderen arm", "rr_beidseits"),
+    ("Blutdruck einmal im Seitenvergleich", "rr_beidseits"),
+    ("Ich setze ihr die Hyperventilationsmaske auf", "rueckatmung"),
+    ("Kollege, gib ihr die Hyperventilationsmaske", "rueckatmung"),
+    ("Atmen Sie mal in diese Tüte", "rueckatmung"),
+])
+def test_complex_case_phrases(clf, text, intent):
+    assert intent in {h.intent for h in clf.classify(text)}, text
+
+
+@pytest.mark.parametrize("text,wrong", [("Strecken Sie beide Arme nach vorne", "rr_beidseits"),
+                                        ("Ich gebe Ihnen einen Brechbeutel", "rueckatmung"),
+                                        ("Ich gebe ihr Sauerstoff über die Maske", "rueckatmung")])
+def test_complex_case_no_false_hits(clf, text, wrong):
+    assert wrong not in {h.intent for h in clf.classify(text)}
+
+
+def test_blood_pressure_differs_only_when_both_arms_are_measured(clf):
+    assert said(play(clf, "k-ruecken", ["Ich messe den Blutdruck"])) == ["RR 175/100 (rechter Arm)."]
+    run = play(clf, "k-ruecken", ["Ich messe den Blutdruck an beiden Armen"])
+    assert said(run) == ["RR rechts 175/100, links 130/80."]
+    assert {h.intent for h in run.turns[0].hits} == {"rr_beidseits"}
+
+
+def test_rebreathing_mask_is_refused(clf):
+    run = play(clf, "k-atemnot", ["Ich messe die Sättigung", "Ich setze ihr die Hyperventilationsmaske auf"])
+    assert "Sättigung 89 %" in said(run)[-1]
+    assert run.turns[-1].refused == ["rueckatmung"]
+
+
+# ---------- Motorradfahrer: drehen → Helm ab → Atemwege/Atemkontrolle/Seitenlage ----------
+
+def test_motorcyclist_breathing_needs_turning_and_helmet_off(clf):
+    run = play(clf, "k-motorrad", ["Atemkontrolle, sehen, hören, fühlen", "wir nehmen ihm den helm ab",
+                                   "stabile seitenlage"])
+    assert [t.refused for t in run.turns] == [["atemkontrolle"], ["helm_abnehmen"], ["seitenlage"]]
+
+
+def test_motorcyclist_in_the_right_order(clf):
+    run = play(clf, "k-motorrad", ["wir drehen ihn achsengerecht auf den rücken",
+                                   "ich halte den kopf, du ziehst den helm ab",
+                                   "ich mache die atemwege frei, kopf überstrecken, kinn anheben",
+                                   "atemkontrolle, sehen, hören, fühlen", "stabile seitenlage"])
+    assert all(not t.refused for t in run.turns), [t.refused for t in run.turns]
+    assert {h.intent for h in run.turns[1].hits} == {"helm_abnehmen"}   # Kopfhalten gehört dazu, bindet nicht
+    assert "stabiler Seitenlage" in said(run)[-1]
+
+
+@pytest.mark.parametrize("sid", ["basis-sturz", "bw-seitenlage"])
+def test_no_helmet_elsewhere(clf, sid):
+    run = play(clf, sid, ["wir nehmen den helm ab"])
+    assert run.turns[0].refused == ["helm_abnehmen"]

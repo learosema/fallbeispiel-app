@@ -50,12 +50,18 @@ responses:
         - Befund: Schnarchende Atmung.
     - say:
         - Befund: Normale Atmung, ca. 14 pro Minute, regelmäßig und kräftig.
+  schocklage:   # ungünstig – 30 s zum Korrigieren, sonst Warnzeichen (Lea, 01.12.2026; ENTWURF)
+    - say:
+        - Befund: (liegt flach auf dem Rücken, Beine erhöht)
+        - Befund: Nach ein paar Atemzügen fängt es leise an zu gurgeln.
+      set: {flach: true}
   seitenlage:
     - when: {atemkontrolle: false}
       say:
         - Kollege: Hast du die Atmung schon geprüft?
     - say:
         - Befund: Er liegt in stabiler Seitenlage, Kopf überstreckt, Mund tiefster Punkt. Speichel läuft ab.
+      set: {flach: false}
   puls:
     - Befund: Puls regelmäßig, kräftig tastbar, ca. 76.
   spo2:
@@ -106,6 +112,12 @@ responses:
         - Befund: Er schnarcht wieder.
 
 events:
+  - at: 30
+    since: schocklage
+    when: {flach: true}
+    say:
+      - Befund: Es gurgelt und schnarcht, Speichel sammelt sich im Mund. Die Atemwege sind in Gefahr.
+    expect: {any: [seitenlage], within: 20, label: "Ungünstige Lagerung korrigiert (Seitenlage)"}
   - at: 120
     when: {seitenlage: false}
     say:

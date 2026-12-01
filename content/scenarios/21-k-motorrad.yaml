@@ -1,0 +1,229 @@
+# ENTWURF – fachlich gegenlesen (Ablauf Drehen/Helmabnahme, Befunde, Eskalation, Schlüsselmaßnahmen)
+id: k-motorrad
+group: Komplexe Fallbeispiele
+letter: Helm
+title: Gestürzter Motorradfahrer
+teaser: Bauchlage, Helm auf, keine Reaktion
+dispatch: "Funkmeldung: Motorradkorso an der Zufahrt zum Veranstaltungsgelände, ein Fahrer ist gestürzt und rührt sich nicht."
+debrief_notes: >
+  Herr Lindner (ca. 60) liegt nach einem Sturz bei Schrittgeschwindigkeit bewusstlos in Bauchlage, Helm auf, der
+  Motor läuft noch. Zuerst Eigenschutz: Unfallstelle absichern, Zündung aus. In Bauchlage und mit Helm lässt sich die
+  Atmung nicht beurteilen: achsengerecht auf den Rücken drehen (Kopf, Schultern und Becken in einer Linie, Kopf mitführen), dann zu zweit den Helm abnehmen (eine
+  Person stabilisiert, die andere zieht). Erst dann Atemwege, Atemkontrolle, stabile Seitenlage, Wärmeerhalt.
+  Wer lange zögert, hört es im Helm röcheln.
+  Der Knackpunkt danach: Der Zeuge sagt, er sei „ganz langsam rübergezogen, ohne zu bremsen“. Und im D fällt auf, dass
+  der rechte Arm schlaff bleibt und der rechte Mundwinkel hängt, bei kaum äußeren Verletzungen. Die Diagnose musst du
+  als San nicht stellen – aber nicht alles mit dem Sturz erklären: Hergang (ohne Bremsen), Uhrzeit und die
+  Halbseitenzeichen gehören in Funkspruch und Übergabe.
+  Hintergrund für Neugierige: Wahrscheinlich hatte er während der Fahrt einen Schlaganfall und ist deshalb gestürzt.
+
+voices:
+  Umstehende: A German man in his fifties, native German speaker, a biker from the same motorcycle convoy, shaken but clear, speaks fast. Declarative sentences end with a clearly falling intonation.
+
+conscious: false
+breathing: normal
+trauma: true
+request: {required: [RTW, NEF]}
+state: {}
+
+responses:
+  lage_pruefen:
+    - when: {gefahr_beseitigen: false}
+      say:
+        - Befund: "Zufahrt zum Veranstaltungsgelände, der Korso staut sich, einzelne Motorräder fahren langsam vorbei. Ein Motorrad liegt am Bordstein, der Motor läuft noch. Daneben liegt ein Mann, etwa Anfang sechzig, auf dem Bauch im Grünstreifen, Integralhelm auf, Visier geschlossen. Ein anderer Fahrer kniet neben ihm."
+    - say:
+        - Befund: "Zufahrt zum Veranstaltungsgelände, die Stelle ist abgesichert, der Motor ist aus. Ein Mann, etwa Anfang sechzig, liegt auf dem Bauch im Grünstreifen, Integralhelm auf."
+  gefahr_beseitigen:
+    - Kollege: (dreht den Zündschlüssel um, der Motor geht aus)
+    - Umstehende: (stellt sich mit Warnweste an die Zufahrt und winkt die Motorräder vorbei)
+  platz_schaffen:
+    - Umstehende: (die anderen Fahrer schieben ihre Maschinen ein Stück weiter)
+  blutung_pruefen:
+    - Befund: Keine bedrohliche Blutung. Die Jeans ist am rechten Knie aufgerissen, eine Schürfwunde.
+  vorstellen:
+    - Befund: (keine Reaktion)
+  laut_ansprechen:
+    - Befund: Keine Reaktion auf lautes Ansprechen und Anfassen an der Schulter.
+  schmerzreiz:
+    - when: {helm_abnehmen: false}
+      say:
+        - Befund: Er stöhnt im Helm, die linke Hand zuckt. Die Augen kannst du durch das Visier nicht sehen.
+    - say:
+        - Befund: Er stöhnt und wehrt mit der linken Hand gezielt ab. Der rechte Arm bleibt schlaff liegen. Die Augen öffnet er nicht.
+  was_passiert:
+    - Umstehende: "Ich bin direkt hinter ihm gefahren. Der ist ganz langsam nach rechts rübergezogen, hat gar nicht gebremst, ist an den Bordstein und einfach umgekippt. Viel schneller als Schritt waren wir nicht."
+  mechanismus:
+    - Umstehende: Schrittgeschwindigkeit, vielleicht zehn. Er ist zur Seite gekippt und auf den Bauch gerollt. Mit dem Kopf ist er ins Gras.
+  symptombeginn:
+    - Umstehende: Gerade eben, vor fünf Minuten. Kurz nach zwei.
+  liegedauer:
+    - Umstehende: Fünf Minuten vielleicht. Ich hab mich nicht getraut, ihn umzudrehen.
+  drehen:
+    - say:
+        - Kollege: "(kniet an die Seite und holt den Zeugen ans Becken) Kopf, Schultern, Becken bleiben in einer Linie. Auf drei: eins, zwei, drei."
+        - Befund: Ihr dreht ihn achsengerecht in einem Zug auf den Rücken, der Kopf mit dem Helm wird dabei mitgeführt. Hinter dem Visier hört man ein leises Schnarchen.
+  helm_abnehmen:
+    - when: {drehen: false}
+      refused: true
+      say:
+        - Kollege: In Bauchlage kriegen wir den Helm nicht vernünftig ab. Erst drehen.
+    - say:
+        - Befund: Visier auf, Brille ab, Kinnriemen geöffnet. Eine Person stabilisiert Kopf und Nacken, die andere zieht den Helm vorsichtig erst über das Kinn, dann über den Hinterkopf ab. Der Kopf bleibt in der Mittelstellung.
+        - Befund: Ein Mann, etwa Anfang sechzig, Gesicht blass, kein Blut, er schnarcht leise.
+  atemwege_freimachen:
+    - when: {helm_abnehmen: false}
+      refused: true
+      say:
+        - Kollege: Mit Helm kommen wir nicht an Kopf und Kinn. Der muss erst ab.
+    - say:
+        - Befund: Er schnarcht, nach Überstrecken des Kopfes und Anheben des Kinns sind die Atemwege frei.
+  atemkontrolle:
+    - when: {drehen: false}
+      refused: true
+      say:
+        - Befund: In Bauchlage mit Helm kannst du weder sehen noch hören noch fühlen, ob er normal atmet. Der Rücken hebt sich leicht.
+    - when: {helm_abnehmen: false}
+      refused: true
+      say:
+        - Befund: Durch den Helm kannst du die Atmung nicht sicher beurteilen. Hinter dem Visier schnarcht es.
+    - when: {atemwege_freimachen: false}
+      say:
+        - Befund: Schnarchende Atmung.
+    - say:
+        - Befund: Normale Atmung, ca. 16 pro Minute.
+  atmung_beurteilen:
+    - when: {helm_abnehmen: false}
+      refused: true
+      say:
+        - Befund: Durch den Helm kannst du die Atmung nicht sicher beurteilen.
+    - say:
+        - Befund: Normale Atmung, ca. 16 pro Minute, regelmäßig.
+  seitenlage:
+    - when: {helm_abnehmen: false}
+      refused: true
+      say:
+        - Kollege: Mit Helm in die Seitenlage? Lass uns erst den Helm abnehmen.
+    - say:
+        - Befund: Er liegt in stabiler Seitenlage, Kopf überstreckt, Mund tiefster Punkt. Speichel läuft ab.
+      set: {flach: false}
+  schocklage:   # ungünstig – 30 s zum Korrigieren, sonst Warnzeichen (Lea, 01.12.2026; ENTWURF)
+    - say:
+        - Befund: (liegt flach auf dem Rücken, Beine erhöht)
+        - Befund: Nach ein paar Atemzügen fängt es leise an zu gurgeln.
+      set: {flach: true}
+  beruhigen:   # Sätze an den Zeugen – der Patient selbst ist bewusstlos
+    - Umstehende: (nickt) Hoffentlich wird der wieder.
+  hws_manuell:
+    - Kollege: (kniet sich hinter den Kopf und hält ihn mit beiden Händen ruhig)
+  absaugen:
+    - Kollege: (stellt die Absaugpumpe bereit)
+  puls:
+    - Befund: Puls kräftig, leicht unregelmäßig, ca. 88.
+  spo2:
+    - Befund: SpO2 95 %.
+  af_zaehlen:
+    - Befund: Atemfrequenz 16.
+  auskultation:
+    - Befund: Lunge beidseits belüftet, keine Nebengeräusche.
+  rr:
+    - Befund: RR 185/105.
+  rekap:
+    - Befund: Rekap unter 2 Sekunden.
+  hautfarbe:
+    - Befund: Haut blass, warm, trocken.
+  zyanose:
+    - Befund: Keine Zyanose.
+  thorax:
+    - Befund: Brustkorb hebt sich seitengleich, kein Knistern, keine Prellmarken.
+  trauma_check:
+    - Befund: Bauch weich, Becken stabil, Oberschenkel ohne Schwellung.
+  bz:
+    - Befund: BZ 112 mg/dl.
+  gcs:
+    - Befund: GCS 8 (Augen 1, verbal 2, motorisch 5). Rechts bewegt er sich auf Schmerzreiz kaum.
+  pupillen:
+    - Befund: Pupillen isokor, reagieren prompt auf Licht.
+  fast:
+    - Befund: Der rechte Mundwinkel hängt. Auf Schmerzreiz wehrt er links gezielt ab, der rechte Arm und das rechte Bein bleiben schlaff liegen.
+  dms:
+    - Befund: Rechter Arm und rechtes Bein schlaff, auf Schmerzreiz kaum Bewegung. Links gezielte Abwehr. Durchblutung an allen vier Gliedmaßen gut.
+  temperatur:
+    - Befund: Temperatur 36,5 °C.
+  frieren_fragen:
+    - Befund: (keine Reaktion)
+    - Umstehende: Der liegt auf dem kalten Gras, oder?
+  decke:
+    - Kollege: (legt eine Decke unter und deckt ihn mit der Rettungsdecke zu)
+  bodycheck:
+    - Befund: Schürfwunde am rechten Knie, sonst keine äußeren Verletzungen. Am Kopf und im Gesicht keine Prellmarken. Der Helm ist außen verkratzt, aber unbeschädigt.
+  wunde_versorgen:
+    - Kollege: (deckt die Schürfwunde am Knie mit einer Kompresse ab)
+  sample_allergie:
+    - Umstehende: Keine Ahnung. Ich kenn ihn nur vom Korso, das ist der Werner.
+  sample_medikamente:
+    - Umstehende: Der hat vorhin erzählt, er nimmt Tabletten fürs Herz. Wegen dem Herzstolpern.
+  sample_vorerkrankung:
+    - Umstehende: Herzstolpern, hat er gesagt. Mehr weiß ich nicht.
+  sample_mahlzeit:
+    - Umstehende: Wir hatten Mittag am Treffpunkt. Getrunken hat er nichts, der fährt nie mit Alkohol.
+  sample_risiko:
+    - Umstehende: Keine Ahnung. Er raucht.
+  sample:
+    - Umstehende: Das ist der Werner Lindner. Er hat was mit Herzstolpern und nimmt Tabletten dafür. Mehr weiß ich nicht.
+  alter_fragen:
+    - Umstehende: So Anfang sechzig, schätze ich.
+  reevaluation:
+    - when: {seitenlage: true}
+      say:
+        - Befund: Atmung normal, 16 pro Minute, Atemwege frei. Weiterhin keine Reaktion auf Ansprache, rechte Seite schlaff.
+    - say:
+        - Befund: Er schnarcht wieder.
+
+events:
+  - at: 60
+    when: {helm_abnehmen: false}
+    say:
+      - Befund: Hinter dem Visier hört man ein Röcheln.
+      - Umstehende: Der kriegt doch keine Luft da drin!
+    expect: {any: [drehen, helm_abnehmen], within: 30, label: "Gedreht und Helm abgenommen, um die Atmung beurteilen zu können"}
+  # ENTWURF Eskalation – Zeiten und Befunde fachlich gegenlesen
+  - at: 150
+    when: {helm_abnehmen: false}
+    say:
+      - Befund: Im Helm gurgelt es, er würgt. Er scheint zu erbrechen.
+  - at: 30
+    since: schocklage
+    when: {flach: true}
+    say:
+      - Befund: Es gurgelt und schnarcht, Speichel sammelt sich im Mund. Die Atemwege sind in Gefahr.
+    expect: {any: [seitenlage], within: 20, label: "Ungünstige Lagerung korrigiert (Seitenlage)"}
+  - at: 240
+    when: {seitenlage: false}
+    say:
+      - Befund: Er würgt und erbricht auf dem Rücken liegend, es gurgelt.
+
+alone:
+  - say:
+      - Umstehende: Hey! Ihr könnt doch nicht einfach weggehen!
+
+key_actions:
+  - label: Unfallstelle abgesichert, Zündung aus
+    any: [gefahr_beseitigen]
+    critical: true
+    before: [drehen, helm_abnehmen]
+  - label: Achsengerecht auf den Rücken gedreht
+    any: [drehen]
+    critical: true
+  - label: Helm zu zweit abgenommen
+    any: [helm_abnehmen]
+    critical: true
+    within: 90
+  - label: Stabile Seitenlage
+    any: [seitenlage]
+    critical: true
+  - label: Hergang erfragt (ohne Bremsen umgekippt)
+    phase: full
+    any: [was_passiert, mechanismus]
+  - label: BE-FAST bzw. Seitenvergleich der Bewegung (rechte Seite schlaff)
+    phase: full
+    any: [fast, dms]

@@ -1,0 +1,75 @@
+id: k-ruecken
+intro: >
+  Ein „Hexenschuss“, der keiner ist. Wer nur nach dem Ort fragt, hört „Rücken“. Wer nach dem Schmerz fragt, hört
+  schlagartig, reißend und wandernd. Blass und kaltschweißig, links schwächerer Puls: ein lebensbedrohliches
+  C-Problem, welche Krankheit genau, muss die San nicht wissen. Absolute Ruhe, keine Tablette, sofort Notarzt.
+steps:
+  - phase: Sicherheit und Lage
+  - say: Ist die Einsatzstelle sicher? Ich schaue mich kurz um.
+  - say: Ich schaue nach einer bedrohlichen Blutung.
+  - phase: Ansprechen
+  - say: Hallo, wir sind vom DRK. Was ist passiert?
+  - say: Wo tut es Ihnen weh?
+  - say: Wie fühlt sich der Schmerz an, und kam er plötzlich oder langsam?
+    why: Schlagartig, reißend, wandernd, „so was hatte ich noch nie“ – das ist kein Hexenschuss.
+  - say: Bitte bleiben Sie sitzen und stehen Sie nicht auf. Sie gehen jetzt nicht auf Ihren Posten.
+    why: Absolute Ruhe. Jede Anstrengung kann den Riss in der Schlagader vergrößern.
+  - phase: Früher Funkspruch
+  - say: RotkreuzHamburg von EVT1, kommen.
+    why: Vernichtungsschmerz plus blasse, kaltschweißige Haut – nicht bis zum Ende der 1. Minute warten.
+  - say: >
+      Wir haben hier einen Patienten, männlich, Ende fünfzig, wach, plötzlicher reißender Schmerz zwischen den
+      Schulterblättern, wandert in den Bauch, blass und kaltschweißig, Verdacht auf ein C-Problem, kein Hexenschuss, wir benötigen RTW
+      und NEF, kommen.
+  - say: EVT1 Ende.
+  - phase: Schnellcheck
+  - say: Bekommen Sie gut Luft? Tut das Atmen weh?
+  - say: Ich schaue auf die Lippenfarbe.
+  - say: Ich schaue mir die Haut an, fühle den Puls am Handgelenk und prüfe die Rekap.
+    why: Links ist der Puls schwächer als rechts – ein Hinweis, den man nur findet, wenn man vergleicht.
+  - say: Ist Ihnen kalt?
+  - say: Ich lege Ihnen eine Decke um.
+  - phase: Teambesprechung
+  - say: >
+      Kurz zusammengefasst: Patient männlich, Ende fünfzig. Plötzlicher reißender Rückenschmerz, wandert in den Bauch,
+      blass, kaltschweißig, links schwächerer Puls. Kein Hexenschuss, Verdacht auf ein C-Problem mit Schockgefahr. RTW und NEF sind
+      alarmiert. Siehst du das auch so?
+  - phase: A und B
+  - say: Die Atemwege sind frei.
+  - say: Ich zähle die Atemfrequenz.
+  - say: Ich messe die Sättigung.
+  - say: Ich höre die Lunge mit dem Stethoskop ab.
+  - phase: C
+  - say: Ich messe den Blutdruck an beiden Armen.
+    why: Nicht Pflicht. Der Puls war links schwächer, also lohnt der Vergleich – rechts 175 zu 100, links 130 zu 80. Gut für die Übergabe.
+  - phase: D
+  - say: Ich bestimme den GCS.
+  - say: Wie heißen Sie und wo sind wir gerade?
+  - say: Ich leuchte mit der Lampe in die Augen.
+  - say: Ich messe den Blutzucker, das piekst kurz.
+  - say: Können Sie einmal lächeln und beide Arme nach vorne strecken?
+  - phase: E
+  - say: Haben Sie Allergien?
+  - say: Nehmen Sie Medikamente?
+  - say: Haben Sie Vorerkrankungen?
+  - say: Wann haben Sie zuletzt etwas gegessen?
+  - say: Rauchen Sie? Gibt es Herz- oder Gefäßkrankheiten in der Familie?
+  - say: Ich untersuche Sie jetzt einmal von Kopf bis Fuß.
+    why: Der Rücken ist nicht druckschmerzhaft – bei einer Verspannung wäre er es.
+  - say: Spüren Sie, wo ich Sie berühre? Bewegen Sie mal die Füße.
+  - phase: Reevaluation und Betreuung bis zum Eintreffen
+  - say: Reevaluation. Ich messe noch einmal Puls und Blutdruck.
+  - wait: Rettungsdienst
+    meanwhile:
+      - Wir bleiben bei Ihnen. Eine Tablette gibt es jetzt nicht, das macht der Notarzt.
+      - Ich fühle noch einmal den Puls.
+      - Bitte bleiben Sie ganz ruhig sitzen, der Notarzt ist gleich da.
+      - Ich messe noch einmal den Blutdruck.
+  - phase: Übergabe
+  - say: Übergabe. Das ist Herr Mertens, 58 Jahre.
+  - say: Seit etwa einer Viertelstunde, beim Heben einer Kiste plötzlich reißender Schmerz zwischen den Schulterblättern, wandert in den Bauch.
+  - say: Blutdruck rechts 175 zu 100, links 130 zu 80, Puls 104, links schwächer, Haut blass und kaltschweißig, GCS 15.
+  - say: Linkes Bein kribbelt, Fuß links kühler. Bluthochdruck, nimmt Ramipril unregelmäßig, Raucher, Vater an der Hauptschlagader verstorben.
+  - say: Maßnahmen haben wir absolute Ruhe, sitzende Lagerung und Wärmeerhalt gemacht, keine Medikamente gegeben.
+  - say: Verdacht auf ein C-Problem mit Schockgefahr, kein Hexenschuss. Vielleicht etwas an der Hauptschlagader.
+  - say: Habt ihr noch Fragen?

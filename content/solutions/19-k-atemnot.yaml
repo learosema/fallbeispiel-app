@@ -1,0 +1,76 @@
+id: k-atemnot
+intro: >
+  Sieht aus wie eine Panikattacke, und die Freundin bestätigt das. Die Sättigung passt aber nicht: Bei reiner
+  Hyperventilation wäre sie gut. Welche Krankheit dahintersteckt, muss die San nicht wissen – es ist ein echtes
+  B-Problem. Aufrecht lagern, Sauerstoff, nicht laufen lassen, Notarzt.
+steps:
+  - phase: Sicherheit und Lage
+  - say: Ist die Einsatzstelle sicher? Ich schaue mich kurz um.
+  - say: Ich schaue nach einer bedrohlichen Blutung.
+  - phase: Ansprechen
+  - say: Hallo, wir sind vom DRK. Was ist passiert?
+    why: Die Freundin denkt an eine Panikattacke. Miriam selbst sagt, es ist anders als sonst – das ernst nehmen.
+  - say: Was haben Sie für Beschwerden?
+  - say: Wir lassen Sie aufrecht sitzen. Bitte bleiben Sie sitzen und stehen Sie nicht auf.
+    why: Nicht zum Sanitätszelt laufen lassen – Anstrengung belastet das Herz zusätzlich.
+  - phase: Schnellcheck
+  - say: Bekommen Sie gut Luft? Tut das Atmen weh?
+    why: Stechen beim Einatmen passt nicht zur Panikattacke.
+  - say: Ich schaue auf die Lippenfarbe.
+  - phase: Früher Funkspruch
+  - say: RotkreuzHamburg von EVT1, kommen.
+    why: Atemnot mit bläulichen Lippen ist zeitkritisch.
+  - say: >
+      Wir haben hier eine Patientin, weiblich, Mitte zwanzig, wach, ängstlich, plötzliche Atemnot, Schmerzen beim
+      Einatmen, Lippen bläulich, Verdacht auf ein B-Problem, keine typische Panikattacke, wir benötigen RTW und NEF, kommen.
+  - say: EVT1 Ende.
+  - phase: Weiter im Schnellcheck
+  - say: Ich schaue mir die Haut an, fühle den Puls am Handgelenk und prüfe die Rekap.
+  - say: Ist Ihnen kalt?
+  - say: Ich lege Ihnen eine Decke um.
+  - phase: Teambesprechung
+  - say: >
+      Kurz zusammengefasst: Patientin weiblich, Mitte zwanzig, wach, ängstlich. Plötzliche Atemnot, Stechen beim
+      Einatmen, Puls schnell, Lippen bläulich. Sieht nach Panikattacke aus, passt aber nicht ganz.
+      Verdacht auf ein B-Problem. RTW und NEF sind alarmiert. Siehst du das auch so?
+  - phase: A und B
+  - say: Die Atemwege sind frei.
+  - say: Ich messe die Sättigung.
+    why: 89 Prozent. Bei reiner Hyperventilation wäre die Sättigung gut – hier fehlt wirklich Sauerstoff. Jetzt keine Hyperventilationsmaske.
+  - say: Kollege, bitte Sauerstoff über die Maske.
+  - say: Ich zähle die Atemfrequenz.
+  - say: Ich höre die Lunge mit dem Stethoskop ab.
+  - phase: C
+  - say: Ich messe den Blutdruck.
+  - say: Ich schaue mir die Halsvenen an.
+  - phase: D
+  - say: Ich bestimme den GCS.
+  - say: Wie heißen Sie und wo sind wir gerade?
+  - say: Ich leuchte mit der Lampe in die Augen.
+  - say: Ich messe den Blutzucker, das piekst kurz.
+  - say: Können Sie einmal lächeln und beide Arme nach vorne strecken?
+  - phase: E
+  - say: Haben Sie Allergien?
+  - say: Nehmen Sie Medikamente, zum Beispiel die Pille?
+  - say: Haben Sie Vorerkrankungen?
+  - say: Wann haben Sie zuletzt etwas gegessen?
+  - say: Rauchen Sie? Waren Sie in letzter Zeit lange unterwegs, im Flugzeug oder im Auto?
+    why: Nicht Pflicht, aber wertvoll für den Rettungsdienst – Pille, Rauchen und langes Sitzen machen Blutgerinnsel wahrscheinlicher.
+  - say: Ich untersuche Sie jetzt einmal von Kopf bis Fuß, auch die Beine.
+    why: Die geschwollene, warme Wade gehört in die Übergabe.
+  - phase: Reevaluation und Betreuung bis zum Eintreffen
+  - say: Reevaluation. Ich messe noch einmal Atemfrequenz und Sättigung.
+  - wait: Rettungsdienst
+    meanwhile:
+      - Sie machen das gut. Atmen Sie ruhig in die Maske, wir bleiben bei Ihnen.
+      - Ich messe noch einmal die Sättigung.
+      - Der Notarzt ist gleich da. Bitte bleiben Sie sitzen.
+      - Ich fühle noch einmal den Puls.
+  - phase: Übergabe
+  - say: Übergabe. Das ist Miriam Koch, 26 Jahre.
+  - say: Seit etwa zehn Minuten plötzlich Atemnot, Herzrasen und Stechen rechts beim Einatmen, Kribbeln in den Händen.
+  - say: Atemfrequenz 28, Sättigung 89 Prozent, unter Sauerstoff 93 Prozent, Puls 124, Blutdruck 105 zu 70, GCS 15.
+  - say: Linke Wade seit gestern geschwollen und warm. Nimmt die Pille, raucht, vor drei Tagen zwölf Stunden Flug, sonst Panikattacken bekannt.
+  - say: Maßnahmen haben wir sitzende Lagerung, Sauerstoff, Wärmeerhalt gemacht, sie ist nicht gelaufen.
+  - say: Verdacht auf ein B-Problem, eher keine Panikattacke, weil die Sättigung so niedrig ist.
+  - say: Habt ihr noch Fragen?
