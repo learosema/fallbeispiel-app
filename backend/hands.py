@@ -20,7 +20,9 @@ from .content import Intent, Line, Variant, team_names
 # Der Kollege hat einen Namen (voices.yaml) – „Lukas, hol die Decke“ ist wie „Kollege, hol die Decke“
 _NAME = re.escape(team_names().get("Kollege", "kollege").lower())
 
-ME, COLLEAGUE, BYSTANDERS = "ich", "kollege", "umstehende"
+ME, COLLEAGUE, BYSTANDERS, THIRD = "ich", "kollege", "umstehende", "tim"
+# Tim (Ersthelfer) ist nur in Fällen mit `team: 3` dabei; angesprochen wird er mit Namen („Tim, hol …“)
+_THIRD = re.compile(r"^\W*((hey|hallo|bitte|und) )*tim\b")
 KOPF = "kopf"  # Zustand: wer hält die HWS (ME / COLLEAGUE / False)
 SHIELD = "sichtschutz"  # Zustand: wer hält den Sichtschutz (ME / COLLEAGUE / BYSTANDERS / False)
 
@@ -61,12 +63,18 @@ def actors(text: str) -> list[tuple[int, int, str | None]]:
     spans.append((last, len(text)))
     out: list[tuple[int, int, str | None]] = []
     carry: str | None = None   # zuletzt ausdrücklich Genannter gilt weiter
+    addressed: str | None = None  # „Tim, hol …“: die Anrede gilt für „du“/Imperativ der folgenden Teilsätze
     for a, b in spans:
         seg = text[a:b].strip()
         if not seg:
             continue
-        if _VOCATIVE.match(seg):
-            who: str | None = COLLEAGUE
+        if _THIRD.match(seg):
+            who: str | None = THIRD
+            addressed = THIRD
+        elif addressed == THIRD and not _EXPLICIT_COLLEAGUE.search(seg) and (_COLLEAGUE.search(seg) or _IMPERATIVE.match(seg)):
+            who = THIRD
+        elif _VOCATIVE.match(seg):
+            who = COLLEAGUE
         elif _HAND_ME.search(seg):
             who = ME
         elif _COLLEAGUE.search(seg) or _IMPERATIVE.match(seg):
@@ -102,6 +110,8 @@ def bound(state: dict[str, Any], who: str) -> str | None:
     """Woran ist `who` gerade gebunden? KOPF (HWS halten), "hlw" (drückt), SHIELD (Sichtschutz) oder None."""
     if state.get("uebergeben") or state.get("verstorben"):
         return None
+    if who == THIRD and state.get("tim_weg"):
+        return "weg"
     if state.get(KOPF) == who:
         return KOPF
     if state.get("hlw") and drueckt(state) == who:
@@ -117,16 +127,22 @@ BUSY_COLLEAGUE = {KOPF: Line("Kollege", "Geht nicht, ich bin gerade am Kopf."),
 BUSY_ME = {KOPF: Line("Kollege", "Du hältst gerade den Kopf."),
            "hlw": Line("Kollege", "Du drückst gerade."),
            SHIELD: Line("Kollege", "Du hältst gerade den Sichtschutz.")}
+BUSY_THIRD = {KOPF: Line("Tim", "Ich halte doch gerade den Kopf."),
+              "weg": Line("Kollege", "Tim ist noch am Wagen."),
+              SHIELD: Line("Tim", "Ich halte gerade den Sichtschutz."),
+              "fehlt": Line("Kollege", "Tim ist heute nicht dabei, wir sind zu zweit.")}
 SHIELD_UP = {COLLEAGUE: Line("Kollege", "(hält die Rettungsdecke als Sichtschutz hoch)"),
              ME: Line("Befund", "(Du hältst die Rettungsdecke als Sichtschutz hoch.)")}
 SHIELD_ALREADY = {COLLEAGUE: Line("Kollege", "Ich halte den Sichtschutz schon."),
                   ME: Line("Kollege", "Du hältst den Sichtschutz doch schon.")}
 SHIELD_HANDED = Line("Befund", "(Die Umstehenden übernehmen den Sichtschutz, eure Hände sind frei.)")
 ALREADY = {COLLEAGUE: Line("Kollege", "Ich halte den Kopf schon."),
-           ME: Line("Kollege", "Du hältst den Kopf doch schon.")}
+           ME: Line("Kollege", "Du hältst den Kopf doch schon."),
+           THIRD: Line("Tim", "Ich halte den Kopf doch schon.")}
 SWAP_NOOP = {COLLEAGUE: Line("Kollege", "Ich drücke doch schon."), ME: Line("Kollege", "Du drückst doch schon.")}
 TAKE_OVER = {ME: Line("Befund", f"(Du übernimmst den Kopf, {team_names().get('Kollege', 'der Kollege')} hat die Hände frei.)"),
-             COLLEAGUE: Line("Kollege", "(übernimmt den Kopf, du hast die Hände frei)")}
+             COLLEAGUE: Line("Kollege", "(übernimmt den Kopf, du hast die Hände frei)"),
+             THIRD: Line("Tim", "(übernimmt den Kopf)")}
 
 
 def shield_actor(text: str) -> str | None:
@@ -152,8 +168,18 @@ def swap_target(text: str) -> str | None:
     return None
 
 
-def assign(iid: str, actor: str | None, state: dict[str, Any]) -> tuple[str, Line | None]:
+def assign(iid: str, actor: str | None, state: dict[str, Any], team: int = 2) -> tuple[str, Line | None]:
     """Wer führt den Handgriff aus? (wer, Ablehnung oder None) – bei einer Ablehnung zählt die Maßnahme nicht."""
+    if actor == THIRD:
+        # Tim macht nur, was man ihm ausdrücklich sagt – drücken und Helferwechsel bleiben bei euch beiden
+        if team < 3:
+            return THIRD, BUSY_THIRD["fehlt"]
+        bt = bound(state, THIRD)
+        if bt and not (iid == "hws_manuell" and bt == KOPF):
+            return THIRD, BUSY_THIRD[bt]
+        if iid not in ("hlw", "helferwechsel"):
+            return THIRD, None
+        actor = None
     bk, bu = bound(state, COLLEAGUE), bound(state, ME)
     if iid == "hws_manuell":
         holder = state.get(KOPF) or None
@@ -224,6 +250,18 @@ def is_narration(line: Line) -> bool:
     """„Kollege: (legt die Decke um)“ – erzählt, was der Kollege tut."""
     t = line.text.strip()
     return line.who == "Kollege" and t.startswith("(") and t.endswith(")")
+
+
+def by_third(v: Variant, it: Intent, state: dict[str, Any]) -> Variant:
+    """Tim macht es: die Erzählung des Kollegen wird Tims Erzählung; ohne Erzählung die `self`-Antwort, auf Tim umgeschrieben."""
+    say = [Line("Tim", l.text) if is_narration(l) else l for l in v.say]
+    if not any(l.who == "Tim" for l in say) and it.self_say and not v.refused:
+        from .engine import pick  # Zirkelimport vermeiden
+        alt = pick(it.self_say, state)
+        own_say = list(alt.say) if alt else []
+        say = [Line("Befund", l.text.replace("Du ", "Tim ").replace("du ", "Tim ")) for l in own_say] + \
+              [l for l in say if not is_narration(l)]
+    return Variant(say, v.when, v.set, v.refused)
 
 
 def own(v: Variant, it: Intent, state: dict[str, Any]) -> Variant:

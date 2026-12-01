@@ -849,7 +849,7 @@ trauma_check:
     - \btaste? (\w+ ){0,3}ab\b      # „ich taste sie ab“
     - abtast
     - \bbauch\b|abdomen
-    - becken
+    - (?<!ans )(?<!am )becken   # „Tim, du gehst ans Becken“ (beim Drehen) ist kein Trauma-Check
     - oberschenkel
     - innere blutung
   examples:
@@ -1388,6 +1388,33 @@ helm_abnehmen:  # zu zweit: einer stabilisiert, einer zieht (EH-Wissen, Motorrad
     - refused: true
       say:
         - Kollege: Welchen Helm? Hier trägt niemand einen.
+
+vakuummatratze_holen:  # Material vom Wagen – wer geht, ist ca. 2 min weg (Motorradfall, Lea 01.12.2026)
+  label: Schaufeltrage und Vakuummatratze geholt
+  overrides: [immobilisieren]
+  patterns:
+    - (hol|holen|hole|bring|bringen|besorg|besorgen)\w* (\w+ ){0,6}(vakuum\w*|schaufeltrage)
+    - (vakuum\w*|schaufeltrage) (\w+ ){0,6}(holen|vom wagen|aus dem wagen|bringen|besorgen)
+  examples:
+    - Tim, hol bitte Schaufeltrage und Vakuummatratze vom Wagen
+  default:
+    - refused: true
+      say:
+        - Kollege: Vakuummatratze? Die brauchen wir hier nicht.
+
+umlagern:  # mit der Schaufeltrage auf die Vakuummatratze (Motorradfall, ENTWURF)
+  label: Auf die Vakuummatratze umgelagert
+  overrides: [immobilisieren]
+  patterns:
+    - (auf|in) die vakuummatratze (\w+ ){0,3}(lagern|legen|heben|umlagern|bringen)?
+    - umlagern|umbetten
+    - schaufeltrage (\w+ ){0,3}(unterschieben|drunter|ansetzen|anlegen|teilen)
+  examples:
+    - Wir lagern ihn mit der Schaufeltrage auf die Vakuummatratze um
+  default:
+    - refused: true
+      say:
+        - Kollege: Umlagern? Lass ihn erst mal, wie er ist.
 
 seitenlage:
   label: Stabile Seitenlage

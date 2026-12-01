@@ -88,8 +88,8 @@
   }
 
   // Antwort der Simulation: eine Zeile pro Sprecher (Patient, Kollege, Umstehende, Befund, Leitstelle, AED, Rettungsdienst)
-  const WHO_CLASS = { Patient: "them", Kollege: "them kollege", Umstehende: "them", Befund: "sys befund", Leitstelle: "them funk", AED: "them funk", Rettungsdienst: "them kollege" };
-  const PITCH = { Patient: 1, Kollege: 0.8, Umstehende: 1.2, Befund: 0.9, Leitstelle: 0.65, AED: 0.6, Rettungsdienst: 0.85 };
+  const WHO_CLASS = { Patient: "them", Kollege: "them kollege", Tim: "them kollege", Umstehende: "them", Befund: "sys befund", Leitstelle: "them funk", AED: "them funk", Rettungsdienst: "them kollege" };
+  const PITCH = { Patient: 1, Kollege: 0.8, Tim: 0.9, Umstehende: 1.2, Befund: 0.9, Leitstelle: 0.65, AED: 0.6, Rettungsdienst: 0.85 };
   function addReply(segs) {
     for (const seg of segs) {
       const li = document.createElement("li");
@@ -197,9 +197,10 @@
     $("handsfree").checked = settings.handsfree;
     keepAwake();
     const dispatch = s.dispatch.replace(/^Einsatzmeldung:\s*/, "Einsatzmeldung: ");
+    const team = s.team === 3 ? "deinem Kollegen Lukas und Tim (Ersthelfer)" : "deinem Kollegen Lukas";
     const intro = mode === "minute"
-      ? `Du triffst mit deinem Kollegen Lukas ein (Funkrufname ${settings.callsign}, Leitstelle ${settings.dispatcher}). Übe die 1. Minute nach SANmemo bis zum Funkspruch.`
-      : "Du triffst mit deinem Kollegen Lukas ein. Beginne mit der 1. Minute, danach geht der Einsatz weiter.";
+      ? `Du triffst mit ${team} ein (Funkrufname ${settings.callsign}, Leitstelle ${settings.dispatcher}). Übe die 1. Minute nach SANmemo bis zum Funkspruch.`
+      : `Du triffst mit ${team} ein. Beginne mit der 1. Minute, danach geht der Einsatz weiter.`;
     addMsg(dispatch, "sys");
     addMsg(intro, "sys");
     // nacheinander vorlesen (speak() bricht laufende Ausgaben ab, deshalb abwarten)

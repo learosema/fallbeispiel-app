@@ -587,7 +587,7 @@ def replay(scenario: Scenario, mode: str, settings: Settings, log: list[dict[str
                 if (it.hands or h.intent == "helferwechsel") and not state.get("verstorben"):
                     actor = (hands.swap_target(nt) if h.intent == "helferwechsel"
                              else hands.shield_actor(nt) if h.intent == "abschirmen" else hands.actor_at(spans, h.pos))
-                    who, busy = hands.assign(h.intent, actor, state)
+                    who, busy = hands.assign(h.intent, actor, state, scenario.team)
                     if busy is not None:
                         # gebunden (HWS halten, drücken): nicht ausgeführt, zählt nicht als erledigt
                         refused |= {h.intent, *it.implies}
@@ -605,6 +605,8 @@ def replay(scenario: Scenario, mode: str, settings: Settings, log: list[dict[str
                         continue
                     if who == hands.ME:
                         v = hands.own(v, it, state)
+                    elif who == hands.THIRD:
+                        v = hands.by_third(v, it, state)
                 if v is None:
                     unhandled.append(h.intent)
                     lines.append(UNHANDLED)

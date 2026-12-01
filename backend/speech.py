@@ -158,6 +158,8 @@ def clip(scenario_id: str | None, line: Line) -> Clip | None:
 UI_LINES = [
     Line("Befund", f"Du triffst mit deinem Kollegen {content.display_name('Kollege')} ein. Übe die 1. Minute nach SANmemo bis zum Funkspruch."),
     Line("Befund", f"Du triffst mit deinem Kollegen {content.display_name('Kollege')} ein. Beginne mit der 1. Minute, danach geht der Einsatz weiter."),
+] + [Line("Befund", f"Du triffst mit deinem Kollegen {content.display_name('Kollege')} und Tim (Ersthelfer) ein. {rest}")
+     for rest in ("Übe die 1. Minute nach SANmemo bis zum Funkspruch.", "Beginne mit der 1. Minute, danach geht der Einsatz weiter.")
 ] + [Line("Befund", f"Algorithmus {v}.") for v in ("Erfüllt", "Teilweise erfüllt", "Nicht erfüllt")]
 
 

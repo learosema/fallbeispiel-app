@@ -12,7 +12,7 @@ import re
 from .content import algorithm, display_name, intents
 from .classifier import normalize
 from .engine import REACTION, Run, applies, compact, resolved
-from .hands import BYSTANDERS, COLLEAGUE, ME
+from .hands import BYSTANDERS, COLLEAGUE, ME, THIRD
 
 OK, PARTIAL, MISSING, NA = "✅", "⚠️", "❌", "–"
 
@@ -42,7 +42,7 @@ def _quote(turn_idx: int, run: Run) -> str:
     return text if len(text) <= 90 else text[:87] + "…"
 
 
-WHO = {ME: "du", COLLEAGUE: display_name("Kollege"), BYSTANDERS: "Umstehende"}
+WHO = {ME: "du", COLLEAGUE: display_name("Kollege"), BYSTANDERS: "Umstehende", THIRD: "Tim"}
 # Kein Muss, aber ein Plus – steht unter „Gut gemacht“, wenn es gemacht wurde (Rückmeldung Lea, 30.11.2026)
 BONUS = {"abschirmen": "Sichtschutz vor Schaulustigen"}
 

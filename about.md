@@ -281,6 +281,12 @@ Bitte nicht „wegoptimieren“ – im Zweifel nachfragen.
     Seitenlage. Vorher lehnt der Fall Atemkontrolle, Atemwege und Seitenlage ab. Im D: rechts schlaff, Mundwinkel
     hängt; „ohne zu bremsen umgekippt“ gehört in Funk und Übergabe. Offen (Lea): Schaufeltrage/Vakuummatratze vom Wagen
     und eine zweite Streife als Verstärkung nachfordern.
+- **Trupp mit Namen (Lea, 01./02.12.2026):** Der Kollege heißt **Lukas** (fester Name in `voices.yaml`, damit die
+  Clips passen; intern bleibt die Rolle `Kollege`). „Lukas, …“ wirkt wie „Kollege, …“, andere Namen vorn bleiben
+  Umstehende. In Fällen mit `team: 3` ist **Tim** (Ersthelfer) dabei: „Tim, …“ (die Anrede gilt auch für die folgenden
+  Teilsätze), er kann den Kopf halten (dann gebunden), holt Material vom Wagen (`tim_weg`, ca. 2 min) und macht keine
+  HLW. Ohne `team: 3`: „Tim ist heute nicht dabei“. Motorradfall: Tim am Becken beim Drehen, holt Schaufeltrage und
+  Vakuummatratze, dann zu dritt in Seitenlage auf die Vakuummatratze (`vakuummatratze_holen`, `umlagern`, Entwurf).
 - **Ungünstige Lagerung (Lea, 01.12.2026, Entwurf):** Schocklage bei Atemnot (Asthma, Pyro-Asthma, Atemnot am
   Weihnachtsmarkt), beim Schlaganfall (Schluckstörung) und bei Bewusstlosen mit normaler Atmung wird ausgeführt, der
   Patient meldet sich aber sofort. Wer innerhalb von 30 s umlagert (Oberkörper hoch bzw. Seitenlage), hat nichts falsch

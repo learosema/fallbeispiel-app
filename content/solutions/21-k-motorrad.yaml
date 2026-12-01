@@ -15,7 +15,7 @@ steps:
   - say: Hallo, wir sind vom DRK. Was ist passiert?
     why: Der Zeuge hat alles gesehen – schon hier fällt „ohne zu bremsen“.
   - phase: Drehen und Helm ab
-  - say: Wir drehen ihn achsengerecht auf den Rücken, ich führe den Kopf mit. Sie helfen bitte am Becken.
+  - say: Wir drehen ihn achsengerecht auf den Rücken, ich führe den Kopf mit. Tim, du gehst ans Becken.
     why: In Bauchlage mit Helm kannst du weder Atemwege freimachen noch die Atmung kontrollieren.
   - say: Ich halte den Kopf, du öffnest Visier und Kinnriemen, dann ziehst du den Helm vorsichtig ab.
     why: Immer zu zweit – eine Person stabilisiert Kopf und Nacken, die andere zieht den Helm, erst über das Kinn, dann über den Hinterkopf.
@@ -24,6 +24,8 @@ steps:
   - say: Atemkontrolle, sehen, hören, fühlen, zehn Sekunden.
   - say: Atmung normal. Ich bringe ihn in die stabile Seitenlage.
   - say: Kollege, mach bitte die Absaugpumpe bereit.
+  - say: Tim, hol bitte Schaufeltrage und Vakuummatratze vom Wagen.
+    why: Zu dritt kann einer gehen, ohne dass der Patient allein ist. Bis er zurück ist, dauert es etwa zwei Minuten.
   - say: Wir decken ihn mit der Rettungsdecke zu und legen eine Decke unter.
   - phase: Funkspruch
   - say: RotkreuzHamburg von EVT1, kommen.
@@ -57,6 +59,13 @@ steps:
   - say: Wissen Sie, wann er zuletzt etwas gegessen hat?
   - say: Raucht er, trinkt er Alkohol?
   - say: Ich untersuche ihn jetzt einmal von Kopf bis Fuß.
+  - phase: Umlagern
+  - wait: "Tim: (kommt"
+    meanwhile:
+      - Ich kontrolliere noch einmal die Atmung.
+      - Ich fühle noch einmal den Puls.
+  - say: Wir lagern ihn mit der Schaufeltrage auf die Vakuummatratze um, in Seitenlage.
+    why: Lukas hält den Kopf, du und Tim schiebt die Schaufeltrage unter. In der Matratze bleibt er in Seitenlage und ist für den Transport fixiert.
   - phase: Reevaluation und Betreuung bis zum Eintreffen
   - say: Reevaluation. Ich kontrolliere die Atmung noch einmal.
   - wait: Rettungsdienst
@@ -73,6 +82,6 @@ steps:
   - say: Atmung normal mit 16 pro Minute, Sättigung 95 Prozent, Puls 88 leicht unregelmäßig.
   - say: Blutdruck 185 zu 105, Blutzucker 112.
   - say: Schürfwunde am rechten Knie, sonst keine äußeren Verletzungen. Nimmt Tabletten wegen Herzstolpern, sonst nichts bekannt.
-  - say: Maßnahmen haben wir stabile Seitenlage, Absaugbereitschaft und Wärmeerhalt gemacht.
+  - say: Maßnahmen haben wir stabile Seitenlage, Absaugbereitschaft und Wärmeerhalt gemacht, er liegt in Seitenlage auf der Vakuummatratze.
   - say: Verdacht auf ein D-Problem, die Halbseitenzeichen passen nicht zum leichten Sturz.
   - say: Habt ihr noch Fragen?

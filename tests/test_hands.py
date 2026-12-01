@@ -214,3 +214,45 @@ def test_colleague_by_name(text):
 
 def test_other_names_are_still_bystanders():
     assert hands.actors("Uwe, holen Sie bitte die Decke")[-1][2] != hands.COLLEAGUE
+
+
+# ---------- Tim: dritte Person, nur in Fällen mit `team: 3` ----------
+
+def play3(sid, lines):
+    clf = IntentClassifier(use_embeddings=False)
+    log = [{"t": 8 * (i + 1), "text": t} for i, t in enumerate(lines)]
+    return engine.replay(content.scenarios()[sid], "full", engine.Settings(), log, clf)
+
+
+def test_tim_is_addressed_by_name():
+    assert hands.actors("tim, hol bitte die decke")[-1][2] == hands.THIRD
+
+
+def test_tim_only_where_the_case_has_him():
+    run = play3("basis-sturz", ["Tim, übernimm bitte den Kopf"])
+    assert run.turns[0].refused == ["hws_manuell"]
+    assert any("nicht dabei" in l.text for l in run.turns[0].lines)
+
+
+def test_tim_holds_the_head_and_is_bound():
+    run = play3("k-motorrad", ["Tim, übernimm bitte den Kopf", "Tim, leg ihm bitte eine Decke drüber"])
+    assert run.turns[0].by == {"hws_manuell": hands.THIRD}
+    assert run.turns[1].refused == ["decke"]
+
+
+def test_tim_narrates_what_he_does():
+    run = play3("k-motorrad", ["Tim, leg ihm bitte eine Decke drüber"])
+    assert run.turns[0].by == {"decke": hands.THIRD}
+    assert [l.who for l in run.turns[0].lines] == ["Tim"]
+
+
+def test_tim_fetches_the_vacuum_mattress_and_comes_back():
+    run = play3("k-motorrad", ["Tim, hol bitte Schaufeltrage und Vakuummatratze vom Wagen", "Tim, leg ihm bitte eine Decke drüber"])
+    assert run.turns[1].refused == ["decke"]            # Tim ist am Wagen
+    log = [{"t": 8, "text": "Tim, hol bitte Schaufeltrage und Vakuummatratze vom Wagen"},
+           {"t": 20, "text": "wir lagern ihn auf die vakuummatratze um"},
+           {"t": 140, "text": "", "tick": True}]
+    clf = IntentClassifier(use_embeddings=False)
+    run = engine.replay(content.scenarios()["k-motorrad"], "full", engine.Settings(), log, clf)
+    assert run.turns[1].refused == ["umlagern"]         # Material noch nicht da
+    assert any(l.who == "Tim" and "zurück" in l.text for l in run.turns[2].lines)

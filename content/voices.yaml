@@ -11,6 +11,8 @@ roles:
   Kollege:
     name: Lukas   # so heißt der Kollege in Anzeige, Erzählung und Anrede („Lukas, hol die Decke“); fest, damit die Clips passen
     design: A German man in his late twenties, native speaker, friendly and focused first-aid volunteer, calm but quick, natural everyday speech.
+  Tim:   # Ersthelfer, dritte Person im Trupp (nur in Fällen mit `team: 3`)
+    design: A German young man around twenty, native speaker, first-aid volunteer on one of his first shifts, eager and a little nervous, friendly, natural everyday speech. Declarative sentences end with a clearly falling intonation.
   Befund:
     design: A calm, neutral German male narrator in his fifties, native speaker, clear standard pronunciation like an audiobook reader, matter-of-fact, unhurried. Declarative statements with a clearly falling intonation at the end of every sentence, never rising like a question.
   # Gerätestimme: Piper klingt synthetisch und gleichmäßig – genau richtig für einen Defi (auf dem Server erzeugt)

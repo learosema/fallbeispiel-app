@@ -68,6 +68,8 @@ skip: [hws]                  # Checklistenpunkte, die hier nicht gelten („–�
 funk_early: [was_passiert]   # zeitkritisch: Funk früh absetzen – sobald einer dieser Intents erledigt ist, schlägt der
                              # Kollege den Funk vor; früher Funk ist nicht „außer der Reihe“, „… Ende“ beendet die 1. Minute nicht
 state: {geloest: false}      # Anfangszustand eigener Flags
+team: 3                      # optional: Tim (Ersthelfer) ist als dritte Person dabei – „Tim, hol …“; Standard 2
+                             # Tim übernimmt Handgriffe nur auf Ansage, kann den Kopf halten und ist mit `tim_weg: true` unterwegs
 # Wird jemand im Verlauf bewusstlos ohne normale Atmung: im Ereignis `set: {bewusstlos: true, keine_normale_atmung: true}`
 # (bzw. `kreislaufstillstand: true`) – sonst lässt die App keine HLW zu
 
@@ -140,7 +142,7 @@ key_actions:                 # fallspezifische Schlüsselmaßnahmen für die Aus
     phase: full                     # gehört ins E des ABCDE – im Modus „1. Minute“ nicht geprüft (Standard: minute)
 ```
 
-Sprecher: `Patient`, `Kollege`, `Umstehende`, `Befund`, `Leitstelle`, `AED`, `Rettungsdienst`.
+Sprecher: `Patient`, `Kollege` (heißt Lukas, Name in `voices.yaml`), `Tim` (nur mit `team: 3`), `Umstehende`, `Befund`, `Leitstelle`, `AED`, `Rettungsdienst`.
 Text in Klammern ist eine Handlung oder Regieanweisung. Besteht eine Zeile nur daraus, wird sie erzählt
 („Kollege: (übernimmt die HWS)“ → „Kollege übernimmt die HWS“); neben gesprochenem Text entfällt sie beim Vorlesen
 („(aufgelöst) Er ist umgefallen!“ → „Er ist umgefallen!“). Handlungen daher als eigene Zeile schreiben.
