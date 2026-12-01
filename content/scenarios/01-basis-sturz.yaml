@@ -21,6 +21,16 @@ trauma: true
 bleeding: false
 request: {required: [RTW], optional: [NEF]}
 
+orientation:   # Orientierung in Teilen – „Wie heißen Sie?“ beantwortet nur den Namen (Rückmeldung Lea, 30.11.2026)
+  person:
+    - Patient: "Petersen, Klaus Petersen."
+  ort:
+    - Patient: "Wir sind an den Landungsbrücken."
+  zeit:
+    - Patient: "Heute ist Dienstag."
+  situation:   # ENTWURF ergänzt – gegenlesen
+    - Patient: "Ich bin auf der Treppe hingefallen."
+
 responses:
   atmung_beurteilen:
     - Befund: Atmung ruhig und regelmäßig, ca. 16/min, keine Atemnot, er spricht in ganzen Sätzen.
@@ -28,6 +38,8 @@ responses:
     - Patient: Achtundsechzig.
   lage_pruefen:
     - Befund: "Nasse, rutschige Stufen, leichter Regen, 5 °C, Tageslicht. Sonst keine Gefahr. Ein Betroffener, eine Passantin ist bei ihm. Der Betroffene ist ein älterer Mann, etwa Ende sechzig."
+  mechanismus:
+    - Umstehende: Die letzten paar Stufen runter, mit der Stirn ans Geländer, dann auf den Po.
   blutung_pruefen:
     - Befund: Keine bedrohliche Blutung. Die rechte Handfläche ist aufgeschürft, an der Stirn eine Beule.
   vorstellen:

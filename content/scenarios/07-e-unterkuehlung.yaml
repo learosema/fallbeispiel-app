@@ -21,6 +21,16 @@ conscious: true
 trauma: true
 request: {required: [RTW, NEF]}
 
+orientation:   # Orientierung in Teilen – „Wie heißen Sie?“ beantwortet nur den Namen (Rückmeldung Lea, 30.11.2026)
+  person:
+    - Patient: "Hartmann …"
+  ort:
+    - Patient: "Im Wald …"
+  zeit:
+    - Patient: "Welcher Tag? … weiß nicht."
+  situation:
+    - Patient: "Hingefallen … Stunden …"
+
 responses:
   atmung_beurteilen:
     - Befund: Atmung langsam und flach, ca. 10/min.
@@ -28,6 +38,11 @@ responses:
     - Patient: Acht… undsechzig.
   lage_pruefen:
     - Befund: "Waldweg, Dämmerung, 3 °C, nasses Laub, rutschig, es wird bald dunkel. Ein Betroffener am Wegrand, ein Wanderer hat ihn gefunden. Der Betroffene ist ein älterer Mann, etwa Ende sechzig."
+  mechanismus:
+    - Patient: Gestolpert … auf die Seite … die Hüfte …
+  liegedauer:
+    - Patient: Stunden … weiß nicht …
+    - Umstehende: Ich hab ihn eben erst gefunden.
   blutung_pruefen:
     - Befund: Keine Blutung.
   vorstellen:

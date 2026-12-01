@@ -20,6 +20,32 @@ request: {required: [RTW], optional: [NEF]}
 skip: [hws]
 state: {glukose: false}
 
+orientation:   # Orientierung in Teilen – „Wie heißen Sie?“ beantwortet nur den Namen (Rückmeldung Lea, 30.11.2026)
+  person:
+    - when: {glukose: false}
+      say:
+        - Patient: "Demir …"
+    - say:
+        - Patient: "Ayşe Demir."
+  ort:
+    - when: {glukose: false}
+      say:
+        - Patient: "Wo … wo ist meine Tasche?"
+    - say:
+        - Patient: "In der Stadt."
+  zeit:   # ENTWURF ergänzt – gegenlesen
+    - when: {glukose: false}
+      say:
+        - Patient: "Welcher Tag? Montag … nein …"
+    - say:
+        - Patient: "Montag."
+  situation:   # ENTWURF ergänzt – gegenlesen
+    - when: {glukose: false}
+      say:
+        - Patient: "(schaut verwirrt) Was …?"
+    - say:
+        - Patient: "Ich hatte einen Termin … und dann wurde mir komisch."
+
 responses:
   atmung_beurteilen:
     - Befund: Atmung ruhig und regelmäßig, ca. 18/min, keine Atemnot.

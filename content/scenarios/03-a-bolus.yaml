@@ -19,6 +19,32 @@ request: {required: [RTW], optional: [NEF]}
 state: {geloest: false}
 skip: [hws, waerme]   # wach und im Warmen: Decke nicht nötig
 
+orientation:   # Orientierung in Teilen – „Wie heißen Sie?“ beantwortet nur den Namen (Rückmeldung Lea, 30.11.2026)
+  person:
+    - when: {geloest: false}
+      say:
+        - Befund: "(kann nicht sprechen, nickt)"
+    - say:
+        - Patient: "Weber, Rolf Weber."
+  ort:
+    - when: {geloest: false}
+      say:
+        - Befund: "(kann nicht sprechen, nickt)"
+    - say:
+        - Patient: "Im Restaurant."
+  zeit:   # ENTWURF ergänzt – gegenlesen
+    - when: {geloest: false}
+      say:
+        - Befund: "(kann nicht sprechen, nickt)"
+    - say:
+        - Patient: "Freitagabend."
+  situation:   # ENTWURF ergänzt – gegenlesen
+    - when: {geloest: false}
+      say:
+        - Befund: "(kann nicht sprechen, nickt)"
+    - say:
+        - Patient: "Ich hab mich an dem Steak verschluckt."
+
 responses:
   atmung_beurteilen:
     - when: {bewusstlos: true}

@@ -19,6 +19,16 @@ trauma: false
 request: {required: [RTW, NEF]}
 skip: [hws]
 
+orientation:   # Orientierung in Teilen – „Wie heißen Sie?“ beantwortet nur den Namen (Rückmeldung Lea, 30.11.2026)
+  person:
+    - Patient: "Krüger."
+  ort:
+    - Patient: "Bei mir zu Hause."
+  zeit:   # ENTWURF ergänzt – gegenlesen
+    - Patient: "Mittwoch … glaub ich."
+  situation:   # ENTWURF ergänzt – gegenlesen
+    - Patient: "Mir ging's nicht gut … dann bin ich hier umgekippt."
+
 responses:
   atmung_beurteilen:
     - Befund: Atmung etwas schnell, ca. 22/min, regelmäßig, keine Atemnot.
@@ -26,6 +36,8 @@ responses:
     - Patient: Einundsiebzig.
   lage_pruefen:
     - Befund: "Wohnung, hell, keine Gefahr. Herr Krüger liegt im Flur vor dem Bad, seine Ehefrau ist bei ihm. Der Betroffene ist ein älterer Mann, etwa Anfang siebzig."
+  brechbeutel:
+    - Patient: (nimmt den Beutel) Danke.
   blutung_pruefen:
     - Befund: Keine äußere Blutung.
   vorstellen:

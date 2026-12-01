@@ -77,6 +77,40 @@ Eintrübung/Bewusstlosigkeit.
   Umstehende rufen um Hilfe (nach 10 s, dann alle 15 s, ab dem 4. Ruf alle 45 s). Wer danach etwas am Patienten macht,
   ist automatisch zurück. „Ich gehe kurz zum Auto“ = nur ich, der Kollege bleibt. Auswertung: „Patient nie allein
   lassen“ ganz oben, Dauer unter „Verlauf“.
+- **Wer macht's / Hände gebunden** (`backend/hands.py`, Rückmeldung Lea, 27.11.2026): Die Formulierung entscheidet, wer
+  einen Handgriff (`hands: true` in `intents.yaml`) ausführt – „ich …“ → du, „Kollege, …“ / „du …“ / „kannst du …“ /
+  Imperativ („hol …“) → Kollege, je Teilsatz; ohne Angabe gilt der davor Genannte, sonst wie bisher der Kollege, außer er
+  ist gebunden. „wir“ / „sollen wir …?“ bleibt offen. **Gebunden** ist, wer manuell die HWS hält (Flag `kopf`, bis zur
+  Übergabe; Ablösen: „Ich übernehme den Kopf, du holst die Decke“) und bei der HLW, wer drückt (`kollege_drueckt`;
+  Helferwechsel mit Richtung: „du drückst“ / „ich übernehme“, sonst Tausch; HLW-Beginn lässt den Kopf los). Gebunden +
+  Handgriff → „Geht nicht, ich bin gerade am Kopf.“ bzw. „Du hältst gerade den Kopf.“, zählt nicht. Machst du es selbst,
+  entfällt die Erzählung „Kollege: (…)“ (sonst `self:`). Auswertung unverändert, aber am Punkt „(du)“ / „(Kollege)“ und
+  unter „Verlauf“, wer wann den Kopf gehalten bzw. gedrückt hat. Die Anbau-Ereignisse im Reanimationsfall („AED ist dran“)
+  spricht weiter der Kollege, auch wenn er drückt.
+- **Gefahr bannen, Sichtschutz, Umfeld** (Entscheidung Lea, 30.11.2026): `gefahr_beseitigen` (wegräumen, absichern,
+  austreten, Verkehr warnen – „Ist die Säge aus?“ ist nur eine Frage) ist in Fällen mit offener Gefahr eine nicht kritische
+  Schlüsselmaßnahme: Kettensäge (liegt neben dem Bein), Fischmarkt (Lieferwagen am Bordstein), Stadion (Menschenstrom,
+  auch `platz_schaffen`), Pyro-Brand (glühender Fackelrest, auch `aus_gefahr_bringen`). Wo keine Gefahr ist: „Hier gibt
+  es nichts, was ihr wegräumen oder absichern müsstet.“ `abschirmen` (Sichtschutz, z. B. Rettungsdecke hochhalten;
+  verdrängt `decke`) ist ein Plus, kein Muss: steht unter „Gut gemacht“, nie unter „Verbessern“. Wer die Decke hält, ist
+  gebunden wie am Kopf; „Können Sie …?“, „Ihre Tochter …“, „Lea, kannst du …?“ → Umstehende bzw.
+  Angehörige halten sie (gibt ihnen eine Aufgabe), eure Hände bleiben frei; nur „Kollege, …“ / „kannst du …“ ohne Namen → Kollege; „Sichtschutz kann weg“ beendet. **Umfeld** im Schnellcheck: Frieren, Decke, Liegedauer
+  oder Mechanismus reicht; bei Trauma muss zusätzlich der **Verletzungsmechanismus** erfragt sein (`override` in
+  `algorithm.yaml`). `mechanismus`/`liegedauer` antworten ohne eigene Fallantwort wie „Was ist passiert?“.
+- **Mit dem Patienten reden** (Rückmeldung Lea, 30.11.2026 – der Patient hört alles mit):
+  - Ein schon erhobener Wert, nur genannt oder kommentiert („Blutzucker 112, das ist doch schön“, ohne Messverb und ohne
+    „?“), ist **kein neues Messen** (`engine.value_report`): Der Patient reagiert (`kommentar_gut` → „Da bin ich ja
+    beruhigt.“, auffällig/neutral → `kommentar_frage` → „Ist das schlimm?“). Kommentare ohne Stichwort („Das sieht gut
+    aus“) beantwortet ebenfalls der Patient. „112“ zählt nur mit „anrufen/wählen“ als Notruf.
+  - Beunruhigendes in Hörweite („Das sieht aber übel aus“, `kommentar_sorge`) → der Patient wird unruhig; Auswertung:
+    „Vor dem Patienten nichts Beunruhigendes sagen“ unter „Verbessern“, ohne Einfluss aufs Urteil.
+  - Befundsprache: Sätze an den Patienten („**Ihr** Blutzucker ist in Ordnung“) werden nicht als vage angemerkt –
+    die Regel gilt für Kollegen, Teambesprechung und Übergabe.
+  - **Orientierung in Teilen** (`orientation:` je wachem Fall: person, ort, zeit, situation, mit `when`): „Wie heißen
+    Sie?“ → nur der Name; ohne erkennbaren Teil alle. Ergänzte Teile sind als ENTWURF markiert.
+  - **Plaudern** (`plaudern`, nur in der Sie-Form: DOM, Fußball, Beruf, Hobbys …) und `wohnort`: freundlich, aber
+    unverbindlich – keine erfundenen Fakten; Fälle können eigene Antworten setzen. In der Du-Form geht es an den Kollegen
+    (`nebenbei`: „Erzähl ich dir nach dem Einsatz“).
 - **Stille:** 30 s ohne Äußerung → der wache Patient meldet sich einmal je Pause (Fälle: `silence:`).
 - **Bewusstlos im Verlauf** (`set: {bewusstlos: true}`): Patientenzeilen werden zu „(keine Reaktion)“.
 - **Tod** (`set: {verstorben: true}`) nur, wo er in Minuten realistisch ist (Entscheidung Lea, 21.11.2026). Der Einsatz

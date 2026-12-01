@@ -21,6 +21,16 @@ request: {required: [RTW, NEF]}
 funk_early: [atmung_fragen, atmung_beurteilen]   # schwere Atemnot: Notarzt früh
 skip: [hws, waerme]   # wach und im Warmen: Decke nicht nötig
 
+orientation:   # Orientierung in Teilen – „Wie heißen Sie?“ beantwortet nur den Namen (Rückmeldung Lea, 30.11.2026)
+  person:
+    - Patient: "Lena …"
+  ort:
+    - Patient: "In meiner … Wohnung."
+  zeit:   # ENTWURF ergänzt – gegenlesen
+    - Patient: "(nickt) … Dienstag."
+  situation:   # ENTWURF ergänzt – gegenlesen
+    - Patient: "Die Katze … Asthma … Spray hilft nicht."
+
 responses:
   atmung_beurteilen:
     - when: {sauerstoff: false}

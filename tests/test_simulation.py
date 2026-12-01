@@ -327,7 +327,7 @@ def test_rescue_service_arrives_and_handover_ends(clf):
 GOOD_MINUTE = [
     "ist die lage sicher", "keine bedrohliche blutung", "hallo wir sind vom drk was ist passiert",
     "kollege bitte hws stabilisieren", "bekommen sie gut luft tut das atmen weh", "ich schaue auf die lippen",
-    "hautfarbe puls rekap", "bauch becken oberschenkel", "ist ihnen kalt", "wir decken sie zu",
+    "hautfarbe puls rekap", "bauch becken oberschenkel", "haben sie sich den kopf angeschlagen", "ist ihnen kalt", "wir decken sie zu",
     "teambesprechung wir haben einen patienten männlich ende 60 wach reagiert angemessen",
     "kopfanprall", "schmerzen im nacken verdacht auf sht und hws trauma",
     "wir brauchen rtw und nef siehst du das auch so",
@@ -1102,3 +1102,101 @@ def test_breathing_check_matches_gasping_state(clf, sid, at):
     log = [{"t": 2, "text": "hallo"}, {"t": at, "text": "", "tick": True}, {"t": at + 1, "text": "atemkontrolle sehen hören fühlen"}]
     run = engine.replay(s, "full", engine.Settings(), log, clf)
     assert any("Keine normale Atmung" in l.text for l in run.turns[-1].lines)
+
+
+# ---------- Umfeld: bei Trauma zusätzlich der Verletzungsmechanismus (Entscheidung Lea, 30.11.2026) ----------
+
+def _umfeld(clf, sid, lines):
+    res = evaluate.evaluate(play(clf, sid, lines))
+    return next(it for it in res["sections"][0]["items"] if it["id"] == "umfeld")
+
+
+def test_umfeld_trauma_needs_mechanism(clf):
+    it = _umfeld(clf, "basis-sturz", ["ist ihnen kalt"])
+    assert it["status"] == evaluate.PARTIAL and "Verletzungsmechanismus" in it["note"]
+    assert _umfeld(clf, "basis-sturz", ["ist ihnen kalt", "haben sie sich den kopf angeschlagen"])["status"] == evaluate.OK
+    assert _umfeld(clf, "basis-sturz", ["haben sie sich den kopf angeschlagen"])["status"] == evaluate.PARTIAL
+
+
+def test_umfeld_without_trauma_one_is_enough(clf):
+    assert _umfeld(clf, "b-asthma", ["ist ihnen kalt"])["status"] == evaluate.OK
+    assert _umfeld(clf, "b-asthma", ["wie lange sitzen sie schon hier"])["status"] == evaluate.OK
+
+
+def test_hazard_is_a_key_action(clf):
+    res = evaluate.evaluate(play(clf, "x-kettensaege", ["ist die einsatzstelle sicher ist die säge aus"]))
+    ka = next(it for it in keys_of(res) if "Kettensäge" in it["label"])
+    assert ka["status"] == evaluate.MISSING and not ka["critical"]
+    res = evaluate.evaluate(play(clf, "x-kettensaege", ["ist die einsatzstelle sicher", "kollege, leg die säge zur seite"]))
+    assert next(it for it in keys_of(res) if "Kettensäge" in it["label"])["status"] == evaluate.OK
+
+
+def test_no_hazard_where_there_is_none(clf):
+    run = play(clf, "b-asthma", ["ich räume das beiseite"])
+    assert "nichts, was ihr wegräumen oder absichern müsstet" in " ".join(said(run))
+
+
+# ---------- Mit dem Patienten reden: Werte kommentieren, Orientierung in Teilen, Plaudern (Rückmeldung Lea, 30.11.2026) ----------
+
+def test_value_comment_is_not_a_new_measurement(clf):
+    run = play(clf, "basis-sturz", ["ich messe den blutzucker", "Blutzucker 112, das ist doch schön"])
+    assert run.turns[1].hits == [] and "nachforderung" not in run.first   # „112“ ist kein Notruf
+    assert run.turns[1].lines[0].who == "Patient"
+
+
+def test_worrying_value_makes_the_patient_ask(clf):
+    run = play(clf, "basis-sturz", ["ich messe den blutdruck", "der blutdruck ist etwas hoch"])
+    assert run.turns[1].lines[0].who == "Patient" and "?" in run.turns[1].lines[0].text
+
+
+def test_value_not_yet_measured_is_a_measurement(clf):
+    run = play(clf, "basis-sturz", ["blutzucker 112"])
+    assert "bz" in run.first
+
+
+def test_comment_without_keyword_goes_to_the_patient(clf):
+    run = play(clf, "basis-sturz", ["das sieht gut aus"])
+    assert run.turns[0].lines[0].who == "Patient"
+
+
+def test_worrying_comment_is_noted(clf):
+    run = play(clf, "basis-sturz", ["das sieht aber übel aus"])
+    assert run.turns[0].lines[0].who == "Patient"
+    res = evaluate.evaluate(run)
+    assert any("Beunruhigendes" in i for i in res["improve"])
+
+
+def test_lay_language_to_the_patient_is_not_vague():
+    assert not evaluate.vague_findings(engine.Run(content.scenarios()["basis-sturz"], "minute", engine.Settings(),
+                                                  [engine.Turn(0, "Ihr Blutzucker ist völlig in Ordnung", [], [])], {}, {}, {}, False))
+
+
+@pytest.mark.parametrize("text, want, not_want", [
+    ("Wie heißen Sie?", "Petersen", "Dienstag"),
+    ("Welcher Tag ist heute?", "Dienstag", "Petersen"),
+    ("Wissen Sie, wo Sie sind?", "Landungsbrücken", "Petersen"),
+    ("Orientierung?", "Dienstag", None),
+])
+def test_orientation_answers_only_what_was_asked(clf, text, want, not_want):
+    said_ = " ".join(said(play(clf, "basis-sturz", [text])))
+    assert want in said_ and (not_want is None or not_want not in said_)
+
+
+def test_orientation_follows_state(clf):
+    assert "Montag … nein" in " ".join(said(play(clf, "d-hypo", ["Welcher Tag ist heute?"])))
+
+
+def test_every_conscious_case_has_orientation_parts():
+    missing = [sid for sid, s in content.scenarios().items() if s.conscious and not s.orientation]
+    assert not missing
+
+
+@pytest.mark.parametrize("text, who", [
+    ("Gehen Sie gerne zum Hamburger DOM?", "Patient"),
+    ("Was machen Sie beruflich?", "Patient"),
+    ("Wo wohnen Sie?", "Patient"),
+    ("Gehst du am Wochenende zum Fußball?", "Kollege"),   # an den Kollegen: nebenbei
+])
+def test_small_talk(clf, text, who):
+    run = play(clf, "basis-sturz", [text])
+    assert run.turns[0].hits == [] and run.turns[0].lines[0].who == who

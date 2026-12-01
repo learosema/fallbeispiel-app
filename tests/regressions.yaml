@@ -329,3 +329,58 @@
 - text: Kollege, schließ den Sauerstoff an den Beutel an.
   expect: [sauerstoff]
   not: [beatmen]
+
+# ---- Gefahr bannen, Sichtschutz, Verletzungsmechanismus (Rückmeldung Lea, 30.11.2026)
+- text: Kollege, leg die Kettensäge zur Seite
+  expect: [gefahr_beseitigen]
+  scenario: x-kettensaege
+  reply: außer Reichweite
+- text: Ist die Säge aus?
+  not: [gefahr_beseitigen]
+- text: Wir drehen ihn zur Seite
+  not: [gefahr_beseitigen]
+- text: Uwe, stellen Sie sich bitte an den Bordstein und warnen Sie die Lieferwagen
+  expect: [gefahr_beseitigen]
+  scenario: bw-seitenlage
+  reply: abgesichert
+- text: Kollege, tritt den Fackelrest aus
+  expect: [gefahr_beseitigen]
+  scenario: mil-pyro-brand
+- text: Ich räume die Gegenstände weg
+  expect: [kopf_schuetzen]
+  not: [gefahr_beseitigen]
+- text: Können Sie bitte die Rettungsdecke als Sichtschutz hochhalten?
+  expect: [abschirmen]
+  not: [decke]
+  scenario: dom-krampf
+  reply: Sichtschutz
+- text: Ich decke Sie mit der Rettungsdecke zu
+  expect: [decke]
+  not: [abschirmen]
+- text: Haben Sie sich den Kopf angeschlagen?
+  expect: [mechanismus]
+  reply: Stirn ans Geländer
+- text: Aus welcher Höhe ist er gefallen?
+  expect: [mechanismus]
+  scenario: dom-sturz-fahrgeschaeft
+  reply: vier Meter
+- text: Wie lange liegen Sie schon hier?
+  expect: [liegedauer]
+  scenario: e-unterkuehlung
+  reply: Stunden
+
+# ---- Kotzbeutel ist keine Beutel-Masken-Beatmung (Rückmeldung Lea, 30.11.2026)
+- text: Ich gebe ihm einen Kotzbeutel
+  expect: [brechbeutel]
+  not: [beatmen]
+  scenario: mil-alkohol
+  reply: griffbereit
+- text: Hier ist ein Sic-Sac, falls Ihnen schlecht wird
+  expect: [brechbeutel]
+  not: [beatmen]
+- text: Kollege, gib ihm bitte eine Spucktüte
+  expect: [brechbeutel]
+  not: [beatmen]
+- text: Beatmung mit Beutel und Maske
+  expect: [beatmen]
+  not: [brechbeutel]

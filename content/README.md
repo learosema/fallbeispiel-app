@@ -11,7 +11,22 @@ Jeder Intent ist ein Schritt („Puls“, „Decke“, „Rückenschläge“ …
   ohne Satzzeichen – Muster daher eher kurz halten.
 - `examples`: Beispielsätze für die Embedding-Erkennung, falls kein Stichwort fällt („Frieren Sie?“ statt „kalt“).
 - `default`: Antwort, wenn ein Fall selbst keine festlegt (typisch: Handgriffe des Kollegen).
+- `hands: true`: ein Handgriff – wer gerade die HWS hält oder drückt, kann ihn nicht ausführen (siehe `backend/hands.py`).
+  Wer ihn ausführt, entscheidet die Formulierung („ich …“ / „Kollege, …“); machst du es selbst, entfallen die
+  Erzählzeilen `Kollege: (…)` der Antwort. Bleibt dann nichts übrig, gilt `self:` (z. B. `Befund: (Der sterile Verband sitzt.)`).
 - `implies` / `overrides` / `exclusive`: siehe Kommentar am Dateianfang.
+
+## `algorithm.yaml` – Checklisten
+
+Punkte mit `any` / `all` / `of` / `min`, `only` (gilt nur, wenn …) und `extra` (zusätzliche Elemente, wenn …).
+`override: {trauma: {any: null, all: [...]}}` ersetzt Felder für Fälle, auf die die Bedingung zutrifft (`null` entfernt
+ein Feld) – so verlangt „Umfeld“ bei Trauma zusätzlich den Verletzungsmechanismus.
+
+## Fälle: `orientation`
+
+Wache Fälle beantworten die Orientierung in Teilen: `orientation: {person, ort, zeit, situation}` (je Zeilen oder
+Varianten mit `when`). Die Engine gibt nur die gefragten Teile aus („Wie heißen Sie?“ → `person`), ohne erkennbaren Teil
+alle. Alle vier Teile sind Pflicht.
 
 ## `smalltalk.yaml` – Antworten ohne fachliche Handlung
 

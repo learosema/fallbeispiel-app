@@ -13,7 +13,7 @@ steps:
     why: Treppensturz mit Kopfanprall.
   - phase: Atemweg sichern
   - say: Ich schaue in den Mund, ob da etwas drin ist.
-  - say: Kollege, saug bitte den Mund ab.
+  - say: Ich sauge den Mund ab.
     why: Erbrochenes im Mund und er schluckt kaum – Aspirationsgefahr.
   - say: Ich bringe ihn in die stabile Seitenlage, der Kollege hält dabei den Kopf fest.
   - phase: Schnellcheck
@@ -22,6 +22,8 @@ steps:
   - say: Ich schaue auf die Lippenfarbe.
   - say: Ich schaue mir die Haut an, fühle den Puls am Handgelenk und prüfe die Rekap.
   - say: Ich taste den Bauch, das Becken und die Oberschenkel ab.
+  - say: Ist er mit dem Kopf aufgeschlagen?
+    why: Verletzungsmechanismus (SANmemo „Umfeld?“) – bei Trauma gehört er zum Schnellcheck.
   - say: Ist Ihnen kalt?
   - say: Ich decke ihn mit der Rettungsdecke zu und lege eine Decke unter.
   - phase: Teambesprechung

@@ -21,6 +21,16 @@ trauma: true
 request: {required: [RTW], optional: [NEF]}
 state: {krampft: true}
 
+orientation:   # Orientierung in Teilen – „Wie heißen Sie?“ beantwortet nur den Namen (Rückmeldung Lea, 30.11.2026)
+  person:
+    - Patient: "Jonas …"
+  ort:
+    - Patient: "Wo … bin ich?"
+  zeit:
+    - Patient: "Was für ein Tag?"
+  situation:   # ENTWURF ergänzt – gegenlesen
+    - Patient: "(schaut verwirrt) Was … ist passiert?"
+
 responses:
   atmung_beurteilen:
     - when: {krampft: true}
@@ -36,6 +46,12 @@ responses:
         - Patient: Vier… undzwanzig.
   lage_pruefen:
     - Befund: "Winter-DOM, 2 °C, nasses Pflaster, laute Musik, dichtes Gedränge, viele Schaulustige. Ein Betroffener am Boden, seine Freundin Lea und Fremde stehen daneben. Der Betroffene ist ein junger Mann, etwa Mitte zwanzig."
+  abschirmen:   # Sichtschutz – ein Plus, kein Muss (Rückmeldung Lea, 30.11.2026); Antwort, wenn Umstehende ihn halten
+    - Umstehende: (Lea und zwei Fremde halten eine Rettungsdecke als Sichtschutz hoch)
+  gefahr_beseitigen:
+    - Befund: (Die Leute weichen zurück, um ihn herum ist Platz.)
+  mechanismus:
+    - Umstehende: Er ist einfach umgekippt, mit dem Hinterkopf aufs Pflaster.
   platz_schaffen:
     - Umstehende: (die Leute weichen etwas zurück)
   blutung_pruefen:
@@ -90,6 +106,7 @@ responses:
     - when: {krampft: true}
       say:
         - Kollege: Während des Krampfes geht das nicht, ich polstere den Kopf.
+      set: {kopf: false}   # niemand hält die HWS – also auch niemand gebunden
     - say:
         - Kollege: (stabilisiert den Kopf manuell)
   beschwerden_fragen:

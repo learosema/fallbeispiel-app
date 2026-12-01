@@ -15,7 +15,8 @@ steps:
   - say: Drücken Sie die Nasenflügel fest zusammen. Kollege, leg ihm ein Kühlpack in den Nacken.
   - say: Kollege, bitte manuelle HWS-Stabilisierung.
     why: Schlag ins Gesicht mit Verwirrtheit – an die HWS denken.
-  - say: Kollege, mach bitte die Absaugpumpe bereit.
+  - say: Ich mache die Absaugpumpe bereit.
+    why: Der Kollege hält den Kopf bis zur Übergabe – Handgriffe machst jetzt du.
   - phase: Schnellcheck
   - say: Bekommen Sie gut Luft? Tut das Atmen weh?
   - say: Ich schaue auf die Lippenfarbe.
@@ -25,6 +26,8 @@ steps:
       Sie haben einen Schlag gegen den Kopf bekommen. Das sollte im Krankenhaus abgeklärt werden. Wir kümmern uns
       jetzt erst mal um Sie.
     why: Er will weiterfeiern – darauf gleich eingehen, auch wenn er erst ablehnt.
+  - say: Haben Sie sich den Kopf angeschlagen?
+    why: Verletzungsmechanismus (SANmemo „Umfeld?“) – bei Trauma gehört er zum Schnellcheck.
   - say: Ist Ihnen kalt?
   - say: Ich lege Ihnen eine Decke um.
   - phase: Teambesprechung

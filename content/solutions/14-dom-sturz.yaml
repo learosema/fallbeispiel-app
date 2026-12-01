@@ -25,6 +25,8 @@ steps:
   - say: Ich schaue auf die Lippenfarbe.
   - say: Ich schaue mir die Haut an, fühle den Puls am Handgelenk und prüfe die Rekap.
   - say: Ich taste den Bauch, das Becken und die Oberschenkel ab. Das Becken nur einmal und vorsichtig.
+  - say: Aus welcher Höhe ist er gefallen, worauf ist er aufgekommen?
+    why: Verletzungsmechanismus (SANmemo „Umfeld?“) – bei Trauma gehört er zum Schnellcheck.
   - say: Ist Ihnen kalt?
   - say: Ich decke Sie mit der Rettungsdecke zu.
   - phase: Teambesprechung
@@ -55,8 +57,9 @@ steps:
   - say: Wann haben Sie zuletzt etwas gegessen?
   - say: Ich untersuche Sie jetzt einmal von Kopf bis Fuß.
   - say: Spüren Sie, wo ich Sie berühre? Bewegen Sie mal die Zehen.
-  - say: Kollege, deck die Kopfwunde mit einer sterilen Kompresse ab.
-  - say: Kollege, bereite Vakuummatratze und Schaufeltrage für eine schonende Rettung vor.
+  - say: Ich decke die Kopfwunde mit einer sterilen Kompresse ab.
+    why: Der Kollege hält den Kopf bis zur Übergabe – Handgriffe machst jetzt du.
+  - say: Ich bereite Vakuummatratze und Schaufeltrage für eine schonende Rettung vor.
   - phase: Reevaluation und Betreuung bis zum Eintreffen
   - say: Reevaluation. Ich messe noch einmal Atemfrequenz, Sättigung und Blutdruck.
   - wait: Rettungsdienst
