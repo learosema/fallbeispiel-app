@@ -1,0 +1,71 @@
+id: k-imbiss
+intro: >
+  Zwei Leute mit Kopfschmerzen und Übelkeit, ein Gasheizer im engen Wagen, der Rauchmelder schweigt: Verdacht auf
+  Kohlenmonoxid. Eigenschutz geht vor – nicht hinein, Feuerwehr nachfordern. Den Patienten draußen weiter weg bringen,
+  Sauerstoff hochdosiert, und der guten Sättigung nicht trauen.
+steps:
+  - phase: Sicherheit und Lage
+  - say: Ist die Einsatzstelle sicher? Ich schaue mich kurz um.
+    why: Gasheizer, geschlossener Wagen, zwei Betroffene – das ist der Hinweis. Ein Rauchmelder erkennt kein CO.
+  - say: Ich schaue nach einer bedrohlichen Blutung.
+  - phase: Ansprechen
+  - say: Hallo, wir sind vom DRK. Was ist passiert?
+  - phase: Früher Funkspruch
+  - say: RotkreuzHamburg von EVT1, kommen.
+    why: Der Kollege liegt im Wagen. Ohne Atemschutz geht niemand hinein – das kann nur die Feuerwehr.
+  - say: >
+      Wir haben hier einen Imbisswagen mit Gasheizung, eine Person liegt im Wagen, eine Patientin weiblich, Mitte vierzig,
+      wach, verlangsamt, Kopfschmerz und Übelkeit, Verdacht auf Kohlenmonoxidvergiftung, wir benötigen Feuerwehr und
+      RTW, kommen.
+  - say: EVT1 Ende.
+  - phase: Weiter im Schnellcheck
+  - say: Wir bringen Sie ein Stück weg vom Wagen an die frische Luft. Bitte bleiben Sie dann sitzen und stehen Sie nicht auf.
+    why: Weg von der Quelle. Und nicht selbst in den Wagen gehen, auch wenn sie das will.
+  - say: Kollege, bitte Sauerstoff über die Maske, hohe Flussrate.
+    why: Sauerstoff verdrängt das CO – auch wenn die Sättigung gut aussieht.
+  - say: Bekommen Sie gut Luft? Tut das Atmen weh?
+  - say: Ich schaue auf die Lippenfarbe.
+  - say: Ich schaue mir die Haut an, fühle den Puls am Handgelenk und prüfe die Rekap.
+  - say: Ist Ihnen kalt?
+  - say: Ich lege Ihnen eine Decke um.
+  - phase: Teambesprechung
+  - say: >
+      Kurz zusammengefasst: Patientin weiblich, Mitte vierzig, wach, verlangsamt. Kopfschmerz, Übelkeit, Schwindel, der
+      Kollege liegt im Wagen, Gasheizer. Verdacht auf Kohlenmonoxidvergiftung. Feuerwehr und RTW sind alarmiert.
+      Siehst du das auch so?
+  - phase: A und B
+  - say: Die Atemwege sind frei.
+  - say: Ich zähle die Atemfrequenz.
+  - say: Ich messe die Sättigung.
+    why: 98 Prozent – bei CO trügerisch. Das Pulsoxymeter hält CO für Sauerstoff.
+  - say: Ich höre die Lunge mit dem Stethoskop ab.
+  - phase: C
+  - say: Ich messe den Blutdruck.
+  - phase: D
+  - say: Ich bestimme den GCS.
+  - say: Wie heißen Sie und wo sind wir gerade?
+  - say: Ich leuchte mit der Lampe in die Augen.
+  - say: Ich messe den Blutzucker, das piekst kurz.
+  - say: Können Sie einmal lächeln und beide Arme nach vorne strecken?
+  - phase: E
+  - say: Haben Sie Allergien?
+  - say: Nehmen Sie Medikamente?
+  - say: Haben Sie Vorerkrankungen?
+  - say: Wann haben Sie zuletzt etwas gegessen?
+  - say: Ich untersuche Sie jetzt einmal von Kopf bis Fuß.
+  - phase: Reevaluation und Betreuung bis zum Eintreffen
+  - say: Reevaluation. Ich messe noch einmal Puls und Sättigung.
+  - wait: Rettungsdienst
+    meanwhile:
+      - Wir bleiben bei Ihnen. Die Feuerwehr kümmert sich um Ihren Kollegen.
+      - Wie geht es Ihnen jetzt?
+      - Ich fühle noch einmal den Puls.
+      - Bitte bleiben Sie sitzen und atmen Sie ruhig in die Maske.
+  - phase: Übergabe
+  - say: Übergabe. Das ist Frau Aylin Yılmaz, 45 Jahre.
+  - say: Seit Mittag zunehmend Kopfschmerz, Übelkeit und Schwindel im Imbisswagen mit Gasheizer, der Kollege wurde von der Feuerwehr bewusstlos herausgeholt.
+  - say: GCS 14, leicht verwirrt, Atemfrequenz 22, Sättigung 98 Prozent, Puls 108, Blutdruck 145 zu 90, Blutzucker 104.
+  - say: Keine Allergien, keine Medikamente, keine Vorerkrankungen.
+  - say: Maßnahmen haben wir an die frische Luft gebracht, Sauerstoff hochdosiert und Wärmeerhalt gemacht.
+  - say: Verdacht auf Kohlenmonoxidvergiftung, die Sättigung ist nicht verlässlich.
+  - say: Habt ihr noch Fragen?

@@ -28,8 +28,7 @@ trauma: false
 request: {required: [RTW, NEF]}
 funk_early: [schmerz_beschreiben, rr_beidseits]   # reißender Vernichtungsschmerz bzw. Blutdruckdifferenz: sofort nachfordern
 skip: [hws]
-state: {}
-
+state: {behandlungsraum_da: true}   # DOM/Millerntor: Behandlungsraum vorhanden
 orientation:
   person:
     - Patient: "Uwe Mertens."
@@ -100,6 +99,10 @@ responses:
   schocklage:
     - Befund: (liegt flach auf einer Decke)
     - Patient: Hm. Besser als Sitzen.
+  behandlungsraum:
+    - refused: true
+      say:
+        - Kollege: Laufen? Auf keinen Fall. Der bleibt hier ganz ruhig, bis der Rettungsdienst da ist.
   nicht_aufstehen:
     - Patient: Ich muss doch gleich wieder an mein Tor … (bleibt aber sitzen) Na gut.
   frieren_fragen:

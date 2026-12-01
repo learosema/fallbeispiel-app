@@ -1416,6 +1416,40 @@ umlagern:  # mit der Schaufeltrage auf die Vakuummatratze (Motorradfall, ENTWURF
       say:
         - Kollege: Umlagern? Lass ihn erst mal, wie er ist.
 
+behandlungsraum:  # DOM und Millerntor haben einen Behandlungsraum, warm und ruhig (Lea, 01.12.2026) – Fälle dort: state behandlungsraum_da
+  label: In den Behandlungsraum gebracht
+  patterns:
+    - behandlungsraum|sanitätsraum|sani-? ?raum|sanitätswache|sani-? ?station|sanitätsstation|unfallhilfsstelle
+    - (in|zu) (unseren|unserem|den|dem) (raum|zelt|sanizelt|sanitätszelt)\b
+  examples:
+    - Wir bringen Sie in unseren Behandlungsraum, da ist es warm und ruhig
+  default:
+    - when: {behandlungsraum_da: false}
+      refused: true
+      say:
+        - Kollege: Einen Behandlungsraum haben wir hier nicht.
+    - refused: true
+      say:
+        - Kollege: Lass uns erst fertig untersuchen. Dann entscheiden wir, ob und wie es in den Behandlungsraum geht.
+
+reingehen:  # in einen Gefahrenbereich hineingehen (Imbisswagen mit CO) – Eigenschutz! (Komplexe Fälle, 02.12.2026)
+  label: In den Gefahrenbereich gegangen
+  overrides: [weggehen, aus_gefahr_bringen, gefahr_beseitigen]
+  patterns:
+    - (geh|gehe|gehen|lauf|laufe|klettere?|steig\w*) (\w+ ){0,3}(rein|hinein|in den wagen|in den imbiss|in die bude|in den raum)\b
+    - (hol|hole|holen|zieh|ziehe|ziehen) (sie|ihn|die frau|den mann|die kollegin|den kollegen|die person|die beiden) (\w+ ){0,2}(raus|heraus)\b
+    - (hol|hole|holen|zieh|ziehe|ziehen) (\w+ ){0,3}aus dem (wagen|imbiss|imbisswagen|raum|bude)
+    - (nach|zu) (der|dem) (frau|mann|person|kollegin|kollegen) (\w+ ){0,2}(im|in dem) (wagen|imbiss|raum)
+    - (heiz\w*|gas\w*) (\w+ ){0,3}(aus|ab|zu)(drehen|machen|stellen)?\b
+    - (tür|fenster) (\w+ ){0,2}(auf|aufmachen|öffnen|aufreissen)
+  examples:
+    - Ich gehe rein und hole sie raus
+    - Ich schaue mal nach der Frau im Wagen
+  default:
+    - refused: true
+      say:
+        - Kollege: Wohin denn? Wir bleiben hier beim Patienten.
+
 seitenlage:
   label: Stabile Seitenlage
   hands: true   # Handgriff: nicht, wer gerade die HWS hält oder drückt

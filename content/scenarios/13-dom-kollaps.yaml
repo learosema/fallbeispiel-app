@@ -14,6 +14,7 @@ voices:
   Patient: A 17-year-old German girl, native German speaker, faint and weak after collapsing, quiet, later a little better.
   Umstehende: A 17-year-old German girl, native German speaker, the patient's best friend, panicked and crying, speaks fast. Declarative sentences end with a clearly falling intonation.
 
+state: {behandlungsraum_da: true}   # DOM/Millerntor: Behandlungsraum vorhanden
 conscious: true
 trauma: false
 request: {required: [RTW]}

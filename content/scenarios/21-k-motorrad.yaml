@@ -4,20 +4,20 @@ group: Komplexe Fallbeispiele
 letter: Helm
 title: Gestürzter Motorradfahrer
 teaser: Bauchlage, Helm auf, keine Reaktion
-dispatch: "Funkmeldung: Motorradkorso an der Zufahrt zum Veranstaltungsgelände, ein Fahrer ist gestürzt und rührt sich nicht."
+dispatch: "Funkmeldung: Motorradkorso an der Zufahrt zum Veranstaltungsgelände, eine Fahrerin ist gestürzt und rührt sich nicht."
 debrief_notes: >
-  Herr Lindner (ca. 60) liegt nach einem Sturz bei Schrittgeschwindigkeit bewusstlos in Bauchlage, Helm auf, der
+  Frau Lindner (ca. 60) liegt nach einem Sturz bei Schrittgeschwindigkeit bewusstlos in Bauchlage, Helm auf, der
   Motor läuft noch. Zuerst Eigenschutz: Unfallstelle absichern, Zündung aus. In Bauchlage und mit Helm lässt sich die
   Atmung nicht beurteilen: achsengerecht auf den Rücken drehen (Kopf, Schultern und Becken in einer Linie, Kopf mitführen), dann zu zweit den Helm abnehmen (eine
   Person stabilisiert, die andere zieht). Erst dann Atemwege, Atemkontrolle, stabile Seitenlage, Wärmeerhalt.
   Wer lange zögert, hört es im Helm röcheln.
-  Der Knackpunkt danach: Der Zeuge sagt, er sei „ganz langsam rübergezogen, ohne zu bremsen“. Und im D fällt auf, dass
+  Der Knackpunkt danach: Der Zeuge sagt, sie sei „ganz langsam rübergezogen, ohne zu bremsen“. Und im D fällt auf, dass
   der rechte Arm schlaff bleibt und der rechte Mundwinkel hängt, bei kaum äußeren Verletzungen. Die Diagnose musst du
   als San nicht stellen – aber nicht alles mit dem Sturz erklären: Hergang (ohne Bremsen), Uhrzeit und die
   Halbseitenzeichen gehören in Funkspruch und Übergabe.
   Ihr seid zu dritt (mit Tim): Tim holt Schaufeltrage und Vakuummatratze vom Wagen (ca. 2 Minuten), dann lagert ihr
-  ihn zu dritt in Seitenlage auf die Vakuummatratze um.
-  Hintergrund für Neugierige: Wahrscheinlich hatte er während der Fahrt einen Schlaganfall und ist deshalb gestürzt.
+  sie zu dritt in Seitenlage auf die Vakuummatratze um.
+  Hintergrund für Neugierige: Wahrscheinlich hatte sie während der Fahrt einen Schlaganfall und ist deshalb gestürzt.
 
 voices:
   Umstehende: A German man in his fifties, native German speaker, a biker from the same motorcycle convoy, shaken but clear, speaks fast. Declarative sentences end with a clearly falling intonation.
@@ -33,9 +33,9 @@ responses:
   lage_pruefen:
     - when: {gefahr_beseitigen: false}
       say:
-        - Befund: "Zufahrt zum Veranstaltungsgelände, der Korso staut sich, einzelne Motorräder fahren langsam vorbei. Ein Motorrad liegt am Bordstein, der Motor läuft noch. Daneben liegt ein Mann, etwa Anfang sechzig, auf dem Bauch im Grünstreifen, Integralhelm auf, Visier geschlossen. Ein anderer Fahrer kniet neben ihm."
+        - Befund: "Zufahrt zum Veranstaltungsgelände, der Korso staut sich, einzelne Motorräder fahren langsam vorbei. Ein Motorrad liegt am Bordstein, der Motor läuft noch. Daneben liegt eine Frau, etwa Anfang sechzig, auf dem Bauch im Grünstreifen, Integralhelm auf, Visier geschlossen. Ein anderer Fahrer kniet neben ihr."
     - say:
-        - Befund: "Zufahrt zum Veranstaltungsgelände, die Stelle ist abgesichert, der Motor ist aus. Ein Mann, etwa Anfang sechzig, liegt auf dem Bauch im Grünstreifen, Integralhelm auf."
+        - Befund: "Zufahrt zum Veranstaltungsgelände, die Stelle ist abgesichert, der Motor ist aus. Eine Frau, etwa Anfang sechzig, liegt auf dem Bauch im Grünstreifen, Integralhelm auf."
   gefahr_beseitigen:
     - Kollege: (dreht den Zündschlüssel um, der Motor geht aus)
     - Umstehende: (stellt sich mit Warnweste an die Zufahrt und winkt die Motorräder vorbei)
@@ -50,21 +50,21 @@ responses:
   schmerzreiz:
     - when: {helm_abnehmen: false}
       say:
-        - Befund: Er stöhnt im Helm, die linke Hand zuckt. Die Augen kannst du durch das Visier nicht sehen.
+        - Befund: Sie stöhnt im Helm, die linke Hand zuckt. Die Augen kannst du durch das Visier nicht sehen.
     - say:
-        - Befund: Er stöhnt und wehrt mit der linken Hand gezielt ab. Der rechte Arm bleibt schlaff liegen. Die Augen öffnet er nicht.
+        - Befund: Sie stöhnt und wehrt mit der linken Hand gezielt ab. Der rechte Arm bleibt schlaff liegen. Die Augen öffnet sie nicht.
   was_passiert:
-    - Umstehende: "Ich bin direkt hinter ihm gefahren. Der ist ganz langsam nach rechts rübergezogen, hat gar nicht gebremst, ist an den Bordstein und einfach umgekippt. Viel schneller als Schritt waren wir nicht."
+    - Umstehende: "Ich bin direkt hinter ihr gefahren. Die ist ganz langsam nach rechts rübergezogen, hat gar nicht gebremst, ist an den Bordstein und einfach umgekippt. Viel schneller als Schritt waren wir nicht."
   mechanismus:
-    - Umstehende: Schrittgeschwindigkeit, vielleicht zehn. Er ist zur Seite gekippt und auf den Bauch gerollt. Mit dem Kopf ist er ins Gras.
+    - Umstehende: Schrittgeschwindigkeit, vielleicht zehn. Sie ist zur Seite gekippt und auf den Bauch gerollt. Mit dem Kopf ist sie ins Gras.
   symptombeginn:
     - Umstehende: Gerade eben, vor fünf Minuten. Kurz nach zwei.
   liegedauer:
-    - Umstehende: Fünf Minuten vielleicht. Ich hab mich nicht getraut, ihn umzudrehen.
+    - Umstehende: Fünf Minuten vielleicht. Ich hab mich nicht getraut, sie umzudrehen.
   drehen:
     - say:
         - Kollege: "(kniet an die Schulter, Tim ans Becken) Kopf, Schultern, Becken bleiben in einer Linie. Auf drei: eins, zwei, drei."
-        - Befund: Ihr dreht ihn achsengerecht in einem Zug auf den Rücken, der Kopf mit dem Helm wird dabei mitgeführt. Hinter dem Visier hört man ein leises Schnarchen.
+        - Befund: Ihr dreht sie achsengerecht in einem Zug auf den Rücken, der Kopf mit dem Helm wird dabei mitgeführt. Hinter dem Visier hört man ein leises Schnarchen.
   helm_abnehmen:
     - when: {drehen: false}
       refused: true
@@ -72,19 +72,19 @@ responses:
         - Kollege: In Bauchlage kriegen wir den Helm nicht vernünftig ab. Erst drehen.
     - say:
         - Befund: Visier auf, Brille ab, Kinnriemen geöffnet. Eine Person stabilisiert Kopf und Nacken, die andere zieht den Helm vorsichtig erst über das Kinn, dann über den Hinterkopf ab. Der Kopf bleibt in der Mittelstellung.
-        - Befund: Ein Mann, etwa Anfang sechzig, Gesicht blass, kein Blut, er schnarcht leise.
+        - Befund: Eine Frau, etwa Anfang sechzig, Gesicht blass, kein Blut, sie schnarcht leise.
   atemwege_freimachen:
     - when: {helm_abnehmen: false}
       refused: true
       say:
         - Kollege: Mit Helm kommen wir nicht an Kopf und Kinn. Der muss erst ab.
     - say:
-        - Befund: Er schnarcht, nach Überstrecken des Kopfes und Anheben des Kinns sind die Atemwege frei.
+        - Befund: Sie schnarcht, nach Überstrecken des Kopfes und Anheben des Kinns sind die Atemwege frei.
   atemkontrolle:
     - when: {drehen: false}
       refused: true
       say:
-        - Befund: In Bauchlage mit Helm kannst du weder sehen noch hören noch fühlen, ob er normal atmet. Der Rücken hebt sich leicht.
+        - Befund: In Bauchlage mit Helm kannst du weder sehen noch hören noch fühlen, ob sie normal atmet. Der Rücken hebt sich leicht.
     - when: {helm_abnehmen: false}
       refused: true
       say:
@@ -107,7 +107,7 @@ responses:
       say:
         - Kollege: Mit Helm in die Seitenlage? Lass uns erst den Helm abnehmen.
     - say:
-        - Befund: Er liegt in stabiler Seitenlage, Kopf überstreckt, Mund tiefster Punkt. Speichel läuft ab.
+        - Befund: Sie liegt in stabiler Seitenlage, Kopf überstreckt, Mund tiefster Punkt. Speichel läuft ab.
       set: {flach: false}
   schocklage:   # ungünstig – 30 s zum Korrigieren, sonst Warnzeichen (Lea, 01.12.2026; ENTWURF)
     - say:
@@ -138,8 +138,8 @@ responses:
       say:
         - Kollege: Erst muss der Helm ab.
     - say:
-        - Befund: Lukas hält den Kopf, du und Tim schiebt die geteilte Schaufeltrage von beiden Seiten unter und schließt sie. Zu dritt hebt ihr ihn auf die Vakuummatratze, Schaufeltrage raus.
-        - Befund: Ihr lagert ihn in der Matratze auf die Seite, Mund tiefster Punkt, und saugt die Luft ab. Die Matratze wird hart und hält ihn in Seitenlage.
+        - Befund: Lukas hält den Kopf, du und Tim schiebt die geteilte Schaufeltrage von beiden Seiten unter und schließt sie. Zu dritt hebt ihr sie auf die Vakuummatratze, Schaufeltrage raus.
+        - Befund: Ihr lagert sie in der Matratze auf die Seite, Mund tiefster Punkt, und saugt die Luft ab. Die Matratze wird hart und hält sie in Seitenlage.
       set: {vakuum: true}
   hws_manuell:
     - Kollege: (kniet sich hinter den Kopf und hält ihn mit beiden Händen ruhig)
@@ -168,11 +168,11 @@ responses:
   bz:
     - Befund: BZ 112 mg/dl.
   gcs:
-    - Befund: GCS 8 (Augen 1, verbal 2, motorisch 5). Rechts bewegt er sich auf Schmerzreiz kaum.
+    - Befund: GCS 8 (Augen 1, verbal 2, motorisch 5). Rechts bewegt sie sich auf Schmerzreiz kaum.
   pupillen:
     - Befund: Pupillen isokor, reagieren prompt auf Licht.
   fast:
-    - Befund: Der rechte Mundwinkel hängt. Auf Schmerzreiz wehrt er links gezielt ab, der rechte Arm und das rechte Bein bleiben schlaff liegen.
+    - Befund: Der rechte Mundwinkel hängt. Auf Schmerzreiz wehrt sie links gezielt ab, der rechte Arm und das rechte Bein bleiben schlaff liegen.
   dms:
     - Befund: Rechter Arm und rechtes Bein schlaff, auf Schmerzreiz kaum Bewegung. Links gezielte Abwehr. Durchblutung an allen vier Gliedmaßen gut.
   temperatur:
@@ -181,23 +181,23 @@ responses:
     - Befund: (keine Reaktion)
     - Umstehende: Der liegt auf dem kalten Gras, oder?
   decke:
-    - Kollege: (legt eine Decke unter und deckt ihn mit der Rettungsdecke zu)
+    - Kollege: (legt eine Decke unter und deckt sie mit der Rettungsdecke zu)
   bodycheck:
     - Befund: Schürfwunde am rechten Knie, sonst keine äußeren Verletzungen. Am Kopf und im Gesicht keine Prellmarken. Der Helm ist außen verkratzt, aber unbeschädigt.
   wunde_versorgen:
     - Kollege: (deckt die Schürfwunde am Knie mit einer Kompresse ab)
   sample_allergie:
-    - Umstehende: Keine Ahnung. Ich kenn ihn nur vom Korso, das ist der Werner.
+    - Umstehende: Keine Ahnung. Ich kenn sie nur vom Korso, das ist die Moni.
   sample_medikamente:
-    - Umstehende: Der hat vorhin erzählt, er nimmt Tabletten fürs Herz. Wegen dem Herzstolpern.
+    - Umstehende: Die hat vorhin erzählt, sie nimmt Tabletten fürs Herz. Wegen dem Herzstolpern.
   sample_vorerkrankung:
-    - Umstehende: Herzstolpern, hat er gesagt. Mehr weiß ich nicht.
+    - Umstehende: Herzstolpern, hat sie gesagt. Mehr weiß ich nicht.
   sample_mahlzeit:
-    - Umstehende: Wir hatten Mittag am Treffpunkt. Getrunken hat er nichts, der fährt nie mit Alkohol.
+    - Umstehende: Wir hatten Mittag am Treffpunkt. Getrunken hat sie nichts, die fährt nie mit Alkohol.
   sample_risiko:
-    - Umstehende: Keine Ahnung. Er raucht.
+    - Umstehende: Keine Ahnung. Sie raucht.
   sample:
-    - Umstehende: Das ist der Werner Lindner. Er hat was mit Herzstolpern und nimmt Tabletten dafür. Mehr weiß ich nicht.
+    - Umstehende: Das ist die Monika Lindner. Sie hat was mit Herzstolpern und nimmt Tabletten dafür. Mehr weiß ich nicht.
   alter_fragen:
     - Umstehende: So Anfang sechzig, schätze ich.
   reevaluation:
@@ -205,7 +205,7 @@ responses:
       say:
         - Befund: Atmung normal, 16 pro Minute, Atemwege frei. Weiterhin keine Reaktion auf Ansprache, rechte Seite schlaff.
     - say:
-        - Befund: Er schnarcht wieder.
+        - Befund: Sie schnarcht wieder.
 
 events:
   - at: 120
@@ -218,13 +218,13 @@ events:
     when: {helm_abnehmen: false}
     say:
       - Befund: Hinter dem Visier hört man ein Röcheln.
-      - Umstehende: Der kriegt doch keine Luft da drin!
+      - Umstehende: Die kriegt doch keine Luft da drin!
     expect: {any: [drehen, helm_abnehmen], within: 30, label: "Gedreht und Helm abgenommen, um die Atmung beurteilen zu können"}
   # ENTWURF Eskalation – Zeiten und Befunde fachlich gegenlesen
   - at: 150
     when: {helm_abnehmen: false}
     say:
-      - Befund: Im Helm gurgelt es, er würgt. Er scheint zu erbrechen.
+      - Befund: Im Helm gurgelt es, sie würgt. Sie scheint zu erbrechen.
   - at: 30
     since: schocklage
     when: {flach: true}
@@ -234,7 +234,7 @@ events:
   - at: 240
     when: {seitenlage: false}
     say:
-      - Befund: Er würgt und erbricht auf dem Rücken liegend, es gurgelt.
+      - Befund: Sie würgt und erbricht auf dem Rücken liegend, es gurgelt.
 
 alone:
   - say:

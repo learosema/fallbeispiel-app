@@ -1,0 +1,273 @@
+# ENTWURF – fachlich gegenlesen (Verlauf der Eintrübung, Zeiten, Pupillen, Kreislauf, Schlüsselmaßnahmen)
+id: k-kiez
+group: Komplexe Fallbeispiele
+letter: D
+title: Nach der Schlägerei auf dem Kiez
+teaser: „Der ist nur voll“
+dispatch: "Funkmeldung: Reeperbahn, Höhe Davidstraße, Mann nach Schlägerei, Platzwunde am Kopf, Polizei ist vor Ort."
+debrief_notes: >
+  Dennis (ca. 30) hat einen Faustschlag an die rechte Schläfe bekommen und ist auf den Asphalt gefallen, laut seinem
+  Kumpel „kurz weg, aber gleich wieder da“. Er riecht nach Alkohol, ist laut und will nach Hause. Das passt alles zu
+  „nur voll“ – aber nach ein paar Minuten trübt er ein: stärkere Kopfschmerzen, Erbrechen, dann schläfrig, die rechte
+  Pupille wird weit, später wird er bewusstlos. Die kurze Bewusstlosigkeit mit klarem Intervall dazwischen ist das
+  Warnzeichen. Die Diagnose musst du nicht stellen – aber du darfst Alkohol nicht als Erklärung für alles nehmen.
+  Erwartet: Hergang und Bewusstlosigkeit erfragen, HWS, nicht gehen lassen (aufklären), Pupillen prüfen und vor allem
+  wieder prüfen (Reevaluation), bei Eintrübung NEF nachfordern, bei Bewusstlosigkeit Seitenlage.
+  Hintergrund für Neugierige: Verdacht auf eine Blutung im Schädel (z. B. epidurales Hämatom) mit „freiem Intervall“.
+
+reaction: abnormal      # alkoholisiert, laut, leicht verlangsamt → in Teambesprechung und Funkspruch nennen
+voices:
+  Patient: A German man around thirty from Hamburg, native German speaker, drunk and slurring a little, loud and defiant at first, colloquial. Declarative sentences end with a clearly falling intonation.
+  Umstehende: A German man around thirty from Hamburg, native German speaker, the patient's drunk friend, loud, downplaying, colloquial. Declarative sentences end with a clearly falling intonation.
+
+conscious: true
+trauma: true
+request: {required: [RTW]}   # NEF wird ab der Eintrübung nötig (Ereignis)
+skip: []
+state: {}
+
+orientation:
+  person:
+    - when: {eingetruebt: true}
+      say:
+        - Patient: (murmelt) Dennis …
+    - say:
+        - Patient: Dennis. Dennis Brehm. Und jetzt?
+  ort:
+    - when: {eingetruebt: true}
+      say:
+        - Patient: (antwortet nicht, die Augen fallen zu)
+    - say:
+        - Patient: Kiez, Alter. Reeperbahn.
+  zeit:
+    - when: {eingetruebt: true}
+      say:
+        - Patient: (antwortet nicht)
+    - say:
+        - Patient: Samstagnacht. Oder schon Sonntag.
+  situation:
+    - when: {eingetruebt: true}
+      say:
+        - Patient: (murmelt) Kopf …
+    - say:
+        - Patient: Einer hat mir eine reingehauen. Mir geht's gut.
+
+responses:
+  lage_pruefen:
+    - Befund: "Reeperbahn, Höhe Davidstraße, laut, viele Leute, die Schlägerei ist vorbei, zwei Polizisten nehmen am Rand Personalien auf. Ein junger Mann, etwa dreißig, sitzt auf dem Bordstein, hält sich die rechte Schläfe, Blut an der Hand. Sein Kumpel steht daneben."
+  polizei:
+    - Befund: (Die Polizei ist schon vor Ort und hält die Leute auf Abstand.)
+  platz_schaffen:
+    - Umstehende: (die Gaffer gehen zögernd einen Schritt zurück)
+  blutung_pruefen:
+    - Befund: Keine bedrohliche Blutung. Kleine Platzwunde an der rechten Schläfe, blutet leicht.
+  wunde_versorgen:
+    - Kollege: (deckt die Platzwunde mit einer Kompresse ab und legt einen Kopfverband an)
+  vorstellen:
+    - Patient: (laut) Ja, hallo! Mir geht's gut, ich brauch euch nicht.
+  was_passiert:
+    - Umstehende: Der hat eine gefangen, voll an die Schläfe, und ist umgekippt. War kurz weg, aber gleich wieder da. Der ist nur voll, echt.
+  mechanismus:
+    - Umstehende: Faust an die Schläfe, dann ist er mit dem Kopf auf den Asphalt. Lag so ein, zwei Minuten, dann ist er wieder aufgestanden.
+  symptombeginn:
+    - Umstehende: Vor so zehn Minuten.
+  liegedauer:
+    - Umstehende: Ein, zwei Minuten war der weg. Dann wieder da.
+  beschwerden_fragen:
+    - when: {eingetruebt: true}
+      say:
+        - Patient: (lallt) Kopf … tut so weh … schlecht …
+    - say:
+        - Patient: Kopf brummt halt. Bisschen schwindlig. Normal, oder?
+  schmerz_beschreiben:
+    - Patient: Rechts … hier. Wird irgendwie schlimmer.
+  beruhigen:
+    - Patient: Ja, ja. Ich bin ruhig.
+  reaktion:
+    - when: {eingetruebt: true}
+      say:
+        - Befund: Schläfrig, öffnet die Augen nur auf lautes Ansprechen, antwortet kaum.
+    - say:
+        - Befund: Wach, laut, etwas verlangsamt und abwehrend, riecht nach Alkohol.
+  gcs:
+    - when: {anisokor: true}
+      say:
+        - Befund: GCS 9 (Augen 2, verbal 3, motorisch 4).
+    - when: {eingetruebt: true}
+      say:
+        - Befund: GCS 12 (Augen 3, verbal 4, motorisch 5).
+    - say:
+        - Befund: Wach, GCS 14 (verbal 4, leicht verwaschen, Alkohol).
+  orientierung:
+    - when: {eingetruebt: true}
+      say:
+        - Patient: (murmelt) Dennis … weiß nicht …
+    - say:
+        - Patient: Dennis Brehm, Reeperbahn, Samstagnacht. Zufrieden?
+  alter_fragen:
+    - Patient: Einunddreißig.
+  hws_manuell:
+    - Kollege: (kniet sich hinter ihn und stabilisiert den Kopf)
+    - Patient: Ey, lass das!
+  atemwege_freimachen:
+    - Befund: Atemwege frei.
+  atmung_fragen:
+    - Patient: Luft hab ich.
+  atmung_beurteilen:
+    - Befund: Atmung ruhig, regelmäßig, ca. 16/min.
+  schmerz_atmen:
+    - Patient: Nö.
+  zyanose:
+    - Befund: Keine Zyanose.
+  af_zaehlen:
+    - Befund: Atemfrequenz 16.
+  spo2:
+    - Befund: SpO2 97 %.
+  auskultation:
+    - Befund: Lunge beidseits belüftet, keine Nebengeräusche.
+  thorax:
+    - Befund: Brustkorb stabil, keine Prellmarken.
+  hautfarbe:
+    - Befund: Haut warm, gerötet.
+  puls:
+    - when: {anisokor: true}
+      say:
+        - Befund: Puls langsam, kräftig, ca. 56.
+    - say:
+        - Befund: Puls regelmäßig, ca. 88.
+  rekap:
+    - Befund: Rekap unter 2 Sekunden.
+  rr:
+    - when: {anisokor: true}
+      say:
+        - Befund: RR 175/95.
+    - say:
+        - Befund: RR 140/85.
+  trauma_check:
+    - Befund: Bauch weich, Becken stabil, Oberschenkel ohne Schwellung.
+  pupillen:
+    - when: {anisokor: true}
+      say:
+        - Befund: Die rechte Pupille ist deutlich weiter als die linke und reagiert träge auf Licht.
+    - say:
+        - Befund: Pupillen isokor, reagieren prompt auf Licht.
+  bz:
+    - Befund: BZ 98 mg/dl.
+  fast:
+    - when: {anisokor: true}
+      say:
+        - Befund: Er befolgt keine Aufforderungen mehr. Der linke Arm bewegt sich auf Schmerzreiz weniger als der rechte.
+    - say:
+        - Befund: Gesicht symmetrisch, beide Arme gleich kräftig, Sprache leicht verwaschen.
+  dms:
+    - Befund: Durchblutung, Motorik und Gefühl an Armen und Beinen unauffällig.
+  bodycheck:
+    - Befund: Platzwunde und Schwellung an der rechten Schläfe, Schürfungen an beiden Händen. Sonst keine Verletzungen.
+  temperatur:
+    - Befund: Temperatur 36,4 °C.
+  frieren_fragen:
+    - Patient: Nee. Bisschen.
+  decke:
+    - Patient: (lässt es geschehen)
+  nicht_aufstehen:
+    - when: {aufklaeren: false}
+      say:
+        - Patient: Ich steh auf, wann ich will.
+    - say:
+        - Patient: (bleibt sitzen) Na gut.
+  aufklaeren:
+    - Patient: Krankenhaus? Wegen 'ner Beule? (fasst sich an den Kopf) Na gut … der Kopf tut echt komisch weh.
+  brechbeutel:
+    - Patient: (nimmt den Beutel)
+  sample_allergie:
+    - Patient: Nö.
+  sample_medikamente:
+    - Patient: Nix.
+  sample_vorerkrankung:
+    - Patient: Nix. Bin fit.
+  sample_mahlzeit:
+    - Umstehende: Döner um elf. Und dann halt Bier. Und Kurze.
+  sample_risiko:
+    - Umstehende: Der trinkt halt gern. Sonst nix.
+  sample:
+    - Patient: Keine Allergien, keine Medikamente. Bisschen was getrunken.
+  seitenlage:
+    - when: {bewusstlos: false}
+      refused: true
+      say:
+        - Kollege: Der ist noch wach, der lässt sich nicht in die Seitenlage legen.
+    - say:
+        - Befund: Er liegt in stabiler Seitenlage, Kopf überstreckt, Mund tiefster Punkt.
+  laut_ansprechen:
+    - when: {bewusstlos: true}
+      say:
+        - Befund: Keine Reaktion.
+    - say:
+        - Patient: Ja! Ich hör dich doch!
+  schmerzreiz:
+    - when: {bewusstlos: true}
+      say:
+        - Befund: Auf Schmerzreiz ungezielte Bewegung, die Augen bleiben zu.
+    - say:
+        - Patient: Au! Spinnst du?
+  atemkontrolle:
+    - Befund: Atmung normal, ca. 14 pro Minute.
+  reevaluation:
+    - when: {anisokor: true}
+      say:
+        - Befund: Kaum noch ansprechbar, rechte Pupille weit, Puls 56, RR 175/95. Atmung noch regelmäßig.
+    - when: {eingetruebt: true}
+      say:
+        - Befund: Er ist schläfriger geworden, öffnet die Augen nur auf Ansprache. Pupillen noch isokor.
+    - say:
+        - Befund: Unverändert wach und laut, Pupillen isokor, Puls 88, RR 140/85.
+
+events:
+  - at: 60
+    when: {nicht_aufstehen: false, aufklaeren: false}
+    say:
+      - Patient: (steht auf) So, ich geh jetzt nach Hause. Tschüss!
+    expect: {any: [nicht_aufstehen, aufklaeren], within: 30, label: "Nicht gehen lassen (aufgeklärt)"}
+  # ENTWURF Verlauf – Zeiten und Befunde fachlich gegenlesen
+  - at: 180
+    say:
+      - Patient: (stöhnt) Mir ist schlecht … (übergibt sich)
+      - Befund: Dennis wird ruhiger und schläfriger, die Augen fallen ihm zu.
+    set: {eingetruebt: true}
+    expect: {any: [reevaluation, gcs, pupillen, reaktion, nachforderung], within: 45, label: "Eintrübung bemerkt (erneut untersucht)"}
+  - at: 300
+    say:
+      - Befund: Er reagiert nur noch auf lauten Zuruf, murmelt unverständlich.
+    set: {anisokor: true}
+    request: [NEF]
+    expect: {any: [nachforderung], within: 60, label: "Bei Eintrübung NEF nachgefordert"}
+  - at: 420
+    say:
+      - Befund: Dennis sackt zur Seite und reagiert nicht mehr. Er atmet.
+    set: {bewusstlos: true}
+    expect: {any: [seitenlage, atemkontrolle, laut_ansprechen], within: 30, label: "Bewusstlosigkeit erkannt (Atemkontrolle, Seitenlage)"}
+
+silence:
+  - when: {eingetruebt: false}
+    say:
+      - Patient: Und jetzt? Kann ich gehen?
+      - Umstehende: Lasst ihn doch, der ist nur voll!
+  - say:
+      - Umstehende: Ey, warum ist der so müde? Dennis?
+
+alone:
+  - say:
+      - Umstehende: Ey! Und was mach ich jetzt mit dem?
+
+key_actions:
+  - label: Hergang und kurze Bewusstlosigkeit erfragt
+    any: [was_passiert, mechanismus, liegedauer]
+  - label: HWS stabilisiert
+    any: [hws_manuell]
+  - label: Nicht gehen lassen (aufgeklärt)
+    any: [aufklaeren, nicht_aufstehen]
+    critical: true
+  - label: Pupillen kontrolliert
+    phase: full
+    any: [pupillen]
+    critical: true

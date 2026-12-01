@@ -17,6 +17,7 @@ voices:
   reference:
     Umstehende: "Da hinten hat jemand was gezündet, und der ganze Rauch kam zu uns. Sie hat Asthma. Ihr Medikament liegt im Auto!"
 
+state: {behandlungsraum_da: true}   # DOM/Millerntor: Behandlungsraum vorhanden
 conscious: true
 trauma: false
 request: {required: [RTW, NEF]}   # wie Fall 04: schwerer Asthmaanfall, hier noch mit Rauch (Entscheidung Lea, 01.12.2026)

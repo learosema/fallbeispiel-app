@@ -15,22 +15,22 @@ steps:
   - say: Hallo, wir sind vom DRK. Was ist passiert?
     why: Der Zeuge hat alles gesehen – schon hier fällt „ohne zu bremsen“.
   - phase: Drehen und Helm ab
-  - say: Wir drehen ihn achsengerecht auf den Rücken, ich führe den Kopf mit. Tim, du gehst ans Becken.
+  - say: Wir drehen sie achsengerecht auf den Rücken, ich führe den Kopf mit. Tim, du gehst ans Becken.
     why: In Bauchlage mit Helm kannst du weder Atemwege freimachen noch die Atmung kontrollieren.
   - say: Ich halte den Kopf, du öffnest Visier und Kinnriemen, dann ziehst du den Helm vorsichtig ab.
     why: Immer zu zweit – eine Person stabilisiert Kopf und Nacken, die andere zieht den Helm, erst über das Kinn, dann über den Hinterkopf.
   - phase: Atemwege und Atemkontrolle
   - say: Ich mache die Atemwege frei, Kopf überstrecken, Kinn anheben.
   - say: Atemkontrolle, sehen, hören, fühlen, zehn Sekunden.
-  - say: Atmung normal. Ich bringe ihn in die stabile Seitenlage.
+  - say: Atmung normal. Ich bringe sie in die stabile Seitenlage.
   - say: Kollege, mach bitte die Absaugpumpe bereit.
   - say: Tim, hol bitte Schaufeltrage und Vakuummatratze vom Wagen.
     why: Zu dritt kann einer gehen, ohne dass der Patient allein ist. Bis er zurück ist, dauert es etwa zwei Minuten.
-  - say: Wir decken ihn mit der Rettungsdecke zu und legen eine Decke unter.
+  - say: Wir decken sie mit der Rettungsdecke zu und legen eine Decke unter.
   - phase: Funkspruch
   - say: RotkreuzHamburg von EVT1, kommen.
   - say: >
-      Wir haben hier einen Patienten, männlich, Anfang sechzig, Motorradsturz bei Schrittgeschwindigkeit, bewusstlos,
+      Wir haben hier eine Patientin, weiblich, Anfang sechzig, Motorradsturz bei Schrittgeschwindigkeit, bewusstlos,
       Atmung normal, in stabiler Seitenlage, ist laut Zeugen ohne zu bremsen umgekippt, Verdacht auf ein D-Problem,
       wir benötigen RTW und NEF, kommen.
   - say: EVT1 Ende.
@@ -47,41 +47,41 @@ steps:
   - say: Ich taste Bauch, Becken und Oberschenkel ab.
   - phase: D
   - say: Ich bestimme den GCS.
-    why: Links wehrt er gezielt ab, rechts kaum – ein Seitenunterschied.
+    why: Links wehrt sie gezielt ab, rechts kaum – ein Seitenunterschied.
   - say: Ich leuchte mit der Lampe in die Augen.
   - say: Ich messe den Blutzucker.
   - say: Ich prüfe Durchblutung, Motorik und Sensibilität an allen vier Gliedmaßen.
   - phase: E
-  - say: Wie genau ist er gestürzt? Wie schnell waren Sie unterwegs?
+  - say: Wie genau ist sie gestürzt? Wie schnell waren Sie unterwegs?
     why: Schrittgeschwindigkeit, ohne zu bremsen – der Sturz erklärt die schlaffe rechte Seite nicht.
-  - say: Seit wann genau liegt er hier? Wissen Sie die Uhrzeit?
-  - say: Wissen Sie, ob er Medikamente nimmt, Allergien oder Vorerkrankungen hat?
-  - say: Wissen Sie, wann er zuletzt etwas gegessen hat?
-  - say: Raucht er, trinkt er Alkohol?
-  - say: Ich untersuche ihn jetzt einmal von Kopf bis Fuß.
+  - say: Seit wann genau liegt sie hier? Wissen Sie die Uhrzeit?
+  - say: Wissen Sie, ob sie Medikamente nimmt, Allergien oder Vorerkrankungen hat?
+  - say: Wissen Sie, wann sie zuletzt etwas gegessen hat?
+  - say: Raucht sie, trinkt sie Alkohol?
+  - say: Ich untersuche sie jetzt einmal von Kopf bis Fuß.
   - phase: Umlagern
   - wait: "Tim: (kommt"
     meanwhile:
       - Ich kontrolliere noch einmal die Atmung.
       - Ich fühle noch einmal den Puls.
-  - say: Wir lagern ihn mit der Schaufeltrage auf die Vakuummatratze um, in Seitenlage.
-    why: Lukas hält den Kopf, du und Tim schiebt die Schaufeltrage unter. In der Matratze bleibt er in Seitenlage und ist für den Transport fixiert.
+  - say: Wir lagern sie mit der Schaufeltrage auf die Vakuummatratze um, in Seitenlage.
+    why: Lukas hält den Kopf, du und Tim schiebt die Schaufeltrage unter. In der Matratze bleibt sie in Seitenlage und ist für den Transport fixiert.
   - phase: Reevaluation und Betreuung bis zum Eintreffen
   - say: Reevaluation. Ich kontrolliere die Atmung noch einmal.
   - wait: Rettungsdienst
     meanwhile:
       - Ich kontrolliere noch einmal die Atmung.
       - Ich messe noch einmal die Sättigung.
-      - Sie haben gut geholfen. Wir bleiben bei ihm, bis der Rettungsdienst da ist.
+      - Sie haben gut geholfen. Wir bleiben bei ihr, bis der Rettungsdienst da ist.
       - Ich fühle noch einmal den Puls.
   - phase: Übergabe
-  - say: Übergabe. Das ist Herr Werner Lindner, etwa 60 Jahre alt.
+  - say: Übergabe. Das ist Frau Monika Lindner, etwa 60 Jahre alt.
   - say: Laut Zeugen kurz nach zwei bei Schrittgeschwindigkeit ohne zu bremsen nach rechts gezogen und umgekippt, lag in Bauchlage mit Helm.
-  - say: Wir haben ihn zu zweit gedreht und den Helm abgenommen.
+  - say: Wir haben sie achsengerecht gedreht und den Helm zu zweit abgenommen.
   - say: GCS 8, rechter Arm und rechtes Bein schlaff, rechter Mundwinkel hängt.
   - say: Atmung normal mit 16 pro Minute, Sättigung 95 Prozent, Puls 88 leicht unregelmäßig.
   - say: Blutdruck 185 zu 105, Blutzucker 112.
   - say: Schürfwunde am rechten Knie, sonst keine äußeren Verletzungen. Nimmt Tabletten wegen Herzstolpern, sonst nichts bekannt.
-  - say: Maßnahmen haben wir stabile Seitenlage, Absaugbereitschaft und Wärmeerhalt gemacht, er liegt in Seitenlage auf der Vakuummatratze.
+  - say: Maßnahmen haben wir stabile Seitenlage, Absaugbereitschaft und Wärmeerhalt gemacht, sie liegt in Seitenlage auf der Vakuummatratze.
   - say: Verdacht auf ein D-Problem, die Halbseitenzeichen passen nicht zum leichten Sturz.
   - say: Habt ihr noch Fragen?

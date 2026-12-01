@@ -1,0 +1,196 @@
+# ENTWURF – fachlich gegenlesen (CO-Befunde, Eigenschutz, Feuerwehr, Sauerstoff)
+id: k-imbiss
+group: Komplexe Fallbeispiele
+letter: E
+title: Kopfschmerzen am Imbisswagen
+teaser: Zwei Leute, ein Brummschädel
+dispatch: "Funkmeldung DOM: Imbisswagen am Heiligengeistfeld, Mitarbeiterin mit starken Kopfschmerzen und Übelkeit, ihr Kollege fühlt sich auch nicht gut."
+debrief_notes: >
+  Frau Yılmaz (45) sitzt vor ihrem Imbisswagen: Kopfschmerz, Übelkeit, Schwindel, etwas verlangsamt. Ihr Kollege
+  liegt drinnen auf dem Boden. Im Wagen läuft seit dem Morgen ein Gasheizstrahler, die Tür war wegen der Kälte zu. Der
+  Rauchmelder ist still – er erkennt kein Kohlenmonoxid (CO). Mehrere Betroffene mit denselben Beschwerden plus
+  Gasheizung in einem engen Raum: Verdacht auf CO-Vergiftung. Erwartet: Eigenschutz – nicht ohne Atemschutz in den
+  Wagen, Feuerwehr nachfordern (sie holt den Kollegen heraus), Frau Yılmaz weiter weg an die frische Luft, hochdosiert
+  Sauerstoff, nicht aufstehen. Die Sättigung zeigt bei CO trügerisch gute Werte (98 %) – das Pulsoxymeter unterscheidet
+  CO nicht von Sauerstoff.
+
+reaction: abnormal      # etwas verlangsamt → in Teambesprechung und Funkspruch nennen
+voices:
+  Patient: A 45-year-old woman from Hamburg with a slight Turkish accent, native-level German speaker, tired and dazed, holds his head, speaks slowly. Declarative sentences end with a clearly falling intonation.
+  Umstehende: A German woman in her sixties, native German speaker, runs the neighbouring candy stall, worried and quick. Declarative sentences end with a clearly falling intonation.
+
+conscious: true
+trauma: false
+request: {required: [RTW, Feuerwehr], optional: [NEF]}
+funk_early: [lage_pruefen, was_passiert]   # Gefahr und zweite Betroffene: Feuerwehr sofort
+skip: [hws]
+state: {behandlungsraum_da: true}
+
+orientation:
+  person:
+    - Patient: "Yılmaz … Aylin Yılmaz."
+  ort:
+    - Patient: "DOM … mein Wagen."
+  zeit:
+    - Patient: "Freitag … oder? Abends."
+  situation:
+    - Patient: "Mir ist so schlecht … und der Kopf … und Emre ist drin, dem geht's auch nicht gut."
+
+responses:
+  lage_pruefen:
+    - when: {angefordert_feuerwehr: false}
+      say:
+        - Befund: "Imbisswagen zwischen den Buden, Tür angelehnt, drinnen glüht ein Gasheizstrahler, warme stickige Luft kommt heraus. Eine Frau, etwa Mitte vierzig, sitzt auf einer Getränkekiste vor dem Wagen und hält sich den Kopf. Drinnen auf dem Boden liegt ein Mann. Der Rauchmelder an der Decke ist still. Die Nachbarin vom Süßwarenstand ist bei ihr."
+    - say:
+        - Befund: "Imbisswagen, die Feuerwehr ist alarmiert, niemand geht hinein. Frau Yılmaz sitzt vor dem Wagen."
+  gefahr_beseitigen:
+    - refused: true
+      say:
+        - Kollege: Da drin brennt ein Gasheizer und zwei Leute haben Kopfschmerzen. Ohne Atemschutz gehen wir da nicht rein, das macht die Feuerwehr.
+  reingehen:   # die Falle: ohne Atemschutz hinein – Lukas hält dich zurück
+    - refused: true
+      say:
+        - Kollege: (hält dich am Arm fest) Stopp! Gasheizer, geschlossener Wagen, zwei Leute mit Kopfschmerzen. Da drin ist vielleicht Kohlenmonoxid. Ohne Atemschutz gehen wir da nicht rein, das macht die Feuerwehr!
+      set: {reingehen_versucht: true}
+  aus_gefahr_bringen:
+    - say:
+        - Befund: (Ihr bringt Frau Yılmaz ein paar Meter weg vom Wagen an die frische Luft, sie setzt sich auf eine Bank.)
+      set: {weg_vom_wagen: true}
+  platz_schaffen:
+    - Umstehende: (hält Neugierige vom Wagen fern)
+  blutung_pruefen:
+    - Befund: Keine Blutung.
+  vorstellen:
+    - Patient: (langsam) Hallo … mir ist so … komisch.
+  was_passiert:
+    - Patient: Seit Mittag Kopfschmerzen … immer schlimmer. Jetzt ist mir schlecht. Und Emre … der hat sich hingelegt, der sagt nichts mehr.
+    - Umstehende: Bei der Kälte haben die den ganzen Tag die Tür zu und den Heizer an.
+  mechanismus:
+    - Patient: Nein … hingefallen bin ich nicht.
+  symptombeginn:
+    - Patient: Mittags … so um zwölf. Seitdem immer schlimmer.
+  beschwerden_fragen:
+    - Patient: Kopf … tut so weh. Übel. Schwindelig. Und so müde.
+  schmerz_beschreiben:
+    - Patient: Pochend … der ganze Kopf. Wie nach einer Party, aber ich hab nichts getrunken.
+  beruhigen:
+    - Patient: (nickt langsam) Und Emre?
+  reaktion:
+    - Befund: Wach, antwortet verlangsamt und etwas verwirrt, wiederholt Fragen.
+  gcs:
+    - Befund: Wach, GCS 14 (verbal 4, leicht verwirrt).
+  orientierung:
+    - Patient: Aylin Yılmaz … DOM … Freitag? Emre ist drin.
+  alter_fragen:
+    - Patient: Fünfundvierzig.
+  atemwege_freimachen:
+    - Befund: Atemwege frei.
+  atmung_fragen:
+    - Patient: Luft … geht. Bisschen kurz.
+  atmung_beurteilen:
+    - Befund: Atmung etwas schnell, ca. 22/min, regelmäßig, keine Atemnot zu sehen.
+  schmerz_atmen:
+    - Patient: Nein.
+  zyanose:
+    - Befund: Keine Zyanose. Die Gesichtsfarbe ist eher rosig.
+  af_zaehlen:
+    - Befund: Atemfrequenz 22.
+  spo2:
+    - Befund: SpO2 98 %.
+  auskultation:
+    - Befund: Lunge beidseits belüftet, keine Nebengeräusche.
+  hautfarbe:
+    - Befund: Haut warm und rosig, etwas verschwitzt.
+  puls:
+    - Befund: Puls schnell, regelmäßig, ca. 108.
+  rekap:
+    - Befund: Rekap unter 2 Sekunden.
+  rr:
+    - Befund: RR 145/90.
+  sauerstoff:
+    - Kollege: (legt die Sauerstoffmaske an, hohe Flussrate)
+    - Patient: (atmet tief) Der Kopf … ein bisschen besser.
+  oberkoerper_hoch:
+    - Befund: (sitzt angelehnt)
+  nicht_aufstehen:
+    - Patient: Ich muss doch zu Emre … (bleibt dann sitzen)
+  brechbeutel:
+    - Patient: (nimmt den Beutel) Danke … mir ist so schlecht.
+  frieren_fragen:
+    - Patient: Kalt … ja, hier draußen schon.
+  decke:
+    - Patient: (lässt sich zudecken)
+  temperatur:
+    - Befund: Temperatur 36,9 °C.
+  fast:
+    - Befund: Gesicht symmetrisch, beide Arme gleich kräftig, Sprache langsam, aber klar.
+  pupillen:
+    - Befund: Pupillen isokor, reagieren prompt auf Licht.
+  bz:
+    - Befund: BZ 104 mg/dl.
+  bodycheck:
+    - Befund: Keine Verletzungen.
+  dms:
+    - Befund: Durchblutung, Motorik und Gefühl an Armen und Beinen unauffällig.
+  sample_allergie:
+    - Patient: Keine.
+  sample_medikamente:
+    - Patient: Nix.
+  sample_vorerkrankung:
+    - Patient: Nix. Bin gesund.
+  sample_mahlzeit:
+    - Patient: Mittags … Pommes. Seitdem keinen Hunger.
+  sample_risiko:
+    - Patient: Ich rauch. Aber das ist nicht … von heute.
+  sample:
+    - Patient: Keine Allergien, keine Medikamente, gesund. Seit Mittag Kopfschmerzen.
+  aufklaeren:
+    - Patient: (nickt) Krankenhaus … ja. Und Emre auch.
+  reevaluation:
+    - when: {sauerstoff: true}
+      say:
+        - Befund: Unter Sauerstoff etwas klarer, Puls 100, SpO2 99 %. Der Kopfschmerz ist noch da.
+    - say:
+        - Befund: Sie wird schläfriger, Puls 112, SpO2 98 %. Sie übergibt sich fast.
+
+events:
+  - at: 90
+    when: {angefordert_feuerwehr: false}
+    say:
+      - Patient: (steht schwankend auf) Ich hol … Emre da raus.
+      - Umstehende: Soll ich mal reingehen und die Tür aufreißen?
+    expect: {any: [nachforderung, nicht_aufstehen], within: 30, label: "Niemand geht ohne Atemschutz hinein (Feuerwehr nachgefordert)"}
+  - at: 180
+    when: {sauerstoff: false}
+    say:
+      - Befund: Frau Yılmaz wird schläfrig und muss sich übergeben.
+    expect: [sauerstoff]
+  # ENTWURF: Feuerwehr ca. 4 min nach der Nachforderung
+  - at: 240
+    since: angefordert_feuerwehr
+    say:
+      - Befund: Die Feuerwehr trifft ein. Zwei Kräfte mit Atemschutz holen den Kollegen aus dem Wagen, drehen den Gasheizer ab und lüften. Ihr CO-Messgerät piept laut.
+      - Befund: Der Kollege ist bewusstlos und atmet. Eine zweite Streife übernimmt ihn.
+    set: {elif_raus: true}
+
+silence:
+  - when: {elif_raus: false}
+    say:
+      - Patient: Was ist … mit Emre?
+      - Umstehende: Da liegt doch noch jemand drin!
+  - say:
+      - Patient: (hält sich den Kopf) Mein Kopf …
+
+key_actions:
+  - label: Feuerwehr nachgefordert (Gefahr im Wagen, zweite Betroffene)
+    any: [nachforderung]
+    critical: true
+    within: 120
+  - label: Sauerstoff hochdosiert (Sättigung bei CO trügerisch)
+    phase: full
+    any: [sauerstoff]
+    critical: true
+  - label: Weg vom Wagen an die frische Luft
+    any: [aus_gefahr_bringen]
+  - label: Nicht aufstehen lassen
+    any: [nicht_aufstehen]

@@ -17,6 +17,7 @@ voices:
   Patient: A 28-year-old German man, native German speaker, drunk, nasal voice from a bleeding nose, a little slurred and grumpy.
   Umstehende: A German man in his late twenties, native German speaker, the patient's friend, tipsy, excited and annoyed, colloquial.
 
+state: {behandlungsraum_da: true}   # DOM/Millerntor: Behandlungsraum vorhanden
 conscious: true
 trauma: true
 skip: [hws]   # Blut im Rachen: Vorbeugen (Aspirationsschutz) hat Vorrang vor der HWS-Stabilisierung – beides zusammen geht nicht (Entscheidung Lea, 01.12.2026)

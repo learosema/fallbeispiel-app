@@ -127,3 +127,10 @@ def test_shock_position_corrected_after_warning(clf):
     run = run_at(clf, "bw-sommer", [(10, "beine hoch"), (45, None), (55, "stabile seitenlage")])
     [w] = lagerung(run)
     assert w["status"] == evaluate.OK
+
+
+def test_shock_position_in_heart_failure_needs_correcting(clf):
+    run = run_at(clf, "k-herz", [(10, "wir legen ihn flach hin und machen die beine hoch"), (45, None), (100, None)])
+    assert any("Brodeln" in l.text for t in run.turns for l in t.lines)
+    [w] = lagerung(run)
+    assert w["status"] == evaluate.MISSING

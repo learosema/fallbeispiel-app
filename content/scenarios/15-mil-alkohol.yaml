@@ -15,6 +15,7 @@ voices:
   Patient: A 34-year-old German man, native German speaker, heavily drunk, mumbling and slurring, barely coherent. Declarative sentences end with a clearly falling intonation.
   Umstehende: A German man in his thirties, native German speaker, football fan and friend of the patient, tipsy, loud and colloquial. Declarative sentences end with a clearly falling intonation.
 
+state: {behandlungsraum_da: true}   # DOM/Millerntor: Behandlungsraum vorhanden
 conscious: true
 trauma: true
 request: {required: [RTW], optional: [NEF]}

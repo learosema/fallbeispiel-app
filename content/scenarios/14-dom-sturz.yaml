@@ -20,7 +20,7 @@ conscious: true
 trauma: true
 request: {required: [RTW, NEF]}
 funk_early: [lage_pruefen]   # Polytrauma, du bist zuerst da: früh nachfordern
-state: {gestaut: false}
+state: {behandlungsraum_da: true, gestaut: false}
 
 orientation:   # Orientierung in Teilen – „Wie heißen Sie?“ beantwortet nur den Namen (Rückmeldung Lea, 30.11.2026)
   person:
