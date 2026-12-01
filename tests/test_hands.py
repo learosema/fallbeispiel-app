@@ -89,7 +89,7 @@ def test_taking_over_the_head(clf):
     run = play(clf, "basis-sturz", ["Kollege, halt bitte den Kopf", "Ich übernehme den Kopf, du holst die Decke",
                                     "Ich fühle den Puls", "Kollege, nimm wieder den Kopf", "Ich fühle den Puls"])
     assert run.turns[1].by == {"hws_manuell": hands.ME, "decke": hands.COLLEAGUE}
-    assert "(Du übernimmst den Kopf, der Kollege hat die Hände frei.)" in texts(run.turns[1])
+    assert "(Du übernimmst den Kopf, Lukas hat die Hände frei.)" in texts(run.turns[1])
     assert "Patient: Oh – muss das sein?" not in [f"{l.who}: {l.text}" for l in run.turns[1].lines]  # nur beim ersten Mal
     assert "puls" in run.turns[2].refused
     assert run.turns[3].by == {"hws_manuell": hands.COLLEAGUE}
@@ -157,9 +157,9 @@ def test_evaluation_shows_who_did_it(clf):
     run = play(clf, "basis-sturz", ["Kollege, halt bitte den Kopf", "Ich übernehme den Kopf, du holst die Decke"])
     res = evaluate.evaluate(run)
     hws = next(it for sec in res["sections"] for it in sec["items"] if it["id"] == "hws")
-    assert hws["by"] == "Kollege"
-    assert any(c.startswith("Kopf (HWS) gehalten: Kollege ab 0:08, du ab 0:16") for c in res["course"])
-    assert "(Kollege)" in evaluate.as_text(res)
+    assert hws["by"] == "Lukas"
+    assert any(c.startswith("Kopf (HWS) gehalten: Lukas ab 0:08, du ab 0:16") for c in res["course"])
+    assert "(Lukas)" in evaluate.as_text(res)
 
 
 # ---------- Sichtschutz: wer die Decke hochhält, ist gebunden ----------
@@ -203,3 +203,14 @@ def test_shield_is_a_plus_not_a_must(clf):
 ])
 def test_who_holds_the_shield(text, who):
     assert hands.shield_actor(normalize(text)) == who
+
+
+# ---------- Der Kollege heißt Lukas (voices.yaml) ----------
+
+@pytest.mark.parametrize("text", ["Lukas, hol bitte die Decke", "lukas kannst du die decke holen"])
+def test_colleague_by_name(text):
+    assert hands.actors(text)[-1][2] == hands.COLLEAGUE, hands.actors(text)
+
+
+def test_other_names_are_still_bystanders():
+    assert hands.actors("Uwe, holen Sie bitte die Decke")[-1][2] != hands.COLLEAGUE

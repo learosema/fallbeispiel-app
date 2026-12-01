@@ -9,6 +9,7 @@
 
 roles:
   Kollege:
+    name: Lukas   # so heißt der Kollege in Anzeige, Erzählung und Anrede („Lukas, hol die Decke“); fest, damit die Clips passen
     design: A German man in his late twenties, native speaker, friendly and focused first-aid volunteer, calm but quick, natural everyday speech.
   Befund:
     design: A calm, neutral German male narrator in his fifties, native speaker, clear standard pronunciation like an audiobook reader, matter-of-fact, unhurried. Declarative statements with a clearly falling intonation at the end of every sentence, never rising like a question.

@@ -114,6 +114,18 @@ def _variants(raw: Any, where: str, refused: bool = False) -> list[Variant]:
 
 
 @cache
+def team_names() -> dict[str, str]:
+    """Namen der Rollen aus voices.yaml (`roles.Kollege.name: Lukas`). Intern bleibt die Rolle „Kollege“."""
+    data = yaml.safe_load((CONTENT_DIR / "voices.yaml").read_text(encoding="utf-8")) or {}
+    return {role: d["name"] for role, d in (data.get("roles") or {}).items() if isinstance(d, dict) and d.get("name")}
+
+
+def display_name(who: str) -> str:
+    """Wie ein Sprecher angezeigt und erzählt wird („Kollege“ → „Lukas“)."""
+    return team_names().get(who, who)
+
+
+@cache
 def intents() -> dict[str, Intent]:
     data = yaml.safe_load((CONTENT_DIR / "intents.yaml").read_text(encoding="utf-8"))
     out: dict[str, Intent] = {}

@@ -179,7 +179,7 @@ def transcript(sid: str, clf, embedder=None) -> dict[str, Any]:
             if step.get("phase"):
                 entries.append({"phase": step["phase"]})
             entries.append({"who": "me", "text": turn.text, "t": round(turn.t), "why": step.get("why")})
-        entries += [{"who": line.who, "text": line.text} for line in turn.lines]
+        entries += [{"who": line.who, "name": content.display_name(line.who), "text": line.text} for line in turn.lines]
     result = evaluate.evaluate(run, embedder)
     meta = scenario.meta
     return {

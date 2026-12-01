@@ -9,7 +9,7 @@ from typing import Any
 
 import re
 
-from .content import algorithm, intents
+from .content import algorithm, display_name, intents
 from .classifier import normalize
 from .engine import REACTION, Run, applies, compact, resolved
 from .hands import BYSTANDERS, COLLEAGUE, ME
@@ -42,7 +42,7 @@ def _quote(turn_idx: int, run: Run) -> str:
     return text if len(text) <= 90 else text[:87] + "…"
 
 
-WHO = {ME: "du", COLLEAGUE: "Kollege", BYSTANDERS: "Umstehende"}
+WHO = {ME: "du", COLLEAGUE: display_name("Kollege"), BYSTANDERS: "Umstehende"}
 # Kein Muss, aber ein Plus – steht unter „Gut gemacht“, wenn es gemacht wurde (Rückmeldung Lea, 30.11.2026)
 BONUS = {"abschirmen": "Sichtschutz vor Schaulustigen"}
 
@@ -488,11 +488,11 @@ def evaluate(run: Run, embedder=None) -> dict[str, Any]:
     after_tip = []
     for it in minute + full:
         if it["id"] in tipped and it["status"] != NA:
-            remark = "erst nach Tipp vom Kollegen" if it["status"] == OK else "trotz Tipp vom Kollegen"
+            remark = f"erst nach Tipp von {display_name('Kollege')}" if it["status"] == OK else f"trotz Tipp von {display_name('Kollege')}"
             it["note"] = f"{it['note']}; {remark}" if it["note"] else remark[0].upper() + remark[1:]
             it["tipped"] = True
             if it["status"] == OK:
-                after_tip.append(f"{it['short']} erst nach Tipp vom Kollegen")
+                after_tip.append(f"{it['short']} erst nach Tipp von {display_name('Kollege')}")
 
     ordered = sorted((it for it in minute if it["at"] is not None and it["status"] != NA), key=lambda it: it["at"])
     # nicht für die Reihenfolge: „unordered“ (Reaktion fällt beim Ansprechen auf) und der frühe Funk, wo er gewollt ist

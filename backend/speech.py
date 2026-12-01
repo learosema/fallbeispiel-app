@@ -109,13 +109,13 @@ def voice(scenario_id: str | None, role: str) -> Voice | None:
 
 def spoken(line: Line) -> tuple[str, str] | None:
     """Was vorgelesen wird und von wem (wie bisher im Frontend):
-    - eine reine Handlung in Klammern erzählt der Befund: „Kollege: (übernimmt die HWS)“ → „Kollege übernimmt die HWS“
+    - eine reine Handlung in Klammern erzählt der Befund: „Kollege: (übernimmt die HWS)“ → „Lukas übernimmt die HWS“ (Name aus voices.yaml)
     - Tonangaben neben gesprochenem Text entfallen: „(aufgelöst) Er ist umgefallen!“ → „Er ist umgefallen!“
     """
     text = re.sub(r"[*_#`]", "", line.text.strip())
     action = re.fullmatch(r"\(([^)]*)\)\.?", text)
     if action:
-        return ("Befund", action[1] if line.who == "Befund" else f"{line.who} {action[1]}")
+        return ("Befund", action[1] if line.who == "Befund" else f"{content.display_name(line.who)} {action[1]}")
     text = re.sub(r"\s+", " ", re.sub(r"\([^)]*\)", "", text)).strip()
     text = re.sub(r"\s+([.,!?;:…])", r"\1", text).strip('"').strip()  # „ein (…).“ → „ein.“
     return (line.who, text) if re.search(r"\w", text) else None
@@ -156,8 +156,8 @@ def clip(scenario_id: str | None, line: Line) -> Clip | None:
 
 # Texte, die das Frontend selbst vorliest (public/app.js); ein Test prüft, dass es sie dort noch gibt
 UI_LINES = [
-    Line("Befund", "Du triffst mit deinem Kollegen ein. Übe die 1. Minute nach SANmemo bis zum Funkspruch."),
-    Line("Befund", "Du triffst mit deinem Kollegen ein. Beginne mit der 1. Minute, danach geht der Einsatz weiter."),
+    Line("Befund", f"Du triffst mit deinem Kollegen {content.display_name('Kollege')} ein. Übe die 1. Minute nach SANmemo bis zum Funkspruch."),
+    Line("Befund", f"Du triffst mit deinem Kollegen {content.display_name('Kollege')} ein. Beginne mit der 1. Minute, danach geht der Einsatz weiter."),
 ] + [Line("Befund", f"Algorithmus {v}.") for v in ("Erfüllt", "Teilweise erfüllt", "Nicht erfüllt")]
 
 

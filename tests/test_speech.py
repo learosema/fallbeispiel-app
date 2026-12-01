@@ -32,7 +32,7 @@ def test_piper_spells_callsign_and_abbreviations():
 
 
 def test_spoken_narrates_actions_and_drops_stage_directions():
-    assert speech.spoken(Line("Kollege", "(übernimmt die HWS)")) == ("Befund", "Kollege übernimmt die HWS")
+    assert speech.spoken(Line("Kollege", "(übernimmt die HWS)")) == ("Befund", "Lukas übernimmt die HWS")
     assert speech.spoken(Line("Befund", "(keine Reaktion)")) == ("Befund", "keine Reaktion")
     assert speech.spoken(Line("Umstehende", "(aufgelöst) Er ist umgefallen!")) == ("Umstehende", "Er ist umgefallen!")
     assert speech.spoken(Line("Befund", "Du triffst ein (Funkrufname EVT1). Los.")) == ("Befund", "Du triffst ein. Los.")

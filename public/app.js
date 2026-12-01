@@ -96,7 +96,7 @@
       li.className = "msg " + (WHO_CLASS[seg.who] || "them");
       const who = document.createElement("span");
       who.className = "who";
-      who.textContent = seg.who;
+      who.textContent = seg.name || seg.who;
       const colon = document.createElement("span");
       colon.className = "visually-hidden";
       colon.textContent = ": ";
@@ -198,8 +198,8 @@
     keepAwake();
     const dispatch = s.dispatch.replace(/^Einsatzmeldung:\s*/, "Einsatzmeldung: ");
     const intro = mode === "minute"
-      ? `Du triffst mit deinem Kollegen ein (Funkrufname ${settings.callsign}, Leitstelle ${settings.dispatcher}). Übe die 1. Minute nach SANmemo bis zum Funkspruch.`
-      : "Du triffst mit deinem Kollegen ein. Beginne mit der 1. Minute, danach geht der Einsatz weiter.";
+      ? `Du triffst mit deinem Kollegen Lukas ein (Funkrufname ${settings.callsign}, Leitstelle ${settings.dispatcher}). Übe die 1. Minute nach SANmemo bis zum Funkspruch.`
+      : "Du triffst mit deinem Kollegen Lukas ein. Beginne mit der 1. Minute, danach geht der Einsatz weiter.";
     addMsg(dispatch, "sys");
     addMsg(intro, "sys");
     // nacheinander vorlesen (speak() bricht laufende Ausgaben ab, deshalb abwarten)
@@ -359,7 +359,7 @@
   function spokenText(seg) {
     const text = seg.text.trim();
     const action = text.match(/^\(([^)]*)\)\.?$/);
-    if (action) return { text: seg.who === "Befund" ? action[1] : `${seg.who} ${action[1]}`, narration: true };
+    if (action) return { text: seg.who === "Befund" ? action[1] : `${seg.name || seg.who} ${action[1]}`, narration: true };
     return { text: text.replace(/\([^)]*\)/g, "").replace(/\s+/g, " ").trim(), narration: false };
   }
   async function speakReply(segs) {

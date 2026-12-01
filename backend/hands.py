@@ -15,7 +15,10 @@ from __future__ import annotations
 import re
 from typing import Any
 
-from .content import Intent, Line, Variant
+from .content import Intent, Line, Variant, team_names
+
+# Der Kollege hat einen Namen (voices.yaml) – „Lukas, hol die Decke“ ist wie „Kollege, hol die Decke“
+_NAME = re.escape(team_names().get("Kollege", "kollege").lower())
 
 ME, COLLEAGUE, BYSTANDERS = "ich", "kollege", "umstehende"
 KOPF = "kopf"  # Zustand: wer hält die HWS (ME / COLLEAGUE / False)
@@ -23,10 +26,10 @@ SHIELD = "sichtschutz"  # Zustand: wer hält den Sichtschutz (ME / COLLEAGUE / B
 
 # Teilsätze: Satzzeichen und Bindewörter („ich halte den Kopf und du holst die Decke“)
 _SPLIT = re.compile(r"[.,;:!?\n]+|\s(?:und|dann|danach|außerdem|ausserdem|anschliessend|anschließend|sowie|während)\s")
-_VOCATIVE = re.compile(r"^\W*((hey|hallo|du|lieber|liebe|bitte) )*(kollege|kollegin|partner|partnerin)\W*$")
+_VOCATIVE = re.compile(r"^\W*((hey|hallo|du|lieber|liebe|bitte) )*(kollege|kollegin|partner|partnerin|" + _NAME + r")\W*$")
 # „gib mir den Verband“: Der Kollege reicht an, angelegt wird er von dir
 _HAND_ME = re.compile(r"\b(gib|reich|reiche|gebt|reicht) (\w+ ){0,1}mir\b|\blass mich\b")
-_COLLEAGUE = re.compile(r"\b(kollege|kollegin|du|kannst|könntest|koenntest|würdest|wuerdest|magst|übernimmst)\b")
+_COLLEAGUE = re.compile(r"\b(kollege|kollegin|" + _NAME + r"|du|kannst|könntest|koenntest|würdest|wuerdest|magst|übernimmst)\b")
 # Imperativ am Anfang des Teilsatzes, nur die kurze Form („hol“, „leg“, „miss“) – „lege …“ / „hole …“ ist oft
 # die 1. Person ohne „ich“ („Lege jetzt den Verband an“) und bleibt deshalb offen
 _IMPERATIVE = re.compile(
@@ -42,8 +45,8 @@ _OPEN = "offen"
 _BYSTANDER = re.compile(r"\b(sie|ihnen|jemand|umstehende\w*|ordner|freund\w*|freundin\w*|angehörige\w*|familie|frau|mann"
                         r"|ehefrau|ehemann|partner\w*|tochter|sohn|mutter|vater|eltern|oma|opa|kumpel|begleitung|kinder)\b")
 # Anrede mit Namen vorn („Lea, kannst du …“) – gemeint ist jemand vor Ort, nicht der Kollege
-_NAMED = re.compile(r"^(?!(okay|ok|so|gut|also|hey|hallo|bitte|jetzt|achtung|du|und|ja|nein|moment|kollege|kollegin)\b)[a-zäöüß]+,")
-_EXPLICIT_COLLEAGUE = re.compile(r"\b(kollege|kollegin)\b")
+_NAMED = re.compile(r"^(?!(okay|ok|so|gut|also|hey|hallo|bitte|jetzt|achtung|du|und|ja|nein|moment|kollege|kollegin|" + _NAME + r")\b)[a-zäöüß]+,")
+_EXPLICIT_COLLEAGUE = re.compile(r"\b(kollege|kollegin|" + _NAME + r")\b")
 # Richtung beim Helferwechsel – nur eindeutige Wendungen, sonst wird getauscht („Wechsel!“)
 _SWAP_TO_COLLEAGUE = re.compile(r"\bdu (drückst|übernimmst|bist dran)|\bübernimm\b|\bdrück du\b")
 _SWAP_TO_ME = re.compile(r"\bich (drücke|drück|übernehme|bin dran)\b")
@@ -122,7 +125,7 @@ SHIELD_HANDED = Line("Befund", "(Die Umstehenden übernehmen den Sichtschutz, eu
 ALREADY = {COLLEAGUE: Line("Kollege", "Ich halte den Kopf schon."),
            ME: Line("Kollege", "Du hältst den Kopf doch schon.")}
 SWAP_NOOP = {COLLEAGUE: Line("Kollege", "Ich drücke doch schon."), ME: Line("Kollege", "Du drückst doch schon.")}
-TAKE_OVER = {ME: Line("Befund", "(Du übernimmst den Kopf, der Kollege hat die Hände frei.)"),
+TAKE_OVER = {ME: Line("Befund", f"(Du übernimmst den Kopf, {team_names().get('Kollege', 'der Kollege')} hat die Hände frei.)"),
              COLLEAGUE: Line("Kollege", "(übernimmt den Kopf, du hast die Hände frei)")}
 
 
