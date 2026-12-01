@@ -59,8 +59,15 @@ responses:
     - Patient: (nickt, panisch)
   atemanweisung:
     - Patient: (versucht langsamer auszuatmen)
+  schocklage:   # ungünstig – 30 s zum Korrigieren, sonst Warnzeichen (Lea, 01.12.2026; ENTWURF)
+    - say:
+        - Befund: (liegt jetzt flach, Beine erhöht)
+        - Patient: (hustet, stemmt sich hoch) Nicht … liegen … keine Luft!
+      set: {flach: true}
   oberkoerper_hoch:
-    - Befund: (sitzt aufrecht, stützt die Arme ab)
+    - say:
+        - Befund: (sitzt aufrecht, stützt die Arme ab)
+      set: {flach: false}
   atemwege_freimachen:
     - Befund: Atemwege frei, leichte Heiserkeit, Rußspuren am Mundwinkel.
   atmung_fragen:
@@ -123,6 +130,12 @@ responses:
         - Befund: Atemnot unverändert, SpO2 89 %.
 
 events:
+  - at: 30
+    since: schocklage
+    when: {flach: true}
+    say:
+      - Befund: Im Liegen nimmt die Atemnot deutlich zu, Sophie ringt hustend nach Luft, die Lippen werden bläulich.
+    expect: {any: [oberkoerper_hoch], within: 20, label: "Ungünstige Lagerung korrigiert (Oberkörper hoch)"}
   - at: 60
     when: {aus_gefahr_bringen: false}
     say:

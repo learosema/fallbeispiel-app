@@ -1,0 +1,221 @@
+# ENTWURF – fachlich gegenlesen (Befunde, Eskalation, Schlüsselmaßnahmen). Übungsfall aus dem San-Kurs (Lea, 01.12.2026)
+id: k-atemnot
+group: Komplexe Fallbeispiele
+letter: B
+title: Kribbeln und Atemnot am Weihnachtsmarkt
+teaser: Nur eine Panikattacke?
+dispatch: "Funkmeldung Weihnachtsmarkt: Junge Frau mit Atemnot und Kribbeln in den Händen, Freundin sagt, sie hat das öfter."
+debrief_notes: >
+  Miriam (26) wirkt wie eine Hyperventilation: Angst, schnelle Atmung, Kribbeln in Händen und um den Mund, und die
+  Freundin kennt ihre Panikattacken. Die Diagnose musst du als San nicht stellen – entscheidend ist, dass du dich nicht
+  festlegst, bevor du gemessen hast. SpO2 89 %: Bei reiner Hyperventilation wäre die Sättigung gut. Dazu Herzrasen,
+  Stechen beim Einatmen und bläuliche Lippen – ein echtes B-Problem. Erwartet: Sättigung messen und ernst nehmen,
+  Oberkörper hoch, Sauerstoff, nicht aufstehen und nicht laufen lassen, RTW und Notarzt. Falle: Hyperventilationsmaske
+  (Rückatmung) – sie bekommt ohnehin zu wenig Sauerstoff.
+  Hintergrund für Neugierige: Pille, Rauchen, Langstreckenflug und die geschwollene Wade sprechen für eine
+  Lungenembolie. Wer das im SAMPLER und im Bodycheck findet, gibt dem Rettungsdienst eine starke Übergabe.
+
+reaction: abnormal      # ängstlich, spricht in kurzen Sätzen → in Teambesprechung und Funkspruch nennen
+voices:
+  Patient: A 26-year-old German woman, native German speaker, short of breath and frightened, speaks in short gasps between breaths. Declarative sentences end with a clearly falling intonation. Speaks standard German with a native German accent, no English or American accent.
+  Umstehende: A German woman in her mid twenties, native German speaker, the patient's friend, trying to sound calm, a bit dismissive at first, then worried. Declarative sentences end with a clearly falling intonation. Speaks standard German with a native German accent, no English or American accent.
+
+conscious: true
+trauma: false
+request: {required: [RTW, NEF]}
+funk_early: [atmung_fragen, atmung_beurteilen]   # Atemnot in kurzen Sätzen mit Herzrasen: früh nachfordern
+skip: [hws]
+state: {}
+
+orientation:
+  person:
+    - Patient: "Miriam … Koch."
+  ort:
+    - Patient: "Weihnachtsmarkt … am Rathaus."
+  zeit:
+    - Patient: "Freitag … abends."
+  situation:
+    - Patient: "Ich krieg … keine Luft … schon wieder so eine … Attacke."
+
+responses:
+  lage_pruefen:
+    - Befund: "Weihnachtsmarkt, Gang zwischen zwei Buden, kalt, Boden trocken, viel Betrieb, keine Gefahr. Eine junge Frau, etwa Mitte zwanzig, sitzt vornübergebeugt auf einer Bank und atmet schnell. Eine Freundin hält ihren Glühweinbecher."
+  platz_schaffen:
+    - Umstehende: (die Leute gehen weiter, die Freundin stellt die Becher ab)
+  blutung_pruefen:
+    - Befund: Keine Blutung.
+  vorstellen:
+    - Patient: (atmet schnell) Hallo … ich krieg … so schlecht Luft.
+  was_passiert:
+    - Umstehende: "(Freundin) Wir standen am Glühweinstand, und auf einmal hat sie nach Luft geschnappt. Sie hat manchmal Panikattacken, das ist bestimmt wieder so eine."
+    - Patient: (schüttelt den Kopf) Anders … als sonst.
+  symptombeginn:
+    - Umstehende: (Freundin) Vor vielleicht zehn Minuten. Ganz plötzlich.
+  beschwerden_fragen:
+    - Patient: Luft … und das Herz rast. Hände kribbeln. Und hier … (zeigt auf die rechte Brustseite) sticht es beim Einatmen.
+  schmerz_beschreiben:
+    - Patient: Stechend … rechts … nur beim Einatmen. Ganz plötzlich … gekommen.
+  beruhigen:
+    - Patient: (nickt, atmet weiter schnell) Okay … okay.
+  reaktion:
+    - Befund: Wach und zugewandt, ängstlich, spricht nur in kurzen Sätzen.
+  gcs:
+    - Befund: Wach, GCS 15, ängstlich.
+  orientierung:
+    - Patient: Miriam Koch … Weihnachtsmarkt … Freitagabend.
+  alter_fragen:
+    - Patient: Sechs… undzwanzig.
+  atemwege_freimachen:
+    - Befund: Atemwege frei.
+  atmung_fragen:
+    - Patient: Nein … ich krieg … nicht genug Luft.
+  atmung_beurteilen:
+    - Befund: Atmung schnell und flach, ca. 28/min, kein Pfeifen, sie spricht nur in kurzen Sätzen.
+  schmerz_atmen:
+    - Patient: Ja … rechts … beim Einatmen sticht es.
+  zyanose:
+    - Befund: Lippen leicht bläulich.
+  af_zaehlen:
+    - Befund: Atemfrequenz 28.
+  spo2:
+    - when: {sauerstoff: true}
+      say:
+        - Befund: SpO2 93 %.
+    - say:
+        - Befund: SpO2 89 %.
+  auskultation:
+    - Befund: Lunge beidseits belüftet, keine Nebengeräusche.
+  halsvenen:
+    - Befund: Halsvenen leicht gestaut.
+  hautfarbe:
+    - Befund: Haut blass, leicht schweißig.
+  puls:
+    - Befund: Puls schnell, regelmäßig, gut tastbar, ca. 124.
+  rekap:
+    - Befund: Rekap knapp 2 Sekunden.
+  rr:
+    - Befund: RR 105/70.
+  schocklage:   # ungünstig – 30 s zum Korrigieren, sonst Warnzeichen (Lea, 01.12.2026; ENTWURF)
+    - say:
+        - Befund: (liegt jetzt flach, Beine erhöht)
+        - Patient: (versucht sich aufzurichten) Im Liegen … ist es … noch schlimmer!
+      set: {flach: true}
+  oberkoerper_hoch:
+    - say:
+        - Befund: (sitzt aufrecht, angelehnt)
+        - Patient: So … geht's etwas besser.
+      set: {flach: false}
+  sauerstoff:
+    - Kollege: (bereitet den Sauerstoff vor und legt die Maske an)
+    - Patient: (atmet tief in die Maske)
+  atemanweisung:
+    - Patient: (versucht, langsamer zu atmen, schafft es nur kurz) Geht … nicht richtig.
+  nicht_aufstehen:
+    - Patient: (nickt)
+  frieren_fragen:
+    - Patient: Bisschen … ja.
+  decke:
+    - Patient: (zieht die Decke um die Schultern) Danke.
+  temperatur:
+    - Befund: Temperatur 37,2 °C.
+  fast:
+    - Befund: Gesicht symmetrisch, beide Arme werden gleich gehalten, Sprache klar, nur durch die Atemnot unterbrochen.
+  pupillen:
+    - Befund: Pupillen isokor, reagieren prompt auf Licht.
+  bz:
+    - Befund: BZ 102 mg/dl.
+  bodycheck:
+    - Befund: Keine Verletzungen. Die linke Wade ist sichtbar dicker als die rechte, warm und druckschmerzhaft.
+    - Patient: Das ist seit gestern so. Ich dachte … Muskelkater … vom Rucksack.
+  dms:
+    - Befund: Durchblutung, Motorik und Gefühl an Armen und Beinen unauffällig. Die linke Wade schmerzt beim Bewegen des Fußes.
+  sample_allergie:
+    - Patient: Keine.
+  sample_medikamente:
+    - Patient: Nur … die Pille.
+  sample_vorerkrankung:
+    - Patient: Panikattacken … manchmal. Sonst nichts.
+  sample_mahlzeit:
+    - Umstehende: (Freundin) Vorhin einen Crêpe. Und einen Glühwein.
+  sample_risiko:
+    - Patient: Ich rauche. Und … vor drei Tagen … zurückgeflogen. Aus Bangkok … zwölf Stunden.
+  sample:
+    - Patient: Allergien keine. Nur die Pille. Manchmal Panikattacken. Ich rauche.
+    - Umstehende: (Freundin) Und sie ist erst vor drei Tagen aus Thailand zurückgekommen.
+  rueckatmung:
+    - when: {spo2: true}
+      refused: true
+      say:
+        - Kollege: "Warte: Sättigung 89 %. Die bekommt eher zu wenig Sauerstoff. Rückatmung macht das nur schlimmer."
+    - refused: true
+      say:
+        - Kollege: Lass uns erst die Sättigung messen, bevor wir ihr die Hyperventilationsmaske geben.
+  aufklaeren:
+    - Patient: (nickt) Ins Krankenhaus … ja.
+  reevaluation:
+    - when: {sauerstoff: true}
+      say:
+        - Befund: Atemfrequenz 26, SpO2 93 % unter Sauerstoff, Puls 118, RR 105/70. Sie wirkt etwas ruhiger.
+    - say:
+        - Befund: Atemfrequenz 30, SpO2 87 %, Puls 130, RR 100/65. Die Lippen werden blauer.
+
+events:
+  - at: 30
+    since: schocklage
+    when: {flach: true}
+    say:
+      - Befund: Miriam ringt im Liegen nach Luft, die Lippen werden deutlich blauer.
+    expect: {any: [oberkoerper_hoch], within: 20, label: "Ungünstige Lagerung korrigiert (Oberkörper hoch)"}
+  - at: 90
+    when: {nicht_aufstehen: false}
+    say:
+      - Patient: (steht auf) Ich lauf … zu eurem Zelt. Geht schon.
+    expect: [nicht_aufstehen, oberkoerper_hoch]
+  # ENTWURF Eskalation – Zeiten und Befunde fachlich gegenlesen
+  - at: 180
+    when: {sauerstoff: false}
+    say:
+      - Befund: Miriam ringt nach Luft, die Lippen werden deutlich blau.
+      - Umstehende: (Freundin) So schlimm war das noch nie!
+  - at: 300
+    when: {nachforderung: false}
+    say:
+      - Befund: Ihr wird schwarz vor Augen, sie sackt auf der Bank zusammen, ist aber gleich wieder da. Der Puls rast, ca. 140, die Haut ist grau und kaltschweißig.
+
+silence:
+  - when: {sauerstoff: false}
+    say:
+      - Patient: (keucht) Bitte … Luft …
+      - Umstehende: (Freundin) Habt ihr nicht so eine Maske gegen Hyperventilation? Das hilft doch sonst immer!
+  - say:
+      - Patient: (atmet schnell) Was … hab ich?
+      - Umstehende: (Freundin) Wird das wieder?
+alone:
+  - say:
+      - Umstehende: (Freundin) Hallo? Sie können doch nicht einfach gehen!
+
+smalltalk:
+  befinden:
+    - when: {sauerstoff: true}
+      say:
+        - Patient: Etwas … besser. Aber das Herz … rast noch.
+    - say:
+        - Patient: (schüttelt den Kopf) Nein … immer noch … keine Luft.
+
+patient_smalltalk:
+  - say:
+      - Patient: (nickt, zu atemlos zum Reden)
+
+key_actions:
+  - label: Sättigung gemessen – bei reiner Hyperventilation wäre sie gut
+    phase: full
+    any: [spo2]
+    critical: true
+  - label: Sauerstoff gegeben
+    phase: full
+    any: [sauerstoff]
+    critical: true
+  - label: Oberkörper hoch gelagert
+    any: [oberkoerper_hoch]
+  - label: Nicht aufstehen und nicht laufen lassen
+    any: [nicht_aufstehen]

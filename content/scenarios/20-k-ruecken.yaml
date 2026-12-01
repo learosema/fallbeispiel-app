@@ -1,0 +1,178 @@
+# ENTWURF – fachlich gegenlesen (Befunde, Eskalation, Schlüsselmaßnahmen)
+id: k-ruecken
+group: Komplexe Fallbeispiele
+letter: C
+title: "„Aua, mein Rücken“"
+teaser: Hexenschuss beim Kistenschleppen?
+dispatch: "Funkmeldung Millerntor: Ordner im Kiosklager, hat sich beim Heben den Rücken verrissen."
+debrief_notes: >
+  Herr Mertens (58) hält es für einen Hexenschuss und will eine Schmerztablette und zurück auf seinen Posten. Die
+  Diagnose musst du als San nicht stellen – entscheidend ist, die Warnzeichen zu hören und nicht mitzubagatellisieren:
+  schlagartiger, reißender Schmerz, „so was hatte ich noch nie“, wandert in den Bauch, kurz schwarz vor Augen, blass
+  und kaltschweißig, links schwächerer Puls. Das ist ein lebensbedrohliches C-Problem mit Schockgefahr, kein
+  Hexenschuss. Erwartet: Schmerz genau erfragen, absolute Ruhe (nicht aufstehen, nicht laufen), beruhigen,
+  Wärmeerhalt, keine Schmerztablette, RTW und Notarzt früh. Ohne Nachforderung rutscht er in den Schock.
+  Hintergrund für Neugierige: Verdacht auf Aortendissektion (Riss in der Hauptschlagader). Ein Hinweis ist ein
+  unterschiedlicher Blutdruck an beiden Armen (hier rechts 175/100, links 130/80) – gut für die Übergabe, aber keine
+  Pflicht. Der Rücken ist nicht druckschmerzhaft, anders als bei einer Verspannung.
+
+reaction: normal
+voices:
+  Patient: A 58-year-old German man from Hamburg, native German speaker, gruff and downplaying, in pain, breathing through the pain between sentences. Declarative sentences end with a clearly falling intonation.
+  Umstehende: A German woman in her fifties from Hamburg, native German speaker, the kiosk manager, brisk and practical, worried underneath. Declarative sentences end with a clearly falling intonation.
+  reference:
+    Patient: "Das ist nur der Rücken. Hab ich schon mal gehabt. Gebt mir eine Tablette, dann geht das wieder."
+
+conscious: true
+trauma: false
+request: {required: [RTW, NEF]}
+funk_early: [schmerz_beschreiben, rr_beidseits]   # reißender Vernichtungsschmerz bzw. Blutdruckdifferenz: sofort nachfordern
+skip: [hws]
+state: {}
+
+orientation:
+  person:
+    - Patient: "Uwe Mertens."
+  ort:
+    - Patient: "Millerntor. Im Lager vom Kiosk."
+  zeit:
+    - Patient: "Samstag. Heimspiel."
+  situation:
+    - Patient: "Kisten geschleppt. Und dann hat's im Rücken geknallt."
+
+responses:
+  lage_pruefen:
+    - Befund: "Lagerraum hinter dem Kiosk, Getränkekisten gestapelt, eng, aber sicher. Ein Mann, etwa Ende fünfzig, in Ordnerweste, sitzt vornübergebeugt auf einer Getränkekiste und hält sich den Rücken. Die Kioskchefin steht daneben."
+  platz_schaffen:
+    - Umstehende: (räumt ein paar Kisten zur Seite)
+  blutung_pruefen:
+    - Befund: Keine Blutung.
+  vorstellen:
+    - Patient: (presst die Lippen zusammen) Moin. Ist nur der Rücken, macht euch keinen Stress.
+  was_passiert:
+    - Patient: Hab 'ne Kiste hochgewuchtet, und dann hat's zwischen den Schulterblättern geknallt. Hexenschuss.
+    - Umstehende: (Kioskchefin) Der ist ganz grau geworden und musste sich festhalten.
+  symptombeginn:
+    - Umstehende: (Kioskchefin) Vor einer Viertelstunde, kurz nach zwei.
+  beschwerden_fragen:
+    - Patient: Rücken. Zwischen den Schulterblättern. (stöhnt) Und jetzt zieht's in den Bauch runter.
+  schmerz_beschreiben:
+    - Patient: Wie 'n Messer. Als ob da was reißt. Schlagartig, von jetzt auf gleich. So was hatte ich noch nie. Erst oben zwischen den Schulterblättern, jetzt wandert's nach unten in den Bauch.
+  beruhigen:
+    - Patient: (atmet schwer) Ja, ja. Geht schon.
+  reaktion:
+    - Befund: Wach, antwortet angemessen, wirkt angespannt und spielt die Beschwerden herunter.
+  gcs:
+    - Befund: Wach, GCS 15.
+  orientierung:
+    - Patient: Uwe Mertens. Millerntor, Kiosklager. Samstag, Heimspiel.
+  alter_fragen:
+    - Patient: Achtundfünfzig.
+  atemwege_freimachen:
+    - Befund: Atemwege frei.
+  atmung_fragen:
+    - Patient: Luft geht. Tut halt weh.
+  atmung_beurteilen:
+    - Befund: Atmung etwas schnell, ca. 22/min, regelmäßig, keine Atemnot.
+  schmerz_atmen:
+    - Patient: Nee, der Schmerz ist immer gleich. Egal, ob ich atme.
+  zyanose:
+    - Befund: Keine Zyanose, Lippen blass.
+  af_zaehlen:
+    - Befund: Atemfrequenz 22.
+  spo2:
+    - Befund: SpO2 96 %.
+  auskultation:
+    - Befund: Lunge beidseits belüftet, keine Nebengeräusche.
+  hautfarbe:
+    - Befund: Haut blass, kalt und schweißig.
+  puls:
+    - Befund: Puls rechts am Handgelenk ca. 104, regelmäßig. Links ist er deutlich schwächer zu tasten.
+  rekap:
+    - Befund: Rekap knapp 3 Sekunden.
+  rr:
+    - Befund: RR 175/100 (rechter Arm).
+  rr_beidseits:
+    - Befund: RR rechts 175/100, links 130/80.
+  oberkoerper_hoch:
+    - Befund: (sitzt angelehnt, Oberkörper leicht erhöht)
+    - Patient: Geht so.
+  schocklage:
+    - Befund: (liegt flach auf einer Decke)
+    - Patient: Hm. Besser als Sitzen.
+  nicht_aufstehen:
+    - Patient: Ich muss doch gleich wieder an mein Tor … (bleibt aber sitzen) Na gut.
+  frieren_fragen:
+    - Patient: Bisschen kalt, ja. Komisch eigentlich.
+  decke:
+    - Patient: (lässt sich zudecken)
+  temperatur:
+    - Befund: Temperatur 36,4 °C.
+  fast:
+    - Befund: Gesicht symmetrisch, beide Arme werden gleich gehalten, Sprache klar.
+  pupillen:
+    - Befund: Pupillen isokor, reagieren prompt auf Licht.
+  bz:
+    - Befund: BZ 134 mg/dl.
+  bodycheck:
+    - Befund: Keine Verletzungen. Rücken und Wirbelsäule nicht druck- oder klopfschmerzhaft, keine Verspannung zu tasten. Bauch weich, leichter Druckschmerz in der Mitte.
+  dms:
+    - Befund: Arme unauffällig. Das linke Bein fühlt sich laut Herrn Mertens kribbelig an, der Fuß ist links kühler als rechts.
+  sample_allergie:
+    - Patient: Keine.
+  sample_medikamente:
+    - Patient: Ramipril. Wenn ich dran denke.
+  sample_vorerkrankung:
+    - Patient: Blutdruck. Ist halt hoch.
+  sample_mahlzeit:
+    - Patient: Mittags 'ne Currywurst.
+  sample_risiko:
+    - Patient: Ich rauch seit dreißig Jahren. Und mein Vater ist an der Hauptschlagader gestorben, da war der sechzig.
+  sample:
+    - Patient: Keine Allergien. Ramipril für den Blutdruck, wenn ich dran denke. Mittags 'ne Currywurst.
+  aufklaeren:
+    - Patient: (schnauft) Krankenhaus? Wegen 'nem Hexenschuss? (nach einer Pause) Na gut. Ist schon heftig.
+  reevaluation:
+    - when: {nachforderung: true}
+      say:
+        - Befund: Puls 108, RR rechts 170/100. Weiterhin blass und schweißig, der Schmerz ist unverändert stark.
+    - say:
+        - Befund: Puls 118, RR rechts 150/90. Er wird blasser und unruhiger, der Schmerz zieht jetzt bis in die Lende.
+
+events:
+  - at: 60
+    when: {nicht_aufstehen: false}
+    say:
+      - Patient: Habt ihr nicht 'ne Ibu? Dann geh ich wieder auf meinen Posten. (will aufstehen)
+    expect: [nicht_aufstehen, schocklage, oberkoerper_hoch]
+  # ENTWURF Eskalation – Zeiten und Befunde fachlich gegenlesen
+  - at: 180
+    when: {nachforderung: false}
+    say:
+      - Patient: (krümmt sich) Jetzt geht's in den Bauch … verdammt.
+      - Befund: Er wird grauer, Schweiß steht auf der Stirn.
+  - at: 300
+    when: {nachforderung: false}
+    say:
+      - Befund: Herr Mertens wird unruhig und verlangsamt, der Puls rechts ist schnell und flach, ca. 128.
+      - Umstehende: (Kioskchefin) Der sieht ja aus wie die Wand!
+
+silence:
+  - say:
+      - Patient: (stöhnt) Habt ihr nicht einfach 'ne Tablette?
+      - Umstehende: (Kioskchefin) Uwe, jetzt sei mal still und lass die machen.
+alone:
+  - say:
+      - Umstehende: (Kioskchefin) Hallo? Ihr könnt ihn doch nicht allein lassen!
+
+smalltalk:
+  befinden:
+    - say:
+        - Patient: Nee. Wird nicht besser. Immer noch wie 'n Messer.
+
+key_actions:
+  - label: Schmerz genau erfragt (schlagartig, reißend, wandernd)
+    any: [schmerz_beschreiben]
+  - label: Nicht aufstehen und nicht laufen lassen
+    any: [nicht_aufstehen, schocklage, oberkoerper_hoch]
+    critical: true

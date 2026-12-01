@@ -78,8 +78,15 @@ responses:
     - Befund: Beidseits exspiratorisches Pfeifen und Giemen, verlängertes Ausatmen.
   halsvenen:
     - Befund: Halsvenen nicht gestaut.
+  schocklage:   # ungünstig – 30 s zum Korrigieren, sonst Warnzeichen (Lea, 01.12.2026; ENTWURF)
+    - say:
+        - Befund: (liegt jetzt flach, Beine erhöht)
+        - Patient: (stemmt sich panisch hoch) Liegen … geht nicht … keine Luft!
+      set: {flach: true}
   oberkoerper_hoch:
-    - Befund: (sitzt vornübergebeugt, stützt sich auf die Knie ab)
+    - say:
+        - Befund: (sitzt vornübergebeugt, stützt sich auf die Knie ab)
+      set: {flach: false}
   sauerstoff:
     - Kollege: (legt die Sauerstoffmaske an)
     - Befund: Die Sättigung steigt langsam.
@@ -123,6 +130,12 @@ responses:
         - Befund: Unverändert angestrengt, SpO2 89 %.
 
 events:
+  - at: 30
+    since: schocklage
+    when: {flach: true}
+    say:
+      - Befund: Im Liegen nimmt die Atemnot deutlich zu, Lena ringt nach Luft, die Lippen werden bläulich.
+    expect: {any: [oberkoerper_hoch], within: 20, label: "Ungünstige Lagerung korrigiert (Oberkörper hoch)"}
   - at: 120
     when: {sauerstoff: false}
     say:

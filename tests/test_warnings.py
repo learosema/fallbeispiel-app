@@ -98,3 +98,32 @@ def test_case_notes_follow_the_evaluation(clf):
     text = evaluate.as_text(evaluate.evaluate(run))
     assert "WORAUF ES IN DIESEM FALL ANKOMMT: Herr Petersen (68)" in text
     assert text.index("VERBESSERN") < text.index("WORAUF ES")
+
+
+# ---------- Ungünstige Lagerung: 30 s zum Korrigieren (Lea, 01.12.2026) ----------
+
+def lagerung(run):
+    return [w for w in warnings(run) if "Lagerung" in w["label"]]
+
+
+@pytest.mark.parametrize("sid,fix", [("b-asthma", "wir setzen sie aufrecht hin"), ("k-atemnot", "wir setzen sie aufrecht hin"),
+                                     ("d-schlaganfall", "wir lagern den oberkörper hoch"),
+                                     ("bw-seitenlage", "wir drehen ihn in die stabile seitenlage")])
+def test_shock_position_corrected_in_time_is_fine(clf, sid, fix):
+    run = run_at(clf, sid, [(5, "ich kontrolliere die atmung, sehen hören fühlen"),
+                            (10, "wir legen sie flach hin und machen die beine hoch"), (30, fix), (90, None)])
+    assert not lagerung(run)
+    assert not any("Atemwege sind in Gefahr" in l.text or "ringt" in l.text for t in run.turns for l in t.lines)
+
+
+def test_shock_position_with_breathlessness_gets_worse(clf):
+    run = run_at(clf, "b-asthma", [(10, "wir legen sie flach hin und machen die beine hoch"), (45, None), (100, None)])
+    assert any("Atemnot deutlich zu" in l.text for t in run.turns for l in t.lines)
+    [w] = lagerung(run)
+    assert w["status"] == evaluate.MISSING
+
+
+def test_shock_position_corrected_after_warning(clf):
+    run = run_at(clf, "bw-sommer", [(10, "beine hoch"), (45, None), (55, "stabile seitenlage")])
+    [w] = lagerung(run)
+    assert w["status"] == evaluate.OK

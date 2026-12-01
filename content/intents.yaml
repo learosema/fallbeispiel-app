@@ -180,6 +180,7 @@ gefahr_beseitigen:  # SANmemo „Sicherheit: akute Gefahr?“ – nicht nur erke
     - lösch|austreten|feuerlöscher
     - \b(tritt|tret\w*|mach\w*) (\w+ ){0,3}(fackel\w*|glut|feuer|flammen?) (\w+ )?aus\b   # „tritt den Fackelrest aus“
     - kettenbremse|(motor|säge) (\w+ ){0,2}(abstellen|ausschalten|ausmachen)
+    - zündung (\w+ ){0,2}(aus|ab)|zündschlüssel|(motorrad|maschine) (\w+ ){0,2}(aus|abstellen|ausmachen)\b
   examples:
     - Ich lege die Kettensäge zur Seite
     - Können Sie die Stelle zur Straße hin absichern?
@@ -447,6 +448,25 @@ beschwerden_fragen:
     - Wie geht es Ihnen gerade?
     - Tut Ihnen etwas weh?
 
+schmerz_beschreiben:  # OPQRST: wie, wohin, seit wann – trennt „Hexenschuss“ von reißendem Vernichtungsschmerz (Komplexe Fälle, 01.12.2026)
+  label: Schmerz genauer erfragt (Charakter, Ausstrahlung, Beginn)
+  fallback: [beschwerden_fragen]   # ohne eigene Fallantwort: wie „Wo tut es weh?“
+  unconscious:
+    - Befund: (keine Reaktion)
+  patterns:
+    - wie (\w+ ){0,2}(fühlt|anfühlt|anfühlen|beschreiben|beschreibst) (\w+ ){0,3}(schmerz|weh)
+    - schmerz\w* (\w+ ){0,3}beschreiben|beschreib\w* (\w+ ){0,4}schmerz
+    - (strahlt|zieht|wandert) (\w+ ){0,3}(aus|hin|wohin|irgendwo)|ausstrahl
+    - wohin (strahlt|zieht|wandert)
+    - (stechend|drückend|reissend|brennend|ziehend|dumpf)\w*( oder |\?)
+    - schmerzcharakter|art (des|von) schmerz|was für (ein|eine) schmerz
+    - (plötzlich|schlagartig) oder (langsam|allmählich)|(kam|kamen|fing|ging) (\w+ ){0,2}(plötzlich|schlagartig|langsam)
+  examples:
+    - Wie fühlt sich der Schmerz an?
+    - Strahlt der Schmerz irgendwohin aus?
+    - Ist der Schmerz stechend oder drückend?
+    - Kam das plötzlich oder langsam?
+
 beruhigen:
   label: Beruhigt / Maßnahmen erklärt
   patterns:
@@ -711,6 +731,23 @@ atemanweisung:
   default:
     - Patient: (versucht, langsamer zu atmen)
 
+rueckatmung:  # Hyperventilationsmaske bzw. Tüte – Falle bei „Hyperventilation“, die keine ist (ENTWURF; Lea 01.12.2026: Tüte
+             # wird im Kurs wohl nicht gelehrt, auf den Rucksäcken gibt es Hyperventilationsmasken)
+  label: Rückatmung (Hyperventilationsmaske, Tüte)
+  overrides: [sauerstoff]   # „Hyperventilationsmaske auf“ ist keine Sauerstoffmaske
+  patterns:
+    - hyperventilations?maske|rückatem(maske|beutel)|rückatmung
+    - (in (eine|die|den) )?(tüte|plastiktüte|papiertüte) (\w+ ){0,2}(atmen|rein|hinein)
+    - (atmen|atme|atmet) (\w+ ){0,3}in (eine|einen|die|den|diese|diesen) (tüte|beutel|papiertüte|plastiktüte)
+    - tütenatmung|beutelrückatmung
+  examples:
+    - Ich setze ihr die Hyperventilationsmaske auf
+    - Atmen Sie mal in diese Tüte
+  default:   # in keinem der übrigen Fälle liegt eine Hyperventilation vor
+    - refused: true
+      say:
+        - Kollege: Hyperventilationsmaske? Ich glaube nicht, dass das hier eine Hyperventilation ist.
+
 thorax:  # bei Trauma ins B: Brustkorb ansehen und abtasten (Fact-Check 30.11.2026, Entscheidung Lea 01.12.2026)
   label: Brustkorb angesehen / abgetastet
   hands: true   # Handgriff: nicht, wer gerade die HWS hält oder drückt
@@ -784,6 +821,22 @@ rr:
     - manschette
   examples:
     - Ich messe den Blutdruck
+
+rr_beidseits:  # Seitenvergleich: Blutdruckdifferenz zwischen den Armen als Warnzeichen (Aortendissektion, Komplexe Fälle 01.12.2026)
+  label: Blutdruck an beiden Armen (Seitenvergleich)
+  hands: true   # Handgriff: nicht, wer gerade die HWS hält oder drückt
+  implies: [rr]
+  overrides: [rr]
+  fallback: [rr]   # ohne eigene Fallantwort: beide Seiten gleich – die normale Blutdruckantwort
+  patterns:
+    - (blutdruck|\brr\b|manschette)\w* (\w+ ){0,4}(beid\w*|ander\w* (arm|seite)|rechts und links|links und rechts|seitenvergleich|seitengleich)
+    - (beid\w* (armen|seiten)|ander\w* arm|rechts und links|links und rechts) (\w+ ){0,4}(blutdruck|\brr\b|manschette)
+    - seitenvergleich|seitendifferenz|blutdruckdifferenz
+    - (miss|messe|messen|mess|misst) (\w+ ){0,3}(am|den) ander(en|n) arm
+  examples:
+    - Ich messe den Blutdruck an beiden Armen
+    - Miss bitte auch am anderen Arm den Blutdruck
+    - Blutdruck einmal im Seitenvergleich
 
 trauma_check:
   label: Trauma-Check (Bauch, Becken, Oberschenkel)
@@ -1012,6 +1065,7 @@ dms:
     - Befund: (keine Reaktion)
   patterns:
     - \bdms\b
+    - durchblutung,? motorik,? (und )?(sensibilität|gefühl)
     - spüren sie,? wo ich|spürst du,? wo ich
     - drücken sie (mal |bitte )*(meine |beide )*h(a|ä)nd
     - kribbel|taubheit|taub\b
@@ -1304,6 +1358,36 @@ atemkontrolle:
   examples:
     - Ich kontrolliere die Atmung, sehen, hören, fühlen, zehn Sekunden
     - Atmet er normal?
+
+drehen:  # Bauchlage → Rückenlage, zu zweit, Kopf mitführen (EH-Wissen, Motorradfall 01.12.2026, ENTWURF)
+  label: Achsengerecht auf den Rücken gedreht (Kopf mitgeführt)
+  patterns:
+    - (drehen|dreh|drehe|umdrehen|wenden) (\w+ ){0,4}(auf den rücken|in (die )?rückenlage|um)\b
+    - (auf den rücken|in (die )?rückenlage) (\w+ ){0,3}(drehen|umdrehen|wenden|bringen)
+    - aus der bauchlage|achsengerecht\w*|en ?bloc
+  examples:
+    - Wir drehen ihn zu zweit vorsichtig auf den Rücken
+    - Wir drehen ihn achsengerecht
+    - Kollege, wir drehen ihn auf drei auf den Rücken, ich führe den Kopf mit
+  default:
+    - refused: true
+      say:
+        - Kollege: Umdrehen? Ich sehe keinen Grund, die Lage zu ändern.
+
+helm_abnehmen:  # zu zweit: einer stabilisiert, einer zieht (EH-Wissen, Motorradfall 01.12.2026, ENTWURF)
+  label: Helm abgenommen (zu zweit)
+  overrides: [hws_manuell]   # „Ich halte den Kopf, du ziehst den Helm“ – das Halten gehört zur Helmabnahme
+  patterns:
+    - helm\w* (\w+ ){0,4}(ab|abnehmen|abziehen|runter|herunter|ausziehen|weg)\b
+    - (nehmen|nehme|nimm|ziehen|ziehe|zieh) (\w+ ){0,3}(den |seinen |ihren )?helm
+    - helmabnahme
+  examples:
+    - Wir nehmen ihm zu zweit den Helm ab
+    - Ich halte den Kopf, du ziehst den Helm vorsichtig ab
+  default:
+    - refused: true
+      say:
+        - Kollege: Welchen Helm? Hier trägt niemand einen.
 
 seitenlage:
   label: Stabile Seitenlage

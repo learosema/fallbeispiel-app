@@ -94,8 +94,15 @@ responses:
     - Befund: Rekap unter 2 Sekunden.
   rr:
     - Befund: RR 190/100.
+  schocklage:   # ungünstig – 30 s zum Korrigieren, sonst Warnzeichen (Lea, 01.12.2026; ENTWURF)
+    - say:
+        - Befund: (liegt flach, Beine erhöht)
+        - Befund: Herr Brandt hustet, er verschluckt sich am eigenen Speichel.
+      set: {flach: true}
   oberkoerper_hoch:
-    - Befund: Oberkörper etwa 30° erhöht, Herr Brandt sitzt angelehnt und stabil.
+    - say:
+        - Befund: Oberkörper etwa 30° erhöht, Herr Brandt sitzt angelehnt und stabil.
+      set: {flach: false}
   nicht_aufstehen:
     - Patient: (nickt)
   frieren_fragen:
@@ -130,6 +137,12 @@ responses:
         - Befund: Die Sprache ist undeutlicher geworden, der rechte Arm hängt schlaffer. RR 195/105.
 
 events:
+  - at: 30
+    since: schocklage
+    when: {flach: true}
+    say:
+      - Befund: Herr Brandt hustet und röchelt, Speichel läuft ihm aus dem Mundwinkel.
+    expect: {any: [oberkoerper_hoch], within: 20, label: "Ungünstige Lagerung korrigiert (Oberkörper hoch)"}
   - at: 120
     when: {nachforderung: false}
     say:
