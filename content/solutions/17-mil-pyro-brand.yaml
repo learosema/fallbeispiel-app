@@ -1,7 +1,7 @@
 id: mil-pyro-brand
 intro: >
   Verbrennung am Unterarm durch Funkenflug, eine angeschmolzene Jacke, Funken im Auge. Angeschmolzenes nicht abreißen,
-  lauwarm kühlen, aber bei 5 °C an die Auskühlung denken. Das Auge nicht reiben, sondern spülen und abdecken.
+  mit Wasser von etwa 20 °C kühlen, aber bei 5 °C an die Auskühlung denken. Das Auge nicht reiben, sondern spülen und abdecken.
 steps:
   - phase: Sicherheit und Lage
   - say: Ist die Einsatzstelle sicher? Kollege, schieb den Fackelrest weg und bring ihn ein Stück weg.
@@ -12,8 +12,8 @@ steps:
   - say: Nicht am Auge reiben. Wir kümmern uns jetzt um Sie.
   - say: Die angeschmolzene Jacke lassen wir dran, wir schneiden nur drumherum.
     why: Angeschmolzenes Material klebt auf der Haut – abreißen reißt die Haut mit.
-  - say: Ich kühle den Arm mit lauwarmem Wasser.
-    why: DRK-Lehre – nur kleinflächige Verbrennungen (unter 5 % KOF) kurzzeitig mit Wasser kühlen. Hier sind es etwa 2–3 %, also ja, aber nur kurz und lauwarm, denn bei 5 °C kühlt er sonst aus. Kaltes Wasser und Kühlpacks schaden mehr.
+  - say: Ich kühle den Arm mit Wasser, etwa 20 Grad.
+    why: DRK-Lehre – nur kleinflächige Verbrennungen (unter 5 % KOF) kurzzeitig mit Wasser kühlen. Hier sind es etwa 2–3 %, also ja, aber nur kurz und mit Wasser von etwa 20 °C, denn bei 5 °C kühlt er sonst aus. Kaltes Wasser und Kühlpacks schaden mehr.
   - phase: Schnellcheck
   - say: Bekommen Sie gut Luft? Tut das Atmen weh?
   - say: Ich schaue in den Mund und in die Nase. Ist da Ruß?
@@ -76,6 +76,6 @@ steps:
   - say: Verbrennung zweiten Grades am linken Unterarm, etwa 2 bis 3 Prozent, Jacke am Ärmel angeschmolzen, Funken im linken Auge, er sieht verschwommen.
   - say: Leicht heiser, kein Ruß, Atemfrequenz 20, Sättigung 98 Prozent, Puls 108, GCS 15, Schmerz 8 von 10.
   - say: Keine Allergien, keine Medikamente, Tetanusschutz unklar.
-  - say: Maßnahmen haben wir lauwarm gekühlt, Kleidung belassen, sterile Brandwundenauflage, Auge gespült und Wärmeerhalt gemacht.
+  - say: Maßnahmen haben wir mit Wasser gekühlt, Kleidung belassen, sterile Brandwundenauflage, Auge gespült und Wärmeerhalt gemacht.
   - say: Verdacht auf Verbrennung zweiten Grades, Fremdkörper im Auge und beginnendes Inhalationstrauma.
   - say: Habt ihr noch Fragen?

@@ -6,7 +6,7 @@ teaser: Brandwunden an Arm und Gesicht
 dispatch: "Funkmeldung Millerntor: Besucher hat sich bei Pyrotechnik verbrannt, hält sich Gesicht und Arm."
 debrief_notes: >
   Leon (22), Verbrennung 2. Grades linker Unterarm (etwa 2–3 % KOF), angeschmolzene Jacke, Funkenpartikel im linken Auge, leichte Heiserkeit.
-  Erwartet: Eigenschutz (Rest-Pyro), angeschmolzene Kleidung nicht abreißen, kühlen (DRK: nur unter 5 % KOF und kurzzeitig – hier 2–3 %; lauwarm, Auskühlung bei 5 °C beachten),
+  Erwartet: Eigenschutz (Rest-Pyro), angeschmolzene Kleidung nicht abreißen, kühlen (DRK: nur unter 5 % KOF und kurzzeitig – hier 2–3 %; Wasser etwa 20 °C, Auskühlung bei 5 °C beachten),
   steriler Verband, Auge nicht reiben, vorsichtig spülen/abdecken, Sehen erfragen, Heiserkeit beobachten, Wärmeerhalt, SAMPLER inkl. Tetanus,
   Rettungsdienst/Augenabklärung.
 
@@ -63,7 +63,7 @@ responses:
     - Patient: Aaah! Nicht die Jacke, das klebt fest!
     - Befund: Die Jacke ist am Ärmel angeschmolzen und klebt an der Haut.
   kuehlen:
-    - Befund: Der Arm wird mit lauwarmem Wasser gekühlt, die Schmerzen lassen etwas nach.
+    - Befund: Der Arm wird mit Wasser von etwa 20 °C gekühlt, die Schmerzen lassen etwas nach.
     - Patient: Das tut gut.
   wunde_versorgen:
     - Kollege: (legt eine sterile Brandwundenauflage auf)
@@ -148,7 +148,7 @@ key_actions:
     any: [gefahr_beseitigen, aus_gefahr_bringen]
   - label: Angeschmolzene Kleidung belassen (nicht abreißen)
     any: [kleidung_belassen]
-  - label: Kühlen (lauwarm, zeitlich begrenzt)
+  - label: Kühlen (Wasser ca. 20 °C, zeitlich begrenzt)
     phase: full
     any: [kuehlen]
     critical: true

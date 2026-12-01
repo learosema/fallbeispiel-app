@@ -204,9 +204,9 @@ Bitte nicht „wegoptimieren“ – im Zweifel nachfragen.
 - **Der Kollege** führt aus, was man ansagt („Kollege, verbinde die Wunde“) – er reicht nicht nur Material.
   Fachliche Tipps gibt er **nur auf Nachfrage** (Entscheidung Lea, 21.11.2026: im echten Einsatz hilft man sich auch),
   ungefragt nie. Delegieren zählt in der Auswertung wie Selbermachen.
-- **Material:** Auf den Rucksäcken sind Kühlpacks (Verbrennungen aber mit lauwarmem Wasser kühlen).
+- **Material:** Auf den Rucksäcken sind Kühlpacks (Verbrennungen aber mit Wasser von etwa 20 °C kühlen).
 - **Verbrennungen kühlen** (DRK-Lehrbuch, Lea 01.12.2026): nur kleinflächige Verbrennungen (unter 5 % KOF)
-  kurzzeitig mit Wasser kühlen – größere gar nicht (Auskühlung). Nicht das ERC-Vorgehen (≥ 20 min kühles Wasser).
+  kurzzeitig mit Wasser von etwa 20 °C kühlen (Lea, 02.12.2026) – größere gar nicht (Auskühlung). Nicht das ERC-Vorgehen (≥ 20 min kühles Wasser).
 
 **Reanimation**
 
