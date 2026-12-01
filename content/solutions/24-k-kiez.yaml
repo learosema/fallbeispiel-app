@@ -1,0 +1,84 @@
+id: k-kiez
+intro: >
+  „Der ist nur voll“ – aber er war nach dem Schlag kurz bewusstlos. Also: nicht gehen lassen, HWS, und vor allem
+  immer wieder kontrollieren. Er trübt nach ein paar Minuten ein, die rechte Pupille wird weit: Notarzt nachfordern,
+  bei Bewusstlosigkeit Atemkontrolle und Seitenlage.
+react:
+  übergibt sich: Reevaluation. Ich prüfe noch einmal die Reaktion, den GCS und die Pupillen.
+  sackt zur Seite: Ich kontrolliere die Atmung, sehen, hören, fühlen. Er atmet, ich bringe ihn in die stabile Seitenlage.
+steps:
+  - phase: Sicherheit und Lage
+  - say: Ist die Einsatzstelle sicher? Ich schaue mich kurz um.
+    why: Die Polizei ist da, die Schlägerei vorbei – trotzdem auf die Umstehenden achten.
+  - say: Ich schaue nach einer bedrohlichen Blutung.
+  - phase: Ansprechen
+  - say: Hallo, wir sind vom DRK. Was ist passiert?
+    why: „War kurz weg“ – eine Bewusstlosigkeit nach einem Schlag auf den Kopf ist ein Warnzeichen, egal wie viel er getrunken hat.
+  - say: Kollege, übernimm bitte den Kopf.
+  - say: Sie waren nach dem Schlag bewusstlos. Das muss im Krankenhaus angeschaut werden, auch wenn es Ihnen jetzt gut geht. Bitte bleiben Sie sitzen.
+    why: Er will gehen. Aufklären, warum er bleiben soll.
+  - phase: Schnellcheck
+  - say: Bekommen Sie gut Luft? Tut das Atmen weh?
+  - say: Ich schaue auf die Lippenfarbe.
+  - say: Ich schaue mir die Haut an, fühle den Puls am Handgelenk und prüfe die Rekap.
+  - say: Ich taste Bauch, Becken und Oberschenkel ab.
+  - say: Wie genau ist das passiert, ist er mit dem Kopf aufgeschlagen?
+  - say: Ist Ihnen kalt?
+  - say: Ich lege Ihnen eine Decke um.
+  - phase: Teambesprechung
+  - say: >
+      Kurz zusammengefasst: Patient männlich, etwa dreißig, wach, laut, etwas verlangsamt, alkoholisiert. Schlag an die
+      rechte Schläfe, kurz bewusstlos, Platzwunde. Verdacht auf Schädel-Hirn-Trauma, D-Problem. Wir brauchen einen RTW.
+      Siehst du das auch so?
+  - phase: Funkspruch
+  - say: RotkreuzHamburg von EVT1, kommen.
+  - say: >
+      Wir haben hier einen Patienten, männlich, etwa dreißig, wach, verlangsamt, alkoholisiert, nach Schlag an den Kopf
+      kurz bewusstlos, Platzwunde an der Schläfe, Verdacht auf Schädel-Hirn-Trauma, wir benötigen einen RTW, kommen.
+  - say: EVT1 Ende.
+  - phase: A bis D
+  - say: Die Atemwege sind frei.
+  - say: Ich zähle die Atemfrequenz.
+  - say: Ich messe die Sättigung.
+  - say: Ich höre die Lunge mit dem Stethoskop ab.
+  - say: Ich schaue mir den Brustkorb an und taste ihn ab.
+  - say: Ich messe den Blutdruck.
+  - say: Ich bestimme den GCS.
+  - say: Ich leuchte mit der Lampe in die Augen.
+    why: Jetzt noch seitengleich. Merken – und wiederholen.
+  - say: Ich messe den Blutzucker, das piekst kurz.
+    why: Auch bei Alkohol – ein Unterzucker sieht ähnlich aus.
+  - say: Wie heißen Sie und wo sind wir gerade?
+  - say: Können Sie einmal lächeln und beide Arme nach vorne strecken?
+  - phase: E
+  - say: Haben Sie Allergien?
+  - say: Nehmen Sie Medikamente?
+  - say: Haben Sie Vorerkrankungen?
+  - say: Wann haben Sie zuletzt etwas gegessen und was getrunken?
+  - say: Ich untersuche Sie jetzt einmal von Kopf bis Fuß.
+  - say: Ich versorge die Platzwunde mit einer Kompresse und einem Kopfverband.
+  - phase: Verlauf beobachten
+  - until: 310
+    meanwhile:
+      - Bitte bleiben Sie sitzen, wir sind bei Ihnen.
+      - Ich fühle noch einmal den Puls.
+  - phase: Nachforderung an die Leitstelle
+  - say: RotkreuzHamburg von EVT1, kommen.
+    why: Er trübt ein und die rechte Pupille wird weit – das braucht den Notarzt.
+  - say: Nachforderung zu unserem Patienten, er trübt ein, rechte Pupille weit, Verdacht auf Blutung im Kopf, wir benötigen zusätzlich einen Notarzt, kommen.
+  - say: EVT1 Ende.
+  - wait: Rettungsdienst
+    meanwhile:
+      - Ich prüfe noch einmal die Pupillen.
+      - Ich kontrolliere die Atmung.
+      - Ich fühle noch einmal den Puls.
+      - Ich messe noch einmal den Blutdruck.
+  - phase: Übergabe
+  - say: Übergabe. Das ist Dennis Brehm, 31 Jahre.
+  - say: Vor etwa zehn Minuten Faustschlag an die rechte Schläfe, auf den Asphalt gestürzt, ein bis zwei Minuten bewusstlos, dann wieder wach.
+  - say: Zuerst GCS 14, Pupillen seitengleich. Nach einigen Minuten Erbrechen und Eintrübung, jetzt bewusstlos.
+  - say: Rechte Pupille weit und träge, Puls 56, Blutdruck 175 zu 95, Atmung normal, Sättigung 97 Prozent, Blutzucker 98.
+  - say: Alkohol getrunken, keine Allergien, keine Medikamente.
+  - say: Maßnahmen haben wir HWS-Stabilisierung, Wundversorgung, Wärmeerhalt und stabile Seitenlage gemacht.
+  - say: Verdacht auf Blutung im Kopf nach Schädel-Hirn-Trauma.
+  - say: Habt ihr noch Fragen?

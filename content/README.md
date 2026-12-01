@@ -160,6 +160,9 @@ Warnzeichen zählen nicht ins Urteil, stehen aber in „Verbessern“ weit oben.
 Ereignisse feuern auch, wenn niemand spricht: Der Server meldet dem Browser, wann das nächste fällig ist,
 und der Browser schickt dann einen „Takt“.
 
+Jede nachgeforderte Kraft setzt ein Flag `angefordert_<kraft>` (`angefordert_feuerwehr`, `angefordert_nef` …) – so
+kann ein Fall z. B. die Feuerwehr mit `since: angefordert_feuerwehr` eintreffen lassen.
+
 Die Leitstelle (Anruf, Meldung, „Ende“) und das Eintreffen des Rettungsdienstes ca. 8 Minuten nach der
 Nachforderung übernimmt die Engine; `{callsign}` und `{dispatcher}` werden in Texten ersetzt.
 

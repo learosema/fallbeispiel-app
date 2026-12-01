@@ -18,6 +18,7 @@ voices:
   reference:
     Umstehende: "Oh Mann, das ging so schnell. Die Fackel ist ihm aus der Hand gerutscht, die Funken sind voll auf Arm und Gesicht."
 
+state: {behandlungsraum_da: true}   # DOM/Millerntor: Behandlungsraum vorhanden
 conscious: true
 trauma: true
 request: {required: [RTW, NEF]}   # Heiserkeit nach Funken ins Gesicht: Verdacht auf Inhalationstrauma (Entscheidung Lea, 01.12.2026)

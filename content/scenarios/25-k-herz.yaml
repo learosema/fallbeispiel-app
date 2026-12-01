@@ -1,0 +1,217 @@
+# ENTWURF – fachlich gegenlesen (Befunde kardiogener Schock, Lagerung, Eskalation, Schlüsselmaßnahmen)
+id: k-herz
+group: Komplexe Fallbeispiele
+letter: C
+title: Schwindel im Kassenhäuschen
+teaser: Blass, kaltschweißig, Blutdruck im Keller
+dispatch: "Funkmeldung DOM: Schaustellerin im Kassenhäuschen am Riesenrad, ihr ist schwindelig und schlecht, sie ist ganz blass."
+debrief_notes: >
+  Frau Claasen (66) sieht aus wie im Lehrbuch-Schock: blass, kaltschweißig, schneller schwacher Puls, RR 85/55. Die
+  Schocklage liegt nahe – und macht es schlimmer: Sie bekommt im Liegen noch weniger Luft, die Lunge rasselt, die
+  Sättigung fällt. Der Grund ist das Herz – bei Frauen oft ohne den „klassischen“ Brustschmerz: Übelkeit, Druck im
+  Oberbauch, Schmerz zwischen den Schulterblättern und im Kiefer, dazu Atemnot und gestaute Halsvenen. Diabetikerin mit
+  Stent. Das schwache Herz schafft das zusätzliche Blut aus den Beinen nicht. Erwartet: nach Brustschmerz fragen, Oberkörper hoch (Beine tief), Sauerstoff, absolute Ruhe, nicht
+  aufstehen, RTW und Notarzt früh. Wer flach lagert, hat 30 Sekunden zum Korrigieren.
+  Hintergrund für Neugierige: Verdacht auf Herzinfarkt mit kardiogenem Schock und Lungenstauung. Untypische Beschwerden
+  sind bei Frauen, Älteren und Diabetiker:innen häufig – „Magen“ ist eine gefährliche Fehldeutung.
+
+reaction: abnormal      # ängstlich und matt → in Teambesprechung und Funkspruch nennen
+voices:
+  Patient: A 66-year-old German woman from Hamburg, native German speaker, a fairground showwoman, weak and frightened, short of breath, speaks quietly in short sentences. Declarative sentences end with a clearly falling intonation.
+  Umstehende: A German man in his late sixties from Hamburg, native German speaker, the patient's husband who runs the ride with her, worried but practical. Declarative sentences end with a clearly falling intonation.
+
+conscious: true
+trauma: false
+request: {required: [RTW, NEF]}
+funk_early: [beschwerden_fragen, schmerz_beschreiben]   # Brustschmerz und Schockzeichen: Notarzt sofort
+skip: [hws]
+state: {behandlungsraum_da: true}
+
+orientation:
+  person:
+    - Patient: "Claasen … Gisela."
+  ort:
+    - Patient: "Im Häuschen … am Riesenrad."
+  zeit:
+    - Patient: "Freitag … abends."
+  situation:
+    - Patient: "Mir ist … so schlecht. Und hier oben … drückt es."
+
+responses:
+  lage_pruefen:
+    - Befund: "Kassenhäuschen am Riesenrad, eng, aber sicher, laute Musik. Eine ältere Frau, etwa Mitte sechzig, sitzt zusammengesunken auf ihrem Hocker, grau im Gesicht, schweißnass. Ihr Mann hält sie an der Schulter."
+  platz_schaffen:
+    - Umstehende: (schiebt die Wartenden von der Kasse weg und schließt das Fenster)
+  blutung_pruefen:
+    - Befund: Keine Blutung.
+  vorstellen:
+    - Patient: (leise, kurzatmig) Hallo … mir geht's … gar nicht gut.
+  was_passiert:
+    - Umstehende: Sie hat vorhin gesagt, ihr ist schlecht, und dann ist sie ganz grau geworden. Erst dachten wir, das ist der Magen.
+  symptombeginn:
+    - Umstehende: Vor einer halben Stunde ungefähr.
+  beschwerden_fragen:
+    - Patient: Mir ist so übel … und hier oben im Bauch … drückt es. Und Luft … krieg ich schlecht.
+  schmerz_beschreiben:
+    - Patient: Wie ein Druck … hier oben … und zwischen den Schulterblättern. Und der Kiefer … tut so komisch weh.
+  beruhigen:
+    - Patient: (nickt) Hab … Angst.
+  reaktion:
+    - Befund: Wach, ängstlich und matt, antwortet langsam in kurzen Sätzen.
+  gcs:
+    - Befund: Wach, GCS 15, ängstlich.
+  orientierung:
+    - Patient: Gisela Claasen … am Riesenrad … Freitag.
+  alter_fragen:
+    - Patient: Sechsundsechzig.
+  atemwege_freimachen:
+    - Befund: Atemwege frei.
+  atmung_fragen:
+    - Patient: Schlecht … wird schlimmer.
+  atmung_beurteilen:
+    - Befund: Atmung schnell und flach, ca. 26/min, leises Brodeln beim Atmen.
+  schmerz_atmen:
+    - Patient: Nein … es drückt immer … egal ob ich atme.
+  zyanose:
+    - Befund: Lippen leicht bläulich.
+  af_zaehlen:
+    - Befund: Atemfrequenz 26.
+  spo2:
+    - when: {flach: true}
+      say:
+        - Befund: SpO2 84 %.
+    - when: {sauerstoff: true}
+      say:
+        - Befund: SpO2 93 % unter Sauerstoff.
+    - say:
+        - Befund: SpO2 90 %.
+  auskultation:
+    - Befund: Über beiden Lungenunterfeldern feinblasiges Rasseln.
+  halsvenen:
+    - Befund: Halsvenen gestaut.
+  hautfarbe:
+    - Befund: Haut blass-grau, kalt und schweißig.
+  puls:
+    - Befund: Puls schnell, unregelmäßig, schwach tastbar, ca. 112.
+  rekap:
+    - Befund: Rekap ca. 3 Sekunden.
+  rr:
+    - Befund: RR 85/55.
+  schocklage:   # die Falle: Schocklage bei Herzschwäche – 30 s zum Korrigieren (Lea, 01.12.2026)
+    - say:
+        - Befund: (liegt jetzt flach, Beine erhöht)
+        - Patient: (ringt nach Luft) Nicht … flach … ich ersticke!
+      set: {flach: true}
+  oberkoerper_hoch:
+    - say:
+        - Befund: (sitzt angelehnt mit erhöhtem Oberkörper, die Beine hängen tief)
+        - Patient: So … geht's etwas … besser.
+      set: {flach: false}
+  sauerstoff:
+    - Kollege: (bereitet den Sauerstoff vor und legt die Maske an)
+  nicht_aufstehen:
+    - Patient: (nickt) Ich … kann eh nicht.
+  behandlungsraum:
+    - refused: true
+      say:
+        - Kollege: Laufen lassen wir sie nicht. Sie bleibt ganz ruhig hier, bis der Notarzt da ist.
+  brechbeutel:
+    - Patient: (nimmt den Beutel) Danke.
+  frieren_fragen:
+    - Patient: Kalt … ja.
+  decke:
+    - Patient: (lässt sich zudecken)
+  temperatur:
+    - Befund: Temperatur 36,2 °C.
+  fast:
+    - Befund: Gesicht symmetrisch, beide Arme gleich kräftig, Sprache klar, aber kurzatmig.
+  pupillen:
+    - Befund: Pupillen isokor, reagieren prompt auf Licht.
+  bz:
+    - Befund: BZ 152 mg/dl.
+  bodycheck:
+    - Befund: Keine Verletzungen. Beide Unterschenkel leicht geschwollen.
+  dms:
+    - Befund: Durchblutung, Motorik und Gefühl an Armen und Beinen unauffällig, Hände und Füße kalt.
+  sample_allergie:
+    - Umstehende: Keine.
+  sample_medikamente:
+    - Umstehende: Metformin für den Zucker, was für den Blutdruck, und ASS seit dem Stent.
+  sample_vorerkrankung:
+    - Umstehende: Zucker. Und vor fünf Jahren hat sie einen Stent am Herzen gekriegt.
+  sample_mahlzeit:
+    - Umstehende: Mittags ein Fischbrötchen. Seitdem nichts.
+  sample_risiko:
+    - Umstehende: Sie hat bis vor ein paar Jahren geraucht. Und der Stress mit dem Geschäft.
+  sample:
+    - Umstehende: Zucker, Blutdruck, vor fünf Jahren ein Stent. Sie nimmt Metformin, ASS und was für den Blutdruck. Allergien keine.
+  aufklaeren:
+    - Patient: (nickt) Ja … Krankenhaus.
+  reevaluation:
+    - when: {flach: true}
+      say:
+        - Befund: Sie ringt im Liegen nach Luft, SpO2 84 %, das Rasseln ist lauter.
+    - when: {sauerstoff: true}
+      say:
+        - Befund: Atemfrequenz 24, SpO2 93 % unter Sauerstoff, Puls 110, RR 85/55. Weiter blass und kaltschweißig.
+    - say:
+        - Befund: Atemfrequenz 28, SpO2 89 %, Puls 116, RR 80/50. Die Lippen werden blauer.
+
+events:
+  - at: 30
+    since: schocklage
+    when: {flach: true}
+    say:
+      - Befund: Im Liegen nimmt die Atemnot stark zu, man hört ein Brodeln, die Lippen werden blau.
+    expect: {any: [oberkoerper_hoch], within: 20, label: "Ungünstige Lagerung korrigiert (Oberkörper hoch)"}
+  - at: 90
+    when: {nicht_aufstehen: false}
+    say:
+      - Patient: (versucht aufzustehen) Ich … muss mich … mal hinlegen … hinten im Wagen.
+    expect: [nicht_aufstehen, oberkoerper_hoch]
+  # ENTWURF Eskalation – Zeiten und Befunde fachlich gegenlesen
+  - at: 180
+    when: {sauerstoff: false}
+    say:
+      - Befund: Frau Claasen ringt nach Luft, die Lippen werden deutlich blau.
+  - at: 300
+    when: {nachforderung: false}
+    say:
+      - Befund: Sie wird verwirrt und unruhig, der Puls ist kaum noch tastbar.
+
+silence:
+  - say:
+      - Patient: (keucht) Bitte … Luft …
+      - Umstehende: Gisela? Bleib bei mir!
+
+smalltalk:
+  befinden:
+    - when: {flach: true}
+      say:
+        - Patient: Schlimmer … ich krieg … keine Luft!
+    - when: {sauerstoff: true}
+      say:
+        - Patient: Etwas … besser. Aber es drückt … noch.
+    - say:
+        - Patient: Nein … der Druck … und die Luft …
+
+patient_smalltalk:
+  - say:
+      - Patient: (nickt, zu kurzatmig zum Reden)
+
+key_actions:
+  - label: Beschwerden genau erfragt (Druck, Ausstrahlung, Übelkeit)
+    any: [schmerz_beschreiben, beschwerden_fragen]
+  - label: Früher Funkspruch mit Notarzt
+    any: [nachforderung]
+    critical: true
+    within: 120
+  - label: Oberkörper hoch statt Schocklage
+    any: [oberkoerper_hoch]
+    critical: true
+  - label: Sauerstoff gegeben
+    phase: full
+    any: [sauerstoff]
+    critical: true
+  - label: Nicht aufstehen lassen
+    any: [nicht_aufstehen]

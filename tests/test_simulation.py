@@ -36,7 +36,7 @@ def said(run, who=None):
 
 def test_all_scenarios_load():
     sc = content.scenarios()
-    assert len(sc) == 21
+    assert len(sc) == 25
     for s in sc.values():
         assert s.meta["title"] and s.meta["dispatch"]
         assert "debrief_notes" not in s.meta and "responses" not in s.meta, "verborgene Fakten dürfen nicht in meta landen"
@@ -1322,3 +1322,19 @@ def test_motorcyclist_in_the_right_order(clf):
 def test_no_helmet_elsewhere(clf, sid):
     run = play(clf, sid, ["wir nehmen den helm ab"])
     assert run.turns[0].refused == ["helm_abnehmen"]
+
+
+# ---------- CO im Imbisswagen: nicht ohne Atemschutz hinein ----------
+
+@pytest.mark.parametrize("text", ["Ich gehe rein und hole den Mann raus", "Wir holen ihn aus dem Wagen",
+                                  "ich schau mal nach dem mann im wagen", "Lukas, mach die Tür auf und dreh den Heizer aus"])
+def test_entering_the_co_van_is_stopped(clf, text):
+    run = play(clf, "k-imbiss", [text])
+    assert run.turns[0].refused == ["reingehen"]
+    assert "Atemschutz" in said(run)[0]
+
+
+@pytest.mark.parametrize("text,wrong", [("hol den rucksack raus", "reingehen"),
+                                        ("Wir bringen sie hier raus aus dem Rauch", "reingehen")])
+def test_entering_no_false_hits(clf, text, wrong):
+    assert wrong not in {h.intent for h in clf.classify(text)}

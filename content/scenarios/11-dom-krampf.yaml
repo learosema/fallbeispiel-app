@@ -19,7 +19,7 @@ voices:
 conscious: true
 trauma: true
 request: {required: [RTW], optional: [NEF]}
-state: {krampft: true}
+state: {behandlungsraum_da: true, krampft: true}
 
 orientation:   # Orientierung in Teilen – „Wie heißen Sie?“ beantwortet nur den Namen (Rückmeldung Lea, 30.11.2026)
   person:

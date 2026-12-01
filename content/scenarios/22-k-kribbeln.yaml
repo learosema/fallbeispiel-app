@@ -1,0 +1,215 @@
+# ENTWURF – fachlich gegenlesen (Befunde, Maßnahmen, ob ohne Nachforderung betreut werden darf)
+id: k-kribbeln
+group: Komplexe Fallbeispiele
+letter: B
+title: Kribbeln und Atemnot im Stadion
+teaser: Wieder nur Panik – oder doch nicht?
+dispatch: "Funkmeldung Millerntor: Junge Frau auf der Gegengerade, Atemnot, Hände kribbeln, Freund ist bei ihr."
+debrief_notes: >
+  Jule (19) hat nach einem Streit mit ihrem Freund eine Hyperventilation: schnelle, tiefe Atmung, Kribbeln um den Mund
+  und in den Händen, Pfötchenstellung, Angst. Das Gegenstück zur „Atemnot am Weihnachtsmarkt“: Hier stimmt der erste
+  Eindruck – aber erst, nachdem du andere Ursachen abgeklopft hast. SpO2 99 %, kein Schmerz beim Atmen, Lunge frei,
+  Blutzucker normal, keine Risikofaktoren, so etwas hatte sie schon einmal. Erwartet: Sättigung messen, bevor du von
+  Hyperventilation ausgehst, beruhigen, aus dem Trubel holen (am besten in den Behandlungsraum, warm und ruhig),
+  Atemanweisung, gern die Hyperventilationsmaske. Mit Ruhe und Atemanweisung bessert es sich innerhalb weniger Minuten.
+
+reaction: abnormal      # aufgelöst, spricht in Satzfetzen → in Teambesprechung und Funkspruch nennen
+voices:
+  Patient: A 19-year-old German woman, native German speaker, breathing fast and frightened, crying a little, speaks in short bursts between breaths. Declarative sentences end with a clearly falling intonation. Speaks standard German with a native German accent, no English or American accent.
+  Umstehende: A German young man around twenty, native German speaker, the patient's boyfriend, guilty and nervous, talks too much. Declarative sentences end with a clearly falling intonation. Speaks standard German with a native German accent, no English or American accent.
+
+conscious: true
+trauma: false
+request: {required: [], optional: [RTW]}   # ENTWURF: betreuen vor Ort / im Behandlungsraum – nachfordern nur bei Zweifel
+skip: [hws]
+state: {behandlungsraum_da: true}
+
+orientation:
+  person:
+    - Patient: "Jule … Jule Hansen."
+  ort:
+    - Patient: "Im Stadion … Gegengerade."
+  zeit:
+    - Patient: "Samstag …"
+  situation:
+    - Patient: "Ich krieg … keine Luft … und alles … kribbelt."
+
+responses:
+  lage_pruefen:
+    - Befund: "Gegengerade, zweite Halbzeit, laut und eng, keine akute Gefahr. Eine junge Frau, etwa zwanzig, kauert auf einer Stufe, atmet hektisch und weint. Ein junger Mann steht hilflos daneben, Leute drehen sich um."
+  platz_schaffen:
+    - Umstehende: (die Leute rücken ein Stück ab)
+  abschirmen:
+    - Befund: (Die Blicke sind abgeschirmt, es wird etwas ruhiger um sie.)
+  aus_gefahr_bringen:
+    - Befund: (Ihr bringt sie aus dem Gedränge an den Rand des Umlaufs. Es ist ruhiger.)
+  behandlungsraum:
+    - say:
+        - Kollege: Kannst du ein paar Schritte gehen? Wir stützen dich.
+        - Befund: (Gestützt von euch geht Jule langsam in den Behandlungsraum. Dort ist es warm und ruhig, sie setzt sich auf die Liege.)
+      set: {im_raum: true}
+  blutung_pruefen:
+    - Befund: Keine Blutung.
+  vorstellen:
+    - Patient: (atmet hektisch) Hilfe … ich krieg … keine Luft!
+  was_passiert:
+    - Umstehende: Wir haben uns gestritten, voll laut. Und dann hat sie auf einmal so geatmet und angefangen zu zittern. Das ist meine Schuld, oder?
+  symptombeginn:
+    - Umstehende: Vor so zehn Minuten.
+  beschwerden_fragen:
+    - Patient: Keine Luft … Herz rast … und die Hände … und der Mund … alles kribbelt!
+  schmerz_beschreiben:
+    - Patient: Kein Schmerz … nur so eng … und Kribbeln.
+  beruhigen:
+    - when: {atemanweisung: true}
+      say:
+        - Patient: (nickt, atmet langsamer) Okay … okay.
+    - say:
+        - Patient: (nickt, atmet aber weiter hastig) Ich … versuch's.
+  reaktion:
+    - Befund: Wach, ängstlich und aufgelöst, antwortet in Satzfetzen, versteht dich aber.
+  gcs:
+    - Befund: Wach, GCS 15, ängstlich.
+  orientierung:
+    - Patient: Jule Hansen … Stadion … Samstag.
+  alter_fragen:
+    - Patient: Neunzehn.
+  atemwege_freimachen:
+    - Befund: Atemwege frei.
+  atmung_fragen:
+    - Patient: Nein … nicht genug … ich muss … ganz schnell atmen.
+  atmung_beurteilen:
+    - when: {atemanweisung: true}
+      say:
+        - Befund: Atmung ruhiger, ca. 18/min, sie atmet mit dir mit.
+    - say:
+        - Befund: Atmung schnell und tief, ca. 32/min, kein Pfeifen, keine Einziehungen. Sie spricht in kurzen Sätzen, aber ohne Mühe.
+  schmerz_atmen:
+    - Patient: Nein … tut nicht weh.
+  zyanose:
+    - Befund: Keine Zyanose, Lippen rosig.
+  af_zaehlen:
+    - when: {atemanweisung: true}
+      say:
+        - Befund: Atemfrequenz 18.
+    - say:
+        - Befund: Atemfrequenz 32.
+  spo2:
+    - Befund: SpO2 99 %.
+  auskultation:
+    - Befund: Lunge beidseits belüftet, keine Nebengeräusche.
+  hautfarbe:
+    - Befund: Haut rosig, warm, Hände etwas feucht.
+  puls:
+    - Befund: Puls schnell, regelmäßig, kräftig, ca. 112.
+  rekap:
+    - Befund: Rekap unter 2 Sekunden.
+  rr:
+    - Befund: RR 135/80.
+  oberkoerper_hoch:
+    - Befund: (sitzt aufrecht, angelehnt)
+  atemanweisung:
+    - Patient: (atmet mit dir, zuerst stockend, dann langsamer) Ein … und aus …
+    - Befund: Die Atmung wird ruhiger.
+  rueckatmung:   # hier passt die Maske: Sättigung gut, keine andere Ursache (Lea, 01.12.2026)
+    - when: {spo2: false}
+      refused: true
+      say:
+        - Kollege: Lass uns erst die Sättigung messen, bevor wir ihr die Hyperventilationsmaske geben.
+    - say:
+        - Kollege: (setzt ihr die Hyperventilationsmaske auf und erklärt, wie sie hineinatmen soll)
+        - Befund: Nach ein paar Minuten wird die Atmung langsamer, das Kribbeln lässt nach.
+      set: {beruhigt: true}
+  sauerstoff:
+    - when: {spo2: true}
+      refused: true
+      say:
+        - Kollege: "Sauerstoff? Sättigung 99 %, das braucht sie nicht."
+    - refused: true
+      say:
+        - Kollege: Lass uns erst die Sättigung messen.
+  nicht_aufstehen:
+    - Patient: (nickt)
+  frieren_fragen:
+    - Patient: Bisschen … ja.
+  decke:
+    - Patient: (zieht die Decke um sich) Danke.
+  temperatur:
+    - Befund: Temperatur 36,8 °C.
+  fast:
+    - Befund: Gesicht symmetrisch, beide Arme gleich kräftig, Sprache klar. Die Finger sind leicht verkrampft (Pfötchenstellung).
+  pupillen:
+    - Befund: Pupillen isokor, reagieren prompt auf Licht.
+  bz:
+    - Befund: BZ 96 mg/dl.
+  bodycheck:
+    - Befund: Keine Verletzungen. Hände leicht verkrampft, Finger gestreckt und aneinandergelegt. Waden unauffällig.
+  dms:
+    - Befund: Durchblutung gut. Kribbeln in beiden Händen und um den Mund, Bewegung möglich, die Finger sind aber verkrampft.
+  sample_allergie:
+    - Patient: Keine.
+  sample_medikamente:
+    - Patient: Nichts. Keine Pille … gar nix.
+  sample_vorerkrankung:
+    - Patient: Das hatte ich … schon mal. Vor dem Abi.
+  sample_mahlzeit:
+    - Umstehende: Vor dem Spiel 'ne Wurst. Sie hat nichts getrunken, also Alkohol, mein ich.
+  sample_risiko:
+    - Patient: Rauch nicht … nix.
+  sample:
+    - Patient: Keine Allergien, keine Medikamente. Das hatte ich schon mal … vor dem Abi.
+  aufklaeren:
+    - Patient: Okay … und wenn es nicht besser wird?
+  reevaluation:
+    - when: {atemanweisung: true}
+      say:
+        - Befund: Atemfrequenz 18, SpO2 99 %, Puls 92. Das Kribbeln lässt nach, die Finger entspannen sich.
+    - when: {beruhigt: true}
+      say:
+        - Befund: Atemfrequenz 20, SpO2 99 %, Puls 96. Das Kribbeln lässt nach.
+    - say:
+        - Befund: Atemfrequenz 34, Puls 118. Die Finger sind verkrampft, sie weint.
+
+events:
+  - at: 75
+    when: {atemanweisung: false, beruhigt: false}
+    say:
+      - Patient: (verkrampft die Hände) Meine Finger … ich kann die nicht … bewegen! Ich sterbe!
+      - Umstehende: Was hat sie denn?!
+    expect: {any: [atemanweisung, beruhigen, rueckatmung], within: 30, label: "Auf die Panik reagiert (beruhigen, Atemanweisung)"}
+  - at: 150
+    when: {atemanweisung: false, beruhigt: false, im_raum: false}
+    say:
+      - Befund: Immer mehr Leute schauen herüber, jemand filmt mit dem Handy. Jule wird noch hektischer.
+    expect: {any: [abschirmen, behandlungsraum, platz_schaffen, aus_gefahr_bringen], within: 30, label: "Ruhe geschaffen (abschirmen, Behandlungsraum)"}
+
+silence:
+  - when: {atemanweisung: false}
+    say:
+      - Patient: (hechelt) Bitte … sagt doch was!
+      - Umstehende: Sie müssen doch was machen!
+  - say:
+      - Patient: (atmet ruhiger) Geht … schon besser.
+
+smalltalk:
+  befinden:
+    - when: {atemanweisung: true}
+      say:
+        - Patient: Besser … das Kribbeln wird weniger.
+    - when: {beruhigt: true}
+      say:
+        - Patient: Besser … das Kribbeln wird weniger.
+    - say:
+        - Patient: Nein … immer noch … keine Luft!
+
+key_actions:
+  - label: Sättigung gemessen, bevor von Hyperventilation ausgegangen wird
+    phase: full
+    any: [spo2]
+    critical: true
+  - label: Beruhigt und Atemanweisung gegeben
+    all: [beruhigen, [atemanweisung, rueckatmung]]
+    critical: true
+  - label: Ruhe geschaffen (abschirmen, Trubel verlassen, Behandlungsraum)
+    phase: full
+    any: [abschirmen, behandlungsraum, aus_gefahr_bringen]

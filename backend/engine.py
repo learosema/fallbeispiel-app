@@ -523,6 +523,10 @@ def replay(scenario: Scenario, mode: str, settings: Settings, log: list[dict[str
             hits, funk_lines, info = f
             lines += funk_lines
             state["team_offen"] = False
+            for r in info["resources"]:   # Flag je Kraft („angefordert_feuerwehr“) – für Ereignisse mit `since:`
+                key = f"angefordert_{r.lower()}"
+                state[key] = True
+                first_t.setdefault(key, t)
         else:
             hits, info = clf.classify(text), None
             if not state.get("team_offen") and not state.get("uebergabe_offen") and (

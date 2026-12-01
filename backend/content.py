@@ -269,7 +269,7 @@ def _load_scenario(path: Path) -> Scenario:
             raise ValueError(f"{path.name}: Antwort für unbekannten Intent {iid!r}")
         responses[iid] = _variants(raw, f"{path.name}.responses.{iid}")
     events = []
-    flags = set(d.get("state") or {})
+    flags = set(d.get("state") or {}) | {"angefordert_" + r for r in ("rtw", "nef", "ktw", "polizei", "feuerwehr")}  # setzt der Funk
     for raw in list((d.get("responses") or {}).values()) + [d.get("events") or []]:
         for v in raw if isinstance(raw, list) else []:
             if isinstance(v, dict):

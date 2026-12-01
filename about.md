@@ -281,6 +281,21 @@ Bitte nicht „wegoptimieren“ – im Zweifel nachfragen.
     Seitenlage. Vorher lehnt der Fall Atemkontrolle, Atemwege und Seitenlage ab. Im D: rechts schlaff, Mundwinkel
     hängt; „ohne zu bremsen umgekippt“ gehört in Funk und Übergabe. Offen (Lea): Schaufeltrage/Vakuummatratze vom Wagen
     und eine zweite Streife als Verstärkung nachfordern.
+- **Weitere komplexe Fälle (Entwurf, 02.12.2026):**
+  - **Kribbeln und Atemnot im Stadion** (`k-kribbeln`): echte Hyperventilation als Gegenstück zur Atemnot am
+    Weihnachtsmarkt. Erst Sättigung (99 %), dann beruhigen, Atemanweisung, Hyperventilationsmaske, Behandlungsraum.
+    RTW nur optional (offen: darf man ohne Nachforderung betreuen?).
+  - **Kopfschmerzen am Imbisswagen** (`k-imbiss`, CO): Gasheizer im geschlossenen Wagen, zwei Betroffene, Rauchmelder
+    still. Nicht hinein (`reingehen` – Lukas hält dich zurück), Feuerwehr nachfordern (trifft über
+    `since: angefordert_feuerwehr` ein), Sauerstoff hochdosiert, SpO2 trügerisch.
+  - **Nach der Schlägerei auf dem Kiez** (`k-kiez`): „der ist nur voll“, kurz bewusstlos, nach 3 min Eintrübung,
+    nach 5 min rechte Pupille weit (NEF nötig), nach 7 min bewusstlos. Pupillen prüfen und wiederholen.
+  - **Schwindel im Kassenhäuschen** (`k-herz`): kardiogener Schock bei einer Frau mit untypischen Beschwerden
+    (Übelkeit, Oberbauch, Kiefer). Schocklage ist die Falle (30-s-Regel), Oberkörper hoch, O2, NEF früh.
+  - **Behandlungsraum** (`behandlungsraum`): DOM- und Millerntor-Fälle haben `behandlungsraum_da`. Antwort je Fall,
+    bei „Hexenschuss“ und Herz abgelehnt (nicht laufen lassen).
+  - Patientinnen: Lea fand die App zu männerlastig (19 von 25). Motorrad, CO-Imbiss und Herz haben jetzt eine Patientin;
+    bestehende, schon vertonte Fälle bleiben vorerst.
 - **Trupp mit Namen (Lea, 01./02.12.2026):** Der Kollege heißt **Lukas** (fester Name in `voices.yaml`, damit die
   Clips passen; intern bleibt die Rolle `Kollege`). „Lukas, …“ wirkt wie „Kollege, …“, andere Namen vorn bleiben
   Umstehende. In Fällen mit `team: 3` ist **Tim** (Ersthelfer) dabei: „Tim, …“ (die Anrede gilt auch für die folgenden
