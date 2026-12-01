@@ -20,6 +20,16 @@ conscious: true
 trauma: true
 request: {required: [RTW], optional: [NEF, Polizei]}
 
+orientation:   # Orientierung in Teilen – „Wie heißen Sie?“ beantwortet nur den Namen (Rückmeldung Lea, 30.11.2026)
+  person:
+    - Patient: "Kevin."
+  ort:
+    - Patient: "DOM …"
+  zeit:
+    - Patient: "Welcher Tag? Freitag?"
+  situation:
+    - Patient: "Was is passiert?"
+
 responses:
   atmung_beurteilen:
     - Befund: Atmung ca. 20/min durch den Mund, gurgelndes Geräusch, wenn er den Kopf nach hinten nimmt – Blut im Rachen.
@@ -27,6 +37,8 @@ responses:
     - Patient: Achtundzwanzig, wieso?
   lage_pruefen:
     - Befund: "DOM, spät abends, laut, viele Alkoholisierte. Die Beteiligten sind nicht mehr handgreiflich, aber die Stimmung ist aufgeheizt, Freunde drängeln. Der Schläger ist weg. Die Polizei kommt in ca. 5 Minuten. Der Betroffene ist ein junger Mann, etwa Ende zwanzig."
+  brechbeutel:
+    - Patient: (nimmt den Beutel) Danke … mir ist echt übel.
   polizei:
     - Kollege: (fragt über Funk nach, die Streife ist unterwegs)
   platz_schaffen:

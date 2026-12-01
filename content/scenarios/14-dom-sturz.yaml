@@ -22,6 +22,16 @@ request: {required: [RTW, NEF]}
 funk_early: [lage_pruefen]   # Polytrauma, du bist zuerst da: früh nachfordern
 state: {gestaut: false}
 
+orientation:   # Orientierung in Teilen – „Wie heißen Sie?“ beantwortet nur den Namen (Rückmeldung Lea, 30.11.2026)
+  person:
+    - Patient: "Marco …"
+  ort:
+    - Patient: "DOM …"
+  zeit:   # ENTWURF ergänzt – gegenlesen
+    - Patient: "Freitag."
+  situation:
+    - Patient: "Ich weiß nicht mehr, wie ich runtergefallen bin."
+
 responses:
   atmung_beurteilen:
     - when: {gestaut: false}
@@ -34,6 +44,10 @@ responses:
   lage_pruefen:
     - Befund: "DOM, Abend, dunkel, grelle Lichter, große Menschentraube. Das Fahrgeschäft ist per Not-Aus gestoppt, der Bereich um die Gondeln ist noch nicht freigegeben. Ein Betroffener liegt auf dem Pflaster neben der Absperrung, ca. 4 m tief gestürzt. Ein Mitarbeiter des Betreibers und sein Freund Tim sind da. Der Betroffene ist ein junger Mann, etwa Anfang dreißig."
     - Umstehende: "(Mitarbeiter) Not-Aus ist drin, die Anlage steht. Ihr könnt hin."
+  gefahr_beseitigen:
+    - Umstehende: (Mitarbeiter) Die Anlage steht, der Bereich ist abgesperrt.
+  mechanismus:
+    - Umstehende: Aus der Gondel, bestimmt vier Meter, auf die rechte Seite!
   platz_schaffen:
     - Umstehende: (die Menge weicht zurück)
   blutung_pruefen:

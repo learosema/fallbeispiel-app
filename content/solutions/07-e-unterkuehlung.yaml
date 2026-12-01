@@ -16,6 +16,8 @@ steps:
   - say: Ich schaue mir die Haut an, fühle den Puls am Handgelenk und prüfe die Rekap.
     why: Bei Unterkühlung ist der Puls langsam und schwach – lange tasten.
   - say: Ich taste den Bauch, das Becken und die Oberschenkel ab.
+  - say: Wie lange liegen Sie schon hier? Worauf sind Sie gefallen?
+    why: Liegedauer und Sturz – wie lange schon im Kalten, wo könnte er sich verletzt haben?
   - say: Ist Ihnen kalt?
   - say: Wir schneiden die nasse Kleidung vorsichtig auf.
     why: Nasse Kleidung kühlt unter der Decke weiter aus.

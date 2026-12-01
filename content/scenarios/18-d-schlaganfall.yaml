@@ -27,6 +27,16 @@ funk_early: [vorstellen, was_passiert, fast, reaktion]   # die Sprachstörung f�
 skip: [hws, waerme]   # wach und im Warmen: Decke nicht nötig
 state: {}
 
+orientation:   # Orientierung in Teilen – „Wie heißen Sie?“ beantwortet nur den Namen (Rückmeldung Lea, 30.11.2026)
+  person:
+    - Patient: "(verwaschen) Bra… Brandt."
+  ort:
+    - Patient: "(verwaschen) Im … Laden."
+  zeit:
+    - Patient: "(nickt bei der Frage nach dem Wochentag, kann ihn aber nicht aussprechen)"
+  situation:   # ENTWURF ergänzt – gegenlesen
+    - Patient: "(zeigt auf seinen rechten Arm und schüttelt den Kopf)"
+
 responses:
   lage_pruefen:
     - Befund: "Supermarkt, Kassenbereich, warm und trocken, keine Gefahren. Ein Mann, etwa Anfang siebzig, sitzt auf einem Stuhl, den die Kassiererin gebracht hat. Seine Frau steht daneben, einige Kund:innen schauen zu."

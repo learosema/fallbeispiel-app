@@ -23,13 +23,25 @@ trauma: true
 request: {required: [RTW]}
 skip: [hws]
 
+orientation:   # Orientierung in Teilen – „Wie heißen Sie?“ beantwortet nur den Namen (Rückmeldung Lea, 30.11.2026)
+  person:
+    - Patient: "Leon."
+  ort:
+    - Patient: "Millerntor."
+  zeit:
+    - Patient: "Samstag."
+  situation:   # ENTWURF ergänzt – gegenlesen
+    - Patient: "Die Fackel ist mir aus der Hand gerutscht."
+
 responses:
   atmung_beurteilen:
     - Befund: Atmung ruhig, ca. 20/min, keine Atemnot, leichte Heiserkeit.
   alter_fragen:
     - Patient: Zweiundzwanzig.
   lage_pruefen:
-    - Befund: "Stehplatzbereich, ca. 5 °C, Rauchreste, Geruch nach verbranntem Kunststoff. Ein Rest der Fackel liegt noch qualmend am Boden. Gedränge, Ordner sichern ab. Ein Betroffener sitzt am Rand, sein Freund Finn ist dabei. Der Betroffene ist ein junger Mann, etwa Anfang zwanzig."
+    - Befund: "Stehplatzbereich, ca. 5 °C, Rauchreste, Geruch nach verbranntem Kunststoff. Ein Rest der Fackel liegt noch qualmend und glühend direkt neben ihm am Boden. Gedränge, Ordner sichern ab. Ein Betroffener sitzt am Rand, sein Freund Finn ist dabei. Der Betroffene ist ein junger Mann, etwa Anfang zwanzig."
+  gefahr_beseitigen:
+    - Befund: (Der Fackelrest ist weggeschoben, ein Ordner löscht ihn.)
   aus_gefahr_bringen:
     - Kollege: (schiebt den heißen Fackelrest mit dem Fuß beiseite und bringt Leon ein Stück weg)
   platz_schaffen:
@@ -131,6 +143,8 @@ events:
       - Befund: Leon zittert stark, die Lippen sind bläulich, er wird still.
 
 key_actions:
+  - label: "Eigenschutz: Fackelrest beseitigt bzw. Patient aus dem Gefahrenbereich"
+    any: [gefahr_beseitigen, aus_gefahr_bringen]
   - label: Angeschmolzene Kleidung belassen (nicht abreißen)
     any: [kleidung_belassen]
   - label: Kühlen (lauwarm, zeitlich begrenzt)

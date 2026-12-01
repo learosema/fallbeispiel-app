@@ -39,6 +39,8 @@ class Intent:
     exclusive: bool = False
     fallback: list[str] = field(default_factory=list)       # hat der Fall keine Antwort, die dieser Intents nehmen
     unconscious: list[Variant] = field(default_factory=list)  # Antwort, wenn die Person bewusstlos ist
+    hands: bool = False   # Handgriff: braucht freie Hände (wer die HWS hält oder drückt, kann ihn nicht ausführen)
+    self_say: list[Variant] = field(default_factory=list)  # Antwort, wenn du es selbst machst und ohne die Erzählung des Kollegen nichts bleibt
     not_indicated: list[Variant] = field(default_factory=list)  # Ablehnung, wenn keine HLW-Indikation besteht – vor allen Fallantworten   # wird er erkannt, entfallen alle anderen Intents der Äußerung
 
 
@@ -78,6 +80,8 @@ class Scenario:
     alone: list[Variant] | None = None    # Hilferufe, wenn der Patient allein gelassen wird (None = Standard, [] = nichts)
     # Wie der Patient auf Smalltalk („Oh, das ist ja doof“) reagiert, wenn er nicht normal sprechen kann (Bolus, Atemnot …)
     patient_smalltalk: list[Variant] = field(default_factory=list)
+    # Orientierung in Teilen (person, ort, zeit, situation): „Wie heißen Sie?“ beantwortet nur den Namen
+    orientation: dict[str, list[Variant]] = field(default_factory=dict)
     # Fallspezifische Antworten auf einzelne Smalltalk-Regeln (z. B. befinden: „Nein, es blutet immer noch!“), vor allem anderen
     smalltalk: dict[str, list[Variant]] = field(default_factory=dict)
 
@@ -128,6 +132,8 @@ def intents() -> dict[str, Intent]:
             fallback=list(d.get("fallback", [])),
             unconscious=_variants(d.get("unconscious"), f"intents.{iid}.unconscious"),
             not_indicated=_variants(d.get("not_indicated"), f"intents.{iid}.not_indicated", refused=True),
+            hands=bool(d.get("hands", False)),
+            self_say=_variants(d.get("self"), f"intents.{iid}.self"),
         )
     for i in out.values():
         for ref in i.implies + i.overrides + i.fallback:
@@ -207,8 +213,10 @@ def algorithm() -> dict[str, Any]:
 def _item_refs(item: dict[str, Any]) -> list[str]:
     refs: list[str] = []
     for key in ("all", "any", "of"):
-        for el in item.get(key, []):
+        for el in item.get(key) or []:
             refs.extend(el if isinstance(el, list) else [el])
+    for alt in (item.get("override") or {}).values():  # z. B. bei Trauma andere Anforderungen
+        refs += _item_refs(alt)
     return refs
 
 
@@ -304,7 +312,21 @@ def _load_scenario(path: Path) -> Scenario:
         alone=_optional_lines(d, "alone", path.name),
         patient_smalltalk=_optional_lines(d, "patient_smalltalk", path.name) or [],
         smalltalk=st_over,
+        orientation=_orientation(d, path.name),
     )
+
+
+ORIENTATION_PARTS = ("person", "ort", "zeit", "situation")
+
+
+def _orientation(d: dict[str, Any], where: str) -> dict[str, list[Variant]]:
+    raw = d.get("orientation") or {}
+    unknown = set(raw) - set(ORIENTATION_PARTS)
+    if unknown:
+        raise ValueError(f"{where}: orientation: unbekannte Teile {sorted(unknown)} (erlaubt: {', '.join(ORIENTATION_PARTS)})")
+    if raw and set(raw) != set(ORIENTATION_PARTS):
+        raise ValueError(f"{where}: orientation braucht alle Teile: {', '.join(ORIENTATION_PARTS)}")
+    return {k: _variants(v, f"{where}: orientation.{k}") for k, v in raw.items()}
 
 
 def _optional_lines(d: dict[str, Any], key: str, where: str) -> list[Variant] | None:

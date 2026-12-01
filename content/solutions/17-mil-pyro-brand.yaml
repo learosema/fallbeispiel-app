@@ -21,6 +21,8 @@ steps:
   - say: Ich schaue auf die Lippenfarbe.
   - say: Ich schaue mir die Haut an, fühle den Puls am Handgelenk und prüfe die Rekap.
   - say: Ich taste den Bauch, das Becken und die Oberschenkel ab.
+  - say: Womit ist das passiert, nur mit der Fackel?
+    why: Verletzungsmechanismus (SANmemo „Umfeld?“) – bei Trauma gehört er zum Schnellcheck.
   - say: Ist Ihnen kalt?
   - say: Ich lege Ihnen die Rettungsdecke um.
     why: Kühlen bei 5 °C – der Rest des Körpers muss warm bleiben.

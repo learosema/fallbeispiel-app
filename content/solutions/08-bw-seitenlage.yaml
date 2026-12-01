@@ -5,6 +5,8 @@ intro: >
 steps:
   - phase: Sicherheit und Lage
   - say: Ist die Einsatzstelle sicher? Ich schaue mich kurz um.
+  - say: Uwe, stellen Sie sich bitte an den Bordstein und warnen Sie die Lieferwagen.
+    why: Er liegt dicht an der Straße – absichern, Umstehende helfen lassen.
   - say: Ich schaue nach einer bedrohlichen Blutung.
   - phase: Ansprechen
   - say: Hallo, können Sie mich hören? Ich rüttle an den Schultern.

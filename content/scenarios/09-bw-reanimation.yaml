@@ -91,7 +91,10 @@ responses:
         - Befund: Guedel-Tubus liegt, die Atemwege sind frei.
     - say:
         - Befund: Kopf überstreckt, Kinn angehoben, die Atemwege sind frei.
-  hlw_30:   # wer drückt, zählt laut; ab Beatmungsmöglichkeit beatmet der Kollege bei „30“
+  hlw_30:   # wer drückt, zählt laut; ab Beatmungsmöglichkeit beatmet der andere bei „30“
+    - when: {beatmung_moeglich: true, kollege_drueckt: true}
+      say:
+        - Befund: (zwei Beatmungen mit dem Beutel – der Brustkorb hebt sich zweimal)
     - when: {beatmung_moeglich: true}
       say:
         - Kollege: (gibt zwei Beatmungen mit dem Beutel)

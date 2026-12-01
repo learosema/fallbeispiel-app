@@ -24,7 +24,9 @@ responses:
   alter_fragen:
     - Umstehende: Keine Ahnung, ich kenn ihn nicht. Ende fünfzig vielleicht?
   lage_pruefen:
-    - Befund: "Fischmarkt Altona, 6 °C, Nieselregen, nasse Bank und nasses Pflaster, viele Passanten, Verkehr in der Nähe. Ein Betroffener, der Passant Uwe ist bei ihm. Der Betroffene ist ein Mann, etwa Ende fünfzig."
+    - Befund: "Fischmarkt Altona, 6 °C, Nieselregen, nasse Bank und nasses Pflaster, viele Passanten. Er liegt dicht am Bordstein, Lieferwagen fahren nah vorbei. Ein Betroffener, der Passant Uwe ist bei ihm. Der Betroffene ist ein Mann, etwa Ende fünfzig."
+  gefahr_beseitigen:
+    - Befund: (Die Stelle zur Straße hin ist abgesichert, die Lieferwagen fahren langsam vorbei.)
   blutung_pruefen:
     - Befund: Keine Blutung erkennbar.
   vorstellen:
@@ -122,6 +124,8 @@ alone:
       - Umstehende: (der Passant) Hallo? Sie können ihn doch nicht einfach so liegen lassen!
 
 key_actions:
+  - label: Gefahrenbereich zur Straße abgesichert
+    any: [gefahr_beseitigen]
   - label: Atemwege frei gemacht vor der Atemkontrolle
     any: [atemwege_freimachen]
     before: [atemkontrolle]

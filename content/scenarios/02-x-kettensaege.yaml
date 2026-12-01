@@ -19,13 +19,27 @@ request: {required: [RTW, NEF]}
 skip: [hws]   # Schnitt ins Bein ohne Sturz oder Kopfanprall: kein HWS-Mechanismus (Entscheidung offen, Lea fragen)
 funk_early: [blutung_stillen]   # erst die Blutung stillen, dann sofort nachfordern
 
+orientation:   # Orientierung in Teilen – „Wie heißen Sie?“ beantwortet nur den Namen (Rückmeldung Lea, 30.11.2026)
+  person:
+    - Patient: "Markus … was soll die Frage?"
+  ort:
+    - Patient: "Wir sind im Wald … wo sonst?"
+  zeit:   # ENTWURF ergänzt – gegenlesen
+    - Patient: "Dienstag … ist doch egal jetzt!"
+  situation:   # ENTWURF ergänzt – gegenlesen
+    - Patient: "Die Säge ist abgerutscht … mein Bein!"
+
 responses:
   atmung_beurteilen:
     - Befund: Atmung schnell, ca. 24/min, regelmäßig, keine Atemnot, er spricht hektisch.
   alter_fragen:
     - Patient: Fünfundvierzig … ist doch egal jetzt!
   lage_pruefen:
-    - Befund: "Waldstück, nasskalt, Hanglage, rutschiger Boden mit Ästen. Die Kettensäge ist aus. Ein Betroffener, sein Kollege Jens drückt auf die Wunde. Große Blutlache. Der Betroffene ist ein Mann mittleren Alters, etwa Mitte vierzig."
+    - Befund: "Waldstück, nasskalt, Hanglage, rutschiger Boden mit Ästen. Die Kettensäge ist aus, liegt aber direkt neben seinem Bein im Laub, mitten im Arbeitsbereich. Ein Betroffener, sein Kollege Jens drückt auf die Wunde. Große Blutlache. Der Betroffene ist ein Mann mittleren Alters, etwa Mitte vierzig."
+  gefahr_beseitigen:   # Säge aus dem Weg (Entscheidung Lea, 30.11.2026)
+    - Befund: (Die Kettensäge liegt jetzt außer Reichweite, die Kettenbremse ist eingelegt.)
+  mechanismus:
+    - Umstehende: Die Säge ist ihm beim Arbeiten abgerutscht, direkt ins Bein, innen am Oberschenkel.
   blutung_pruefen:
     - when: {blutung_steht: false}
       say:
@@ -250,6 +264,8 @@ patient_smalltalk:
       - Patient: Ja, verdammt! Macht doch was!
 
 key_actions:
+  - label: Gefahr beseitigt (Kettensäge aus dem Weg)
+    any: [gefahr_beseitigen]
   - label: Blutstillung (Abdrücken/Druckverband) vor allem anderen
     any: [blutung_stillen]
     critical: true

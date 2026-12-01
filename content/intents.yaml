@@ -123,6 +123,7 @@ platz_schaffen:
     - zurücktreten
     - gaffer|schaulustig
     - absperr
+    - sperr\w* (sie |ihr |du |wir )?(\w+ ){0,3}ab\b
   examples:
     - Bitte gehen Sie ein Stück zurück
     - Können Sie hier bitte Platz machen?
@@ -141,6 +142,9 @@ polizei:
 
 aus_gefahr_bringen:
   label: Aus dem Gefahrenbereich bringen
+  hands: true   # Handgriff: nicht, wer gerade die HWS hält oder drückt
+  self:   # du machst es selbst (statt der Erzählung des Kollegen)
+    - Befund: (Die Person ist aus dem Gefahrenbereich gebracht.)
   patterns:
     - aus dem (rauch|qualm|gefahrenbereich|block|wasser|wald)
     - an die frische luft
@@ -157,8 +161,81 @@ aus_gefahr_bringen:
   default:
     - Kollege: (hilft, die Person vorsichtig aus dem Gefahrenbereich zu bringen)
 
+gefahr_beseitigen:  # SANmemo „Sicherheit: akute Gefahr?“ – nicht nur erkennen, auch bannen
+  label: Gefahr beseitigt / abgesichert
+  hands: true   # Handgriff: nicht, wer gerade die HWS hält oder drückt
+  self:   # du machst es selbst (statt der Erzählung des Kollegen)
+    - Befund: (Die Gefahr ist beseitigt.)
+  patterns:
+    - (kettensäge|motorsäge|\bsäge|fackel\w*|glut|scherben|flaschen?|äste) (\w+ ){0,4}(weg|beiseite|zur seite|aus dem weg|ausser reichweite|sichern|löschen)\b
+    - \b(mach|schalt|stell)\w* (\w+ ){0,3}(säge|motor) (\w+ )?(aus|ab)\b   # „Ist die Säge aus?“ ist nur eine Frage
+    - (weg|beiseite)(räumen|legen|stellen|schieben|treten|nehmen|kicken|ziehen)
+    - (räum|leg|stell|schieb|tret|kick)\w* (\w+ ){0,4}(beiseite|aus dem weg)\b
+    - absicher|\bsichern (sie |wir |du |ihr )?(\w+ ){0,3}(ab|die stelle|den bereich)\b
+    - (bereich|stelle|einsatzstelle|unfallstelle|treppe|strasse|fahrbahn|bordstein) (\w+ ){0,2}(sichern|freihalten)
+    - (verkehr|autos|fahrzeuge|lieferwagen|wagen) (\w+ ){0,3}(warnen|anhalten|stoppen|umleiten|vorbei ?leiten|vorbei ?winken|aufhalten|regeln)
+    - warndreieck|warnblink|menschenstrom|vorbei ?leiten|umleiten
+    - warn\w* (\w+ ){0,4}(verkehr|autos|fahrzeuge|lieferwagen|wagen|fahrer)
+    - leit\w* (\w+ ){0,4}(vorbei|um)\b
+    - lösch|austreten|feuerlöscher
+    - \b(tritt|tret\w*|mach\w*) (\w+ ){0,3}(fackel\w*|glut|feuer|flammen?) (\w+ )?aus\b   # „tritt den Fackelrest aus“
+    - kettenbremse|(motor|säge) (\w+ ){0,2}(abstellen|ausschalten|ausmachen)
+  examples:
+    - Ich lege die Kettensäge zur Seite
+    - Können Sie die Stelle zur Straße hin absichern?
+    - Kollege, tritt den Fackelrest aus
+  default:
+    - Befund: (Hier gibt es nichts, was ihr wegräumen oder absichern müsstet.)
+
+abschirmen:  # Sichtschutz, z. B. Umstehende halten eine Rettungsdecke hoch – wer sie hält, ist gebunden (backend/hands.py)
+  label: Sichtschutz vor Schaulustigen
+  hands: true
+  overrides: [decke]   # die Rettungsdecke als Sichtschutz ist kein Wärmeerhalt
+  patterns:
+    - sichtschutz|blickschutz|abschirm
+    - (decke|rettungsdecke|jacke|jacken|plane|tuch|tücher) (\w+ ){0,4}(hochhalten|hoch halten|hoch|aufspannen|vorhalten|vor (ihn|sie|ihm|ihr))\b
+    - (filmen|fotografieren) sie (\w+ )?nicht|nicht (filmen|fotografieren)|(handy|handys|kamera) (\w+ )?weg
+  examples:
+    - Können Sie bitte die Rettungsdecke als Sichtschutz hochhalten?
+    - Halten Sie bitte Ihre Jacken hoch, damit nicht alle zuschauen
+  default:
+    - Umstehende: (halten eine Rettungsdecke als Sichtschutz hoch)
+
+abschirmen_ende:
+  label: Sichtschutz beendet
+  overrides: [abschirmen]
+  patterns:
+    - (sichtschutz|decke) (\w+ ){0,2}(weg|runter|loslassen|sinken lassen)\b
+    - (sichtschutz|decke) (\w+ ){0,3}nicht mehr
+    - lass\w* (\w+ ){0,2}(sichtschutz|decke) (\w+ )?(los|runter|sinken)\b
+  examples:
+    - Der Sichtschutz kann jetzt weg
+  default:
+    - when: {sichtschutz: false}
+      say:
+        - Kollege: Es hält doch niemand einen Sichtschutz.
+    - say:
+        - Befund: (Der Sichtschutz ist weg.)
+      set: {sichtschutz: false}
+
+brechbeutel:  # „Kotzbeutel“, „Sic-Sac“ – darf nicht als Beutel-Masken-Beatmung durchgehen
+  label: Brechbeutel gegeben
+  hands: true   # Handgriff: nicht, wer gerade die HWS hält oder drückt
+  patterns:
+    - (kotz|brech|spuck|speib|spei|übelkeits|erbrechens?|vomit)(beutel|tüte)
+    - \bsi(c|ck|k) ?-? ?sa(c|ck|k)\b
+    - nierenschale
+    - (beutel|tüte) (\w+ ){0,3}(zum|fürs|für das) (spucken|kotzen|erbrechen|brechen)
+  examples:
+    - Ich gebe Ihnen einen Brechbeutel, falls Ihnen schlecht wird
+  default:
+    - Befund: (Ein Brechbeutel liegt griffbereit.)
+
 rucksack:
   label: Material holen
+  hands: true   # Handgriff: nicht, wer gerade die HWS hält oder drückt
+  self:   # du machst es selbst (statt der Erzählung des Kollegen)
+    - Befund: (Der Sanitätsrucksack steht bereit.)
   patterns:
     - rucksack
     - (hol|bring)\w* (\w+ ){0,3}(rucksack|material|ausrüstung|koffer|tasche)
@@ -199,6 +276,7 @@ blutung_stillen:  # Oberbegriff – Abdrücken, Druckverband und Tourniquet zäh
 
 abdruecken:  # vorübergehend, bis ein Verband sitzt
   label: Blutung abgedrückt
+  hands: true   # Handgriff: nicht, wer gerade die HWS hält oder drückt
   implies: [blutung_stillen, blutung_pruefen]
   fallback: [blutung_stillen]
   patterns:
@@ -216,6 +294,7 @@ abdruecken:  # vorübergehend, bis ein Verband sitzt
 
 druckverband:  # Standard bei starker Blutung an Arm oder Bein
   label: Druckverband
+  hands: true   # Handgriff: nicht, wer gerade die HWS hält oder drückt
   implies: [blutung_stillen, blutung_pruefen]
   overrides: [wunde_versorgen]
   fallback: [blutung_stillen]
@@ -231,6 +310,7 @@ druckverband:  # Standard bei starker Blutung an Arm oder Bein
 
 tourniquet:  # wenn der Druckverband nicht reicht
   label: Tourniquet
+  hands: true   # Handgriff: nicht, wer gerade die HWS hält oder drückt
   implies: [blutung_stillen, blutung_pruefen]
   overrides: [wunde_versorgen]
   fallback: [blutung_stillen]
@@ -281,6 +361,30 @@ was_passiert:
     - Können Sie mir erzählen, wie das passiert ist?
     - Was ist hier los?
 
+mechanismus:  # SANmemo Schnellcheck „Verletzungsmechanismus?“ → Verdacht E-Problem
+  label: Verletzungsmechanismus erfragt
+  fallback: [was_passiert]   # hat der Fall keine eigene Antwort: wie „Was ist passiert?“ – kein erfundener Befund
+  patterns:
+    - aus welcher höhe|wie (hoch|tief) (war|ist|sind|bist|ging|runter)|wie viele (stufen|meter)
+    - (kopf|hinterkopf|stirn) (\w+ ){0,2}(angeschlagen|aufgeschlagen|gestossen|angestossen|aufgekommen)
+    - mit dem (kopf|hinterkopf) (\w+ ){0,3}(aufgeschlagen|angeschlagen|aufgekommen|gestossen)
+    - \bworauf\b|\bwomit\b|worauf (sind|ist|bist)
+    - wie (genau )?(sind|ist|bist) (sie|er|sie denn|du) (\w+ )?(gefallen|gestürzt|aufgekommen|hingefallen|gelandet)
+    - (auf welche|welche) seite (\w+ )?(gefallen|gestürzt|aufgekommen)
+    - wie schnell (war|waren|ist|fuhr)
+    - (unfall|verletzungs)?mechanismus
+  # bewusst ohne examples: die Embeddings zogen Aufklärungssätze an („Sie hatten eine Unterzuckerung …“)
+
+liegedauer:  # SANmemo „Umfeld?“ – wie lange schon im Kalten / am Boden
+  label: Liegedauer erfragt
+  fallback: [was_passiert]
+  patterns:
+    - wie lange (\w+ ){0,2}(liegen|lagen|liegt|lag|sitzen|sitzt|sass|sassen) (\w+ ){0,2}(schon|hier|da)
+    - wie lange (\w+ ){0,2}(schon )?(hier|da|am boden|draussen)
+    - seit wann (\w+ ){0,2}(liegen|liegt|sitzen|sitzt|sind sie hier|ist er hier)
+  examples:
+    - Wie lange liegen Sie schon hier?
+
 laut_ansprechen:
   label: Laut ansprechen / an den Schultern rütteln
   patterns:
@@ -301,6 +405,7 @@ laut_ansprechen:
 
 schmerzreiz:
   label: Schmerzreiz gesetzt
+  hands: true   # Handgriff: nicht, wer gerade die HWS hält oder drückt
   patterns:
     - schmerzreiz
     - kneif
@@ -376,6 +481,9 @@ atemwege_freimachen:
 
 absaugen:
   label: Absaugen / Absaugbereitschaft
+  hands: true   # Handgriff: nicht, wer gerade die HWS hält oder drückt
+  self:   # du machst es selbst (statt der Erzählung des Kollegen)
+    - Befund: (Die Absaugpumpe ist bereit.)
   patterns:
     - absaug
     - sauger
@@ -400,6 +508,7 @@ husten_auffordern:
 
 rueckenschlaege:
   label: Rückenschläge
+  hands: true   # Handgriff: nicht, wer gerade die HWS hält oder drückt
   default:
     - Patient: Hey, was soll das? Ich hab mich nicht verschluckt!
   unconscious:
@@ -417,6 +526,7 @@ rueckenschlaege:
 
 heimlich:
   label: Oberbauchkompression (Heimlich)
+  hands: true   # Handgriff: nicht, wer gerade die HWS hält oder drückt
   default:
     - Patient: Au! Was machen Sie da?
   unconscious:
@@ -514,6 +624,7 @@ af_zaehlen:
 
 spo2:
   label: Sauerstoffsättigung (SpO2)
+  hands: true   # Handgriff: nicht, wer gerade die HWS hält oder drückt
   patterns:
     - spo ?2|\bsp ?o ?zwei\b
     - sättigung
@@ -528,6 +639,7 @@ spo2:
 
 auskultation:
   label: Lunge abgehört (Auskultation)
+  hands: true   # Handgriff: nicht, wer gerade die HWS hält oder drückt
   default:
     - Befund: Atemgeräusch beidseits gleich, keine Nebengeräusche.
   patterns:
@@ -541,6 +653,9 @@ auskultation:
 
 sauerstoff:
   label: Sauerstoffgabe
+  hands: true   # Handgriff: nicht, wer gerade die HWS hält oder drückt
+  self:   # du machst es selbst (statt der Erzählung des Kollegen)
+    - Befund: (Der Sauerstoff läuft, die Maske sitzt.)
   patterns:
     - (?<!misst den )(?<!messe den )(?<!messen den )\bsauerstoff\b(?! weg)   # „die misst den Sauerstoff“ = SpO2
     - \bo ?2\b(?! weg)
@@ -554,6 +669,7 @@ sauerstoff:
 
 oberkoerper_hoch:
   label: Oberkörper hoch / sitzende Lagerung
+  hands: true   # Handgriff: nicht, wer gerade die HWS hält oder drückt
   patterns:
     - oberkörper\w* (\w+ ){0,2}(hoch|erhöht|aufrecht|anheben|hochlagern)
     - aufrecht
@@ -608,6 +724,7 @@ hautfarbe:
 
 puls:
   label: Puls
+  hands: true   # Handgriff: nicht, wer gerade die HWS hält oder drückt
   unconscious:
     - when: {kreislaufstillstand: true}
       say:
@@ -623,6 +740,7 @@ puls:
 
 rekap:
   label: Rekapillarisierungszeit
+  hands: true   # Handgriff: nicht, wer gerade die HWS hält oder drückt
   unconscious:
     - Befund: Rekap-Zeit unter 2 Sekunden.
   patterns:
@@ -634,6 +752,7 @@ rekap:
 
 rr:
   label: Blutdruck
+  hands: true   # Handgriff: nicht, wer gerade die HWS hält oder drückt
   patterns:
     - blutdruck
     - \brr\b
@@ -643,6 +762,7 @@ rr:
 
 trauma_check:
   label: Trauma-Check (Bauch, Becken, Oberschenkel)
+  hands: true   # Handgriff: nicht, wer gerade die HWS hält oder drückt
   fallback: [bodycheck]
   default:
     - Befund: Bauch weich und schmerzfrei, Becken stabil, Oberschenkel ohne Schwellung.
@@ -659,6 +779,7 @@ trauma_check:
 
 schocklage:
   label: Schocklage / flach lagern
+  hands: true   # Handgriff: nicht, wer gerade die HWS hält oder drückt
   patterns:
     - schocklage
     - beine (hoch|anheben|hochlagern|erhöht|hochlegen)
@@ -744,6 +865,7 @@ pupillen:
 
 bz:
   label: Blutzucker gemessen
+  hands: true   # Handgriff: nicht, wer gerade die HWS hält oder drückt
   patterns:
     - blutzucker
     - \bbz\b
@@ -776,6 +898,7 @@ fast:
 
 glukose_geben:
   label: Zucker / Trinken angeboten
+  hands: true   # Handgriff: nicht, wer gerade die HWS hält oder drückt
   unconscious:
     - Kollege: Er ist bewusstlos – nichts in den Mund.
   default:
@@ -804,6 +927,9 @@ krampf_dauer:
 
 uhrzeit_notieren:  # z. B. wann das Tourniquet angelegt wurde – gehört in die Übergabe; im Krampf-Fall die Anfallsdauer
   label: Uhrzeit notiert
+  hands: true   # Handgriff: nicht, wer gerade die HWS hält oder drückt
+  self:   # du machst es selbst (statt der Erzählung des Kollegen)
+    - Befund: (Uhrzeit notiert.)
   fallback: [krampf_dauer]
   overrides: [symptombeginn, krampf_dauer]
   patterns:
@@ -835,7 +961,11 @@ symptombeginn:  # das „T“ in BE-FAST: Zeitfenster für die Behandlung (Schla
     - Wann haben Sie ihn zuletzt gesund gesehen?
 
 kopf_schuetzen:
+  overrides: [gefahr_beseitigen]   # „räume die Sachen weg“ beim Krampf ist Kopf schützen
   label: Während des Anfalls schützen (Kopf polstern, nichts in den Mund)
+  hands: true   # Handgriff: nicht, wer gerade die HWS hält oder drückt
+  self:   # du machst es selbst (statt der Erzählung des Kollegen)
+    - Befund: (Gegenstände weggeräumt, der Kopf ist abgepolstert.)
   patterns:
     - kopf (schützen|polstern|abpolstern|unterlegen)
     - polster
@@ -850,6 +980,7 @@ kopf_schuetzen:
 
 dms:
   label: Durchblutung, Motorik, Sensibilität (DMS)
+  hands: true   # Handgriff: nicht, wer gerade die HWS hält oder drückt
   default:
     - Patient: Ja, ich spüre alles und kann alles bewegen.
   unconscious:
@@ -883,6 +1014,9 @@ frieren_fragen:
 
 decke:
   label: Wärmeerhalt (Decke / vom Boden isolieren)
+  hands: true   # Handgriff: nicht, wer gerade die HWS hält oder drückt
+  self:   # du machst es selbst (statt der Erzählung des Kollegen)
+    - Befund: (Die Rettungsdecke liegt, der Patient ist zugedeckt.)
   patterns:
     - decke
     - zudeck
@@ -900,6 +1034,9 @@ decke:
 
 nasse_kleidung:
   label: Nasse Kleidung entfernen
+  hands: true   # Handgriff: nicht, wer gerade die HWS hält oder drückt
+  self:   # du machst es selbst (statt der Erzählung des Kollegen)
+    - Befund: (Die nasse Kleidung ist entfernt.)
   patterns:
     - nasse? (kleidung|sachen|hose|jacke)
     - (kleidung|jacke|hose|sachen) (aus|ausziehen|entfernen|aufschneiden|öffne\w*)
@@ -925,6 +1062,9 @@ kleidung_belassen:
 
 kuehlen:
   label: Kühlen
+  hands: true   # Handgriff: nicht, wer gerade die HWS hält oder drückt
+  self:   # du machst es selbst (statt der Erzählung des Kollegen)
+    - Befund: (Das Kühlpack liegt auf.)
   patterns:
     - \b(ab)?kühl(en|ung)\b|kühle (ich|den|die|das|wir)   # nicht „auskühlen“, „Unterkühlung“
     - kühlpack|kältepack|coolpack
@@ -937,6 +1077,7 @@ kuehlen:
 
 auge:
   label: Auge versorgt (nicht reiben, spülen/abdecken)
+  hands: true   # Handgriff: nicht, wer gerade die HWS hält oder drückt
   default:
     - Befund: Keine Verletzung an den Augen, beide Pupillen seitengleich.
   patterns:
@@ -951,6 +1092,7 @@ auge:
 
 bodycheck:
   label: Ganzkörperuntersuchung
+  hands: true   # Handgriff: nicht, wer gerade die HWS hält oder drückt
   fallback: [trauma_check]
   default:
     - Befund: Keine weiteren Verletzungen zu finden.
@@ -969,6 +1111,7 @@ bodycheck:
 
 temperatur:
   label: Körpertemperatur gemessen
+  hands: true   # Handgriff: nicht, wer gerade die HWS hält oder drückt
   fallback: [frieren_fragen]
   patterns:
     - temperatur
@@ -979,6 +1122,9 @@ temperatur:
 
 wunde_versorgen:
   label: Wunde versorgt (steriler Verband)
+  hands: true   # Handgriff: nicht, wer gerade die HWS hält oder drückt
+  self:   # du machst es selbst (statt der Erzählung des Kollegen)
+    - Befund: (Der sterile Verband sitzt.)
   patterns:
     - verband|verbind\w*        # „verbinden“, „verbinde die Wunde“
     - wundauflage|kompresse|pflaster
@@ -993,6 +1139,9 @@ wunde_versorgen:
 
 immobilisieren:
   label: Immobilisation (Stifneck, Vakuummatratze, Schiene)
+  hands: true   # Handgriff: nicht, wer gerade die HWS hält oder drückt
+  self:   # du machst es selbst (statt der Erzählung des Kollegen)
+    - Befund: (Stifneck bzw. Schiene sitzt.)
   patterns:
     - stifneck|stiffneck|halskrause|stützkragen|zervikal|cervical
     - vakuum
@@ -1007,6 +1156,9 @@ immobilisieren:
 
 hws_manuell:
   label: Manuelle HWS-Stabilisierung
+  hands: true   # Handgriff: nicht, wer gerade die HWS hält oder drückt
+  self:   # du machst es selbst (statt der Erzählung des Kollegen)
+    - Befund: (Du kniest hinter dem Kopf und stabilisierst die HWS manuell.)
   patterns:
     - \bhws\b
     - halswirbel
@@ -1014,6 +1166,8 @@ hws_manuell:
     - (halt|halte|fixier|stabilisier)\w* (bitte |mal )?(den )?kopf
     - manuell\w* (fixier|stabilis|immobil)
     - (übernimm|nimm|halt)\w* (\w+ ){0,2}(den )?kopf
+    - (übernehm|nehm)\w* (\w+ ){0,2}(den )?kopf\b
+    - (geh|gehe|bin|bleib\w*|knie\w*) (\w+ ){0,2}(an den|am|hinter den) kopf\b
     - nicht den kopf bewegen|kopf nicht bewegen
     - h(ä|a)lt\w* (\w+ ){0,3}kopf (fest|ruhig)
     - (fixier|stabilisier)\w* (\w+ ){0,2}(den )?kopf
@@ -1118,6 +1272,7 @@ atemkontrolle:
 
 seitenlage:
   label: Stabile Seitenlage
+  hands: true   # Handgriff: nicht, wer gerade die HWS hält oder drückt
   default:
     - Patient: Hinlegen? Ich bin doch wach.
   patterns:
@@ -1128,6 +1283,7 @@ seitenlage:
 
 hlw:
   label: Herzdruckmassage (HLW)
+  hands: true   # Handgriff: nicht, wer gerade die HWS hält oder drückt
   not_indicated:   # HLW nur bei Bewusstlosigkeit ohne normale Atmung – sonst stoppt der Kollege, die Maßnahme zählt nicht
     - when: {wach: true}
       say:
@@ -1179,8 +1335,12 @@ hlw_30:
   patterns:
     - \b(8|acht|28|achtundzwanzig)\W+(9|neun|29|neunundzwanzig)\W+(30|dreissig)\b   # „28 29 30“ oder Kurzform „8 9 30“
   default:
-    - Kollege: (gibt zwei Beatmungen mit dem Beutel)
-    - Befund: (der Brustkorb hebt sich zweimal)
+    - when: {kollege_drueckt: true}   # der Kollege drückt, du beatmest
+      say:
+        - Befund: (zwei Beatmungen mit dem Beutel – der Brustkorb hebt sich zweimal)
+    - say:
+        - Kollege: (gibt zwei Beatmungen mit dem Beutel)
+        - Befund: (der Brustkorb hebt sich zweimal)
 
 hlw_details:
   label: HLW korrekt (Druckpunkt, Tiefe, Frequenz)
@@ -1199,7 +1359,7 @@ beatmen:
   label: Beatmung
   patterns:
     - beatm
-    - (?<!an den )(?<!am )(?<!an )beutel   # „Sauerstoff an den Beutel“ ist keine Beatmung
+    - (?<!an den )(?<!am )(?<!an )\bbeutel   # „Sauerstoff an den Beutel“ ist keine Beatmung, ein Kotzbeutel auch nicht
     - (zwei|2) (atemspenden|beatmungen)|atemspende
   examples:
     - Jetzt zwei Beatmungen mit dem Beutel
@@ -1208,6 +1368,9 @@ beatmen:
 
 aed:
   label: AED geholt / angelegt
+  hands: true   # Handgriff: nicht, wer gerade die HWS hält oder drückt
+  self:   # du machst es selbst (statt der Erzählung des Kollegen)
+    - Befund: (Der AED ist eingeschaltet.)
   patterns:
     - \baed\b|\bdefi
     - elektrode|pads? (kleben|aufkleben|anbringen|drauf)
@@ -1253,10 +1416,17 @@ helferwechsel:
     - wechsel
     - (abwechseln|ablösen|löse dich ab|übernimm (das|die) drücken)
     - \bdu drückst\b
+    - (übernehme|übernimm|übernimmst) (\w+ ){0,2}(das drücken|die herzdruckmassage|die hlw|die kompressionen)
   examples:
     - Wechsel, du drückst jetzt
-  default:
-    - Kollege: (übernimmt die Herzdruckmassage)
+  default:   # Rollentausch: wer drückt, ist gebunden (siehe backend/hands.py)
+    - when: {kollege_drueckt: false}
+      say:
+        - Kollege: (übernimmt die Herzdruckmassage)
+      set: {kollege_drueckt: true}
+    - say:
+        - Kollege: (übergibt dir wieder die Herzdruckmassage)
+      set: {kollege_drueckt: false}
 
 # ---------------------------------------------------------------- Team / Nachforderung / Verlauf
 teambesprechung:
@@ -1279,7 +1449,7 @@ teambesprechung:
 nachforderung:
   label: Rettungsdienst nachgefordert
   patterns:
-    - \b112\b
+    - (ruf|wähl)\w* (\w+ ){0,3}112\b|\b112\b (\w+ ){0,2}(an)?(ruf|wähl)   # „Blutzucker 112“ ist kein Notruf
     - notruf
     - nachforder|forder\w* (\w+ ){0,4}nach\b
     - (ruf|rufen|alarmier\w*) (sie |du )?(bitte )?(den |einen |die )?(rettungsdienst|rtw|notarzt|nef|leitstelle)

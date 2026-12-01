@@ -11,7 +11,8 @@ import re
 
 from .content import algorithm, intents
 from .classifier import normalize
-from .engine import REACTION, Run, applies, compact
+from .engine import REACTION, Run, applies, compact, resolved
+from .hands import BYSTANDERS, COLLEAGUE, ME
 
 OK, PARTIAL, MISSING, NA = "✅", "⚠️", "❌", "–"
 
@@ -41,7 +42,19 @@ def _quote(turn_idx: int, run: Run) -> str:
     return text if len(text) <= 90 else text[:87] + "…"
 
 
+WHO = {ME: "du", COLLEAGUE: "Kollege", BYSTANDERS: "Umstehende"}
+# Kein Muss, aber ein Plus – steht unter „Gut gemacht“, wenn es gemacht wurde (Rückmeldung Lea, 30.11.2026)
+BONUS = {"abschirmen": "Sichtschutz vor Schaulustigen"}
+
+
+def _by(at: tuple[int, int], candidates: list[str], run: Run) -> str | None:
+    """Wer hat den Handgriff ausgeführt, mit dem der Punkt erledigt wurde? („du“ / „Kollege“, sonst None)"""
+    by = run.turns[at[0]].by
+    return next((WHO[by[i]] for i in candidates if run.first.get(i) == at and i in by and i != "helferwechsel"), None)
+
+
 def check_item(item: dict[str, Any], run: Run) -> dict[str, Any]:
+    item = resolved(item, run.scenario)
     out = {"id": item["id"], "label": item["label"], "short": item.get("short", item["label"]), "status": NA, "note": "", "quote": "", "at": None}
     if item["id"] in run.scenario.skip or not _applies(item.get("only"), run):
         return out
@@ -85,6 +98,28 @@ def check_item(item: dict[str, Any], run: Run) -> dict[str, Any]:
         at = min(f for _, f in done)
         out["at"] = at
         out["quote"] = _quote(at[0], run)
+        if by := _by(at, [i for el, _ in done for i in (el if isinstance(el, list) else [el])], run):
+            out["by"] = by
+    return out
+
+
+def hands_course(run: Run) -> list[str]:
+    """Wer hat wann den Kopf gehalten bzw. gedrückt? („Kopf (HWS) gehalten: Kollege ab 0:40, du ab 2:10“)"""
+    out = []
+    for label, starts in (("Kopf (HWS) gehalten", ("hws_manuell",)), ("Herzdruckmassage", ("hlw", "helferwechsel")),
+                          ("Sichtschutz gehalten", ("abschirmen",))):
+        phases: list[tuple[str, float]] = []
+        for t in run.turns:
+            for iid in starts:
+                who = t.by.get(iid)
+                if who and (not phases or phases[-1][0] != WHO[who]):
+                    phases.append((WHO[who], t.t))
+        if not phases:
+            continue
+        parts = [f"{who} ab {fmt(t)}" for who, t in phases]
+        if len(parts) > 4:
+            parts = parts[:2] + [f"danach {len(parts) - 2} weitere Wechsel"]
+        out.append(f"{label}: " + ", ".join(parts))
     return out
 
 
@@ -205,6 +240,9 @@ def is_vague(clause: str, embedder=None) -> bool:
     return v >= VAGUE_MIN_SIM and v - other > VAGUE_MARGIN
 
 
+_TO_PATIENT = re.compile(r"\b(ihr|ihre|ihren|ihrem|ihnen)\b")
+
+
 def vague_findings(run: Run, embedder=None) -> list[str]:
     """Äußerungen, in denen ein Befund nur als „normal“/„unauffällig“ o. Ä. benannt wird."""
     out = []
@@ -213,6 +251,9 @@ def vague_findings(run: Run, embedder=None) -> list[str]:
             continue
         # „?“ bleibt am Teilsatz, damit Fragen als Fragen erkannt werden
         clauses = [c for c in re.split(r"(?<=\?)|[.,;!]|\bund\b", t.text.lower()) if c.strip()]
+        # an den Patienten („Ihr Blutzucker ist in Ordnung“): Alltagssprache ist da richtig – die Regel gilt für Kollegen,
+        # Teambesprechung und Übergabe (Rückmeldung Lea, 30.11.2026)
+        clauses = [c for c in clauses if not _TO_PATIENT.search(c)]
         if any(is_vague(c, embedder) for c in clauses):
             out.append(t.text.strip())
     return out
@@ -470,6 +511,7 @@ def evaluate(run: Run, embedder=None) -> dict[str, Any]:
         course.append(f"HLW bei wacher bzw. normal atmender Person versucht nach {fmt(wrong_cpr.t)} (vom Kollegen gestoppt)")
     if run.alone:
         course.append(f"Patient allein gelassen (insgesamt {fmt(alone_s)})")
+    course += hands_course(run)
     # Das Wichtigste zuerst: Tod und Alleinlassen stehen vor allem anderen
     front = []
     if run.died_at is not None:
@@ -480,6 +522,10 @@ def evaluate(run: Run, embedder=None) -> dict[str, Any]:
     if run.alone:
         front.append("Patient nie allein lassen – einer bleibt immer da, Material holt der andere")
     improve = front + improve
+    # „Das sieht aber übel aus“ in Hörweite: Der Patient hört alles mit (Rückmeldung Lea, 30.11.2026) – zählt nicht ins Urteil
+    worrying = [t for t in run.turns if t.smalltalk == "kommentar_sorge" and any(l.who == "Patient" for l in t.lines)]
+    if worrying:
+        improve.append(f"Vor dem Patienten nichts Beunruhigendes sagen („{worrying[0].text.strip()}“) – er hört alles mit")
     if vague:
         improve.append("Befunde konkret benennen statt „normal“ (z. B. „Puls regelmäßig, gut tastbar“, „Rekap unter 2 s“)")
     return {
@@ -488,7 +534,8 @@ def evaluate(run: Run, embedder=None) -> dict[str, Any]:
         "order": [it["short"] for it in ordered],
         "deviations": deviations,
         "time": time,
-        "praise": [it["label"] for it in relevant if it["status"] == OK][:3],
+        "praise": ([label for iid, label in BONUS.items() if iid in run.first]
+                   + [it["label"] for it in relevant if it["status"] == OK])[:3],
         "improve": improve,
         "vague": vague,
         "notes": run.scenario.notes,
@@ -503,7 +550,8 @@ def as_text(result: dict[str, Any]) -> str:
         lines.append(sec["title"])
         for it in sec["items"]:
             extra = " – ".join(x for x in (it["note"], f"„{it['quote']}“" if it["quote"] else "") if x)
-            lines.append(f"{it['status']} {it['label']}" + (f": {extra}" if extra else ""))
+            who = f" ({it['by']})" if it.get("by") else ""
+            lines.append(f"{it['status']} {it['label']}{who}" + (f": {extra}" if extra else ""))
         lines.append("")
     lines.append("TATSÄCHLICHE REIHENFOLGE: " + (" → ".join(result["order"]) or "–"))
     lines.append("ABWEICHUNGEN: " + ("; ".join(result["deviations"]) or "keine"))

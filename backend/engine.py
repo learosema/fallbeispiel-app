@@ -10,6 +10,7 @@ import re
 from dataclasses import dataclass, field
 from typing import Any, Protocol
 
+from . import hands
 from .classifier import Hit, normalize
 from .content import Line, Scenario, Variant, algorithm, intents, smalltalk
 
@@ -77,10 +78,12 @@ class Turn:
     funk: dict[str, Any] | None = None
     unhandled: list[str] = field(default_factory=list)
     tip: str | None = None   # Checklisten-Punkt, zu dem der Kollege hier einen Tipp gegeben hat
+    smalltalk: str | None = None  # Smalltalk-Regel, die geantwortet hat (z. B. kommentar_sorge für die Auswertung)
     team: bool = False       # Teil der Teambesprechung
     team_closed: bool = False  # mit der Abschlussfrage („Siehst du das auch so?“)
     handover: bool = False   # Teil der Übergabe an den Rettungsdienst
     refused: list[str] = field(default_factory=list)  # abgelehnte Maßnahmen (z. B. HLW bei Wachen) – zählen nicht als erledigt
+    by: dict[str, str] = field(default_factory=dict)  # Handgriff → wer ihn ausgeführt hat (hands.ME / hands.COLLEAGUE)
 
 
 @dataclass
@@ -319,6 +322,53 @@ def smalltalk_rule(text: str):
     return None
 
 
+# ---------- Orientierung in Teilen ----------
+
+_ORIENT_ASKED = {
+    "person": re.compile(r"heisst|heissen|\bname|geburts|wer sind sie"),
+    "ort": re.compile(r"\bwo (sind|bist|befinden|befindest)|\bwo wir\b|wissen sie,? wo|welche[rs]? (ort|stadt)"),
+    "zeit": re.compile(r"\btag\b|datum|\bjahr|monat|wochentag|wie spät|uhrzeit"),
+    "situation": re.compile(r"wissen sie,? was|was (ist )?(denn )?passiert|warum (sind|bist)|was los"),
+}
+
+
+def orientation_answer(scenario: Scenario, text: str, state: dict[str, Any]) -> list[Line] | None:
+    """„Wie heißen Sie?“ → nur der Name. Ohne erkennbaren Teil („Sind Sie orientiert?“) alle Teile."""
+    if not scenario.orientation:
+        return None
+    asked = [k for k, p in _ORIENT_ASKED.items() if p.search(text)] or list(_ORIENT_ASKED)
+    lines: list[Line] = []
+    for k in asked:
+        v = pick(scenario.orientation[k], state)
+        lines += [l for l in (v.say if v else []) if l not in lines]
+    return lines or None
+
+
+# ---------- Werte mitteilen ----------
+
+# Befunde, die man misst bzw. erhebt – wird ein schon erhobener Wert nur genannt, ist das Mitteilen, kein neues Messen
+MEASURED = {"bz", "rr", "puls", "spo2", "rekap", "af_zaehlen", "temperatur", "gcs", "pupillen", "atmung_beurteilen",
+            "auskultation", "halsvenen", "hautfarbe", "zyanose"}
+_MEASURE_VERB = re.compile(r"\?|\b(mess|miss|fühl|tast|prüf|kontrollier|check|schau|guck|hör|zähl|leucht|bitte|mal|nochmal"
+                           r"|noch ?einmal|erneut|wieder|wiederhol|reevaluation)\w*")
+_RATING = re.compile(r"\d|schön|gut|super|prima|toll|ordnung|okay|\bok\b|passt|normal|hoch|niedrig|schnell|langsam|erhöht"
+                     r"|wunderbar|perfekt|klasse|im rahmen|grünen bereich|unauffällig|sorge|beruhigend")
+_WORRY = re.compile(r"hoch|niedrig|schnell|langsam|erhöht|\bzu\b|nicht so|schlecht|bedenklich|auffällig(?<!unauffällig)")
+_GOOD = re.compile(r"schön|gut|super|prima|toll|ordnung|okay|\bok\b|passt|normal|wunderbar|perfekt|klasse|im rahmen"
+                   r"|grünen bereich|unauffällig|keine sorge|beruhigend")
+
+
+def value_report(text: str, hits: list[Hit], first: dict[str, Any]) -> str | None:
+    """„Blutzucker 112, das ist doch schön“: Ein schon erhobener Wert wird nur mitgeteilt bzw. kommentiert – kein neues
+    Messen. Liefert die Smalltalk-Regel für die Reaktion des Patienten (er hört mit) oder None."""
+    own = [h for h in hits if h.source != "implied"]
+    if not own or any(h.intent not in MEASURED or h.intent not in first for h in own):
+        return None
+    if _MEASURE_VERB.search(text) or not _RATING.search(text):
+        return None
+    return "kommentar_gut" if _GOOD.search(text) and not _WORRY.search(text.replace("unauffällig", "")) else "kommentar_frage"
+
+
 # ---------- Tipps vom Kollegen ----------
 
 def applies(cond: str | None, s: Scenario) -> bool:
@@ -345,8 +395,24 @@ def checklist(scenario: Scenario, mode: str) -> list[dict[str, Any]]:
     return [it for it in items if it["id"] not in scenario.skip and applies(it.get("only"), scenario)]
 
 
+def resolved(item: dict[str, Any], scenario: Scenario) -> dict[str, Any]:
+    """Checklisten-Punkt mit `override: {bedingung: {...}}` für diesen Fall (z. B. bei Trauma zusätzlich der
+    Verletzungsmechanismus); ein Wert `null` entfernt das Feld."""
+    out = dict(item)
+    for cond, alt in (item.get("override") or {}).items():
+        if applies(cond, scenario):
+            for k, v in alt.items():
+                if v is None:
+                    out.pop(k, None)
+                else:
+                    out[k] = v
+    out.pop("override", None)
+    return out
+
+
 def item_done(item: dict[str, Any], scenario: Scenario, done: set[str]) -> bool:
     """Vereinfachte Fassung von evaluate.check_item: Ist der Punkt vollständig erledigt?"""
+    item = resolved(item, scenario)
     if item.get("special") == "funk":
         return "funk_meldung" in done and "funk_ende" in done
     if item.get("special") == "reevaluation":
@@ -419,6 +485,8 @@ def replay(scenario: Scenario, mode: str, settings: Settings, log: list[dict[str
         lines: list[Line] = []
         unhandled: list[str] = []
         refused: set[str] = set()
+        by: dict[str, str] = {}
+        report_rule: str | None = None  # Wert nur mitgeteilt („Blutzucker 112, das ist doch schön“)
         remind = False  # Funk ohne „… Ende“ verlassen: Die Leitstelle mahnt nach der Antwort
         handover = False
         team_part = False
@@ -449,6 +517,9 @@ def replay(scenario: Scenario, mode: str, settings: Settings, log: list[dict[str
             state["team_offen"] = False
         else:
             hits, info = clf.classify(text), None
+            if not state.get("team_offen") and not state.get("uebergabe_offen") and (
+                    report := value_report(normalize(text), hits, first)):
+                hits, report_rule = [], report   # Wert nur mitgeteilt: kein neues Messen, der Patient reagiert
             if hits and (rule := smalltalk_rule(text)) and rule.repeats and all(
                     h.intent in rule.repeats and h.intent in first for h in hits):
                 hits = []  # „Wie fühlen Sie sich jetzt?“ nach der Frage nach Beschwerden: Befinden, keine neue Anamnese
@@ -462,6 +533,7 @@ def replay(scenario: Scenario, mode: str, settings: Settings, log: list[dict[str
                 lines.append(BACK)
             ids = {h.intent for h in hits}
             nt = normalize(text)
+            spans = hands.actors(nt)
             if state.get("team_offen") and "teambesprechung" not in ids and TEAM_LEAVE.search(nt):
                 state["team_offen"] = False  # Satz an den Patienten bzw. Handlung: Besprechung vorbei
             handing_over = state.get("rd_da") and not state.get("uebergeben") and ("uebergabe" in ids or state.get("uebergabe_offen"))
@@ -502,7 +574,29 @@ def replay(scenario: Scenario, mode: str, settings: Settings, log: list[dict[str
                 if (h.intent == "reevaluation" and h.intent not in scenario.responses
                         and any(o.intent != h.intent and o.source != "implied" for o in hits)):
                     continue  # „Reevaluation: Puls und Blutdruck nochmal“ – sagt schon, was kontrolliert wird
+                it = catalogue[h.intent]
+                who: str | None = None
+                if (it.hands or h.intent == "helferwechsel") and not state.get("verstorben"):
+                    actor = (hands.swap_target(nt) if h.intent == "helferwechsel"
+                             else hands.shield_actor(nt) if h.intent == "abschirmen" else hands.actor_at(spans, h.pos))
+                    who, busy = hands.assign(h.intent, actor, state)
+                    if busy is not None:
+                        # gebunden (HWS halten, drücken): nicht ausgeführt, zählt nicht als erledigt
+                        refused |= {h.intent, *it.implies}
+                        lines += [busy] if busy not in lines else []
+                        continue
                 v = respond(scenario, h.intent, state)
+                if (h.intent == "orientierung" and v is not None and not state.get("bewusstlos") and scenario.conscious
+                        and (part := orientation_answer(scenario, nt, state))):
+                    v = Variant(part, v.when, v.set)   # nur der gefragte Teil („Wie heißen Sie?“ → Name)
+                if v is not None and who is not None and not v.refused:
+                    by[h.intent] = who
+                    instead = hands.before(h.intent, who, state)
+                    if instead is not None:
+                        lines += instead  # „Ich halte den Kopf schon.“ / Ablösen – statt der Antwort des Falls
+                        continue
+                    if who == hands.ME:
+                        v = hands.own(v, it, state)
                 if v is None:
                     unhandled.append(h.intent)
                     lines.append(UNHANDLED)
@@ -576,8 +670,11 @@ def replay(scenario: Scenario, mode: str, settings: Settings, log: list[dict[str
         if state.get("_beendet") and ended_at is None:
             ended_at = n
         tip: str | None = None
-        if not hits and not tick and f is None and (rule := smalltalk_rule(text)):
+        st_rule: str | None = None
+        if not hits and not tick and f is None and (rule := (next((r for r in st.rules if r.id == report_rule), None)
+                                                              if report_rule else smalltalk_rule(text))):
             # zählt nicht in die Auswertung: keine Treffer, nur eine Antwort (Tipps merkt sich die Auswertung)
+            st_rule = rule.id
             if rule.tip and settings.tips:
                 item = next_open(scenario, mode, set(first))
                 if item:
@@ -603,8 +700,8 @@ def replay(scenario: Scenario, mode: str, settings: Settings, log: list[dict[str
         seen: set[Line] = set()
         lines = [Line(l.who, _fill(l.text, settings)) for l in lines]
         lines = [l for l in lines if not (l in seen or seen.add(l))]
-        turns.append(Turn(t, text, hits, lines, info, unhandled, tip=tip, handover=handover, team=team_part, team_closed=team_closed,
-                          refused=sorted(refused)))
+        turns.append(Turn(t, text, hits, lines, info, unhandled, tip=tip, smalltalk=st_rule, handover=handover, team=team_part, team_closed=team_closed,
+                          refused=sorted(refused), by={k: v for k, v in by.items() if k not in refused}))
 
     now = turns[-1].t if turns else 0.0
     extra: list[float] = []

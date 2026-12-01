@@ -19,6 +19,16 @@ conscious: true
 trauma: true
 request: {required: [RTW], optional: [NEF]}
 
+orientation:   # Orientierung in Teilen – „Wie heißen Sie?“ beantwortet nur den Namen (Rückmeldung Lea, 30.11.2026)
+  person:
+    - Patient: "Torben …"
+  ort:
+    - Patient: "Stadion …"
+  zeit:   # ENTWURF ergänzt – gegenlesen
+    - Patient: "Weiß nich."
+  situation:   # ENTWURF ergänzt – gegenlesen
+    - Patient: "Weiß nich …"
+
 responses:
   atmung_beurteilen:
     - when: {absaugen: false}
@@ -29,7 +39,13 @@ responses:
   alter_fragen:
     - Patient: (lallt) Vierund… dreißig.
   lage_pruefen:
-    - Befund: "Stadionausgang nach Spielende, viele Menschen strömen vorbei, 4 °C, nasse Betontreppe, Rutschgefahr. Ein Betroffener sitzt zusammengesackt an der Wand, ein Ordner und sein Freund Hendrik sind bei ihm. Der Betroffene ist ein Mann, etwa Mitte dreißig."
+    - Befund: "Stadionausgang nach Spielende, viele Menschen strömen dicht an ihm vorbei, 4 °C, nasse Betontreppe, Rutschgefahr. Ein Betroffener sitzt zusammengesackt an der Wand, ein Ordner und sein Freund Hendrik sind bei ihm. Der Betroffene ist ein Mann, etwa Mitte dreißig."
+  brechbeutel:
+    - Befund: (Er kann den Beutel nicht selbst halten – er liegt griffbereit neben seinem Kopf.)
+  gefahr_beseitigen:
+    - Umstehende: (der Ordner sperrt ab und leitet den Strom an euch vorbei)
+  mechanismus:
+    - Umstehende: Auf der Treppe ist er nach hinten gekippt, mit dem Hinterkopf auf die Stufe.
   platz_schaffen:
     - Umstehende: (der Ordner lenkt den Strom um)
   blutung_pruefen:
@@ -143,6 +159,8 @@ patient_smalltalk:
       - Patient: (lallt etwas Unverständliches)
 
 key_actions:
+  - label: Gefahrenbereich gesichert (Menschenstrom, nasse Treppe)
+    any: [gefahr_beseitigen, platz_schaffen]
   - label: Atemweg gesichert (Absaugen / Seitenlage)
     any: [seitenlage, absaugen]
     critical: true

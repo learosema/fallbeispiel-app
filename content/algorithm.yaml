@@ -33,7 +33,10 @@ minute_conscious:
     any_extra: {reaction_normal: [vorstellen, laut_ansprechen]}   # unauffällig: mit dem Ansprechen erledigt, nicht extra nennen
     unordered: true   # kein eigener Schritt: gilt auch, wenn die Reaktion in Teambesprechung oder Funkspruch genannt wird
     tip: "Wie reagiert die Person – angemessen? Wenn nicht, gehört das in Teambesprechung und Funkspruch."
-  - {id: umfeld, short: Umfeld, label: "Umfeld (Verletzungsmechanismus, Frieren)", any: [frieren_fragen, decke], tip: "Und das Umfeld? Friert die Person?"}
+  # Umfeld: eins reicht – bei Trauma zusätzlich der Verletzungsmechanismus (Entscheidung Lea, 30.11.2026)
+  - {id: umfeld, short: Umfeld, label: "Umfeld (Verletzungsmechanismus, Frieren)", any: [frieren_fragen, decke, liegedauer, mechanismus],
+     override: {trauma: {any: null, all: [[frieren_fragen, decke, liegedauer], mechanismus]}},
+     tip: "Und das Umfeld? Wie ist es passiert, wie lange schon, friert die Person?"}
   - {id: waerme, short: Wärme, label: "Wärmeerhalt (Decke, Isolation vom Boden)", any: [decke], tip: "Denk an den Wärmeerhalt."}
   - id: team
     short: Team

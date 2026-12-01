@@ -19,6 +19,16 @@ trauma: false
 request: {required: [RTW]}
 skip: [hws, waerme]   # wach und im Warmen: Decke nicht nötig
 
+orientation:   # Orientierung in Teilen – „Wie heißen Sie?“ beantwortet nur den Namen (Rückmeldung Lea, 30.11.2026)
+  person:
+    - Patient: "Mira."
+  ort:
+    - Patient: "Auf dem DOM."
+  zeit:
+    - Patient: "Samstag."
+  situation:   # ENTWURF ergänzt – gegenlesen
+    - Patient: "Mir ist im Fahrgeschäft schwarz vor Augen geworden."
+
 responses:
   atmung_beurteilen:
     - Befund: Atmung ruhig und regelmäßig, ca. 20/min, keine Atemnot.
