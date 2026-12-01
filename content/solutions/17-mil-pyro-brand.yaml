@@ -13,7 +13,7 @@ steps:
   - say: Die angeschmolzene Jacke lassen wir dran, wir schneiden nur drumherum.
     why: Angeschmolzenes Material klebt auf der Haut – abreißen reißt die Haut mit.
   - say: Ich kühle den Arm mit lauwarmem Wasser.
-    why: Lauwarm und zeitlich begrenzt – kaltes Wasser und Kühlpacks schaden mehr.
+    why: DRK-Lehre – nur kleinflächige Verbrennungen (unter 5 % KOF) kurzzeitig mit Wasser kühlen. Hier sind es etwa 2–3 %, also ja, aber nur kurz und lauwarm, denn bei 5 °C kühlt er sonst aus. Kaltes Wasser und Kühlpacks schaden mehr.
   - phase: Schnellcheck
   - say: Bekommen Sie gut Luft? Tut das Atmen weh?
   - say: Ich schaue in den Mund und in die Nase. Ist da Ruß?

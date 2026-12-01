@@ -205,6 +205,8 @@ Bitte nicht „wegoptimieren“ – im Zweifel nachfragen.
   Fachliche Tipps gibt er **nur auf Nachfrage** (Entscheidung Lea, 21.11.2026: im echten Einsatz hilft man sich auch),
   ungefragt nie. Delegieren zählt in der Auswertung wie Selbermachen.
 - **Material:** Auf den Rucksäcken sind Kühlpacks (Verbrennungen aber mit lauwarmem Wasser kühlen).
+- **Verbrennungen kühlen** (DRK-Lehrbuch, Lea 01.12.2026): nur kleinflächige Verbrennungen (unter 5 % KOF)
+  kurzzeitig mit Wasser kühlen – größere gar nicht (Auskühlung). Nicht das ERC-Vorgehen (≥ 20 min kühles Wasser).
 
 **Reanimation**
 
@@ -260,8 +262,7 @@ Bitte nicht „wegoptimieren“ – im Zweifel nachfragen.
   - **Asthma** (Wohnung und Pyro-Rauch): NEF in beiden Fällen Pflicht.
   - **Unterkühlung:** Temperatur messen geht, wird aber nicht erwartet – in Altona und Mitte gibt es keine Thermometer
     auf den Rucksäcken.
-  - **Kühlen bei Verbrennungen** (lauwarm/kurz nach S2k oder kühl/≥ 20 min nach ERC): offen, Lea schlägt im
-    DRK-Lehrbuch nach.
+  - **Kühlen bei Verbrennungen:** nach DRK-Lehrbuch nur unter 5 % KOF und kurzzeitig (siehe „Allgemein“).
 - **Schlaganfall (Entwurf, gegenlesen):** Herr Brandt (72), Supermarkt, Symptombeginn 10:42 (Ehefrau weiß es genau).
   Früher Funk mit Verdacht Schlaganfall als kritische Schlüsselmaßnahme `within: 90`; BZ als Hypo-Ausschluss.
 - **Sturz auf nasser Treppe:** Herr Petersen will nach Hause → Aufklärung (Kopfanprall unter Blutverdünner). Kennt
