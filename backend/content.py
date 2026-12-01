@@ -10,7 +10,7 @@ from typing import Any
 import yaml
 
 CONTENT_DIR = Path(__file__).resolve().parent.parent / "content"
-SPEAKERS = ("Patient", "Kollege", "Umstehende", "Befund", "Leitstelle", "AED", "Rettungsdienst")
+SPEAKERS = ("Patient", "Kollege", "Tim", "Umstehende", "Befund", "Leitstelle", "AED", "Rettungsdienst")
 
 
 @dataclass(frozen=True)
@@ -84,6 +84,7 @@ class Scenario:
     orientation: dict[str, list[Variant]] = field(default_factory=dict)
     # Fallspezifische Antworten auf einzelne Smalltalk-Regeln (z. B. befinden: „Nein, es blutet immer noch!“), vor allem anderen
     smalltalk: dict[str, list[Variant]] = field(default_factory=dict)
+    team: int = 2   # 3: Tim (Ersthelfer) ist als dritte Person dabei
 
 
 def _lines(raw: Any, where: str) -> list[Line]:
@@ -111,6 +112,18 @@ def _variants(raw: Any, where: str, refused: bool = False) -> list[Variant]:
         return [Variant(_lines(v.get("say"), where), dict(v.get("when") or {}), dict(v.get("set") or {}),
                         bool(v.get("refused", refused))) for v in raw]
     return [Variant(_lines(raw, where), refused=refused)]
+
+
+@cache
+def team_names() -> dict[str, str]:
+    """Namen der Rollen aus voices.yaml (`roles.Kollege.name: Lukas`). Intern bleibt die Rolle „Kollege“."""
+    data = yaml.safe_load((CONTENT_DIR / "voices.yaml").read_text(encoding="utf-8")) or {}
+    return {role: d["name"] for role, d in (data.get("roles") or {}).items() if isinstance(d, dict) and d.get("name")}
+
+
+def display_name(who: str) -> str:
+    """Wie ein Sprecher angezeigt und erzählt wird („Kollege“ → „Lukas“)."""
+    return team_names().get(who, who)
 
 
 @cache
@@ -293,7 +306,7 @@ def _load_scenario(path: Path) -> Scenario:
     req = d.get("request") or {}
     return Scenario(
         id=sid,
-        meta={k: d.get(k) for k in ("id", "group", "letter", "title", "teaser", "dispatch")} | {"group": d.get("group", "Grundlagen")},
+        meta={k: d.get(k) for k in ("id", "group", "letter", "title", "teaser", "dispatch")} | {"group": d.get("group", "Grundlagen"), "team": int(d.get("team", 2))},
         conscious=bool(d.get("conscious", True)),
         trauma=bool(d.get("trauma", False)),
         bleeding=bool(d.get("bleeding", False)),
@@ -308,6 +321,7 @@ def _load_scenario(path: Path) -> Scenario:
         skip=list(d.get("skip") or []),
         notes=str(d.get("debrief_notes") or "").strip(),
         funk_early=funk_early,
+        team=int(d.get("team", 2)),
         silence=_optional_lines(d, "silence", path.name),
         alone=_optional_lines(d, "alone", path.name),
         patient_smalltalk=_optional_lines(d, "patient_smalltalk", path.name) or [],

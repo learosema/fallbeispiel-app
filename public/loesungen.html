@@ -106,7 +106,7 @@
         }
         for (const l of b.lines) {
           const li = el("li", "msg " + (CLS[l.who] || "them"));
-          li.appendChild(el("span", "who", l.who));
+          li.appendChild(el("span", "who", l.name || l.who));
           const sep = el("span", "visually-hidden", ": ");
           li.append(sep, document.createTextNode(l.text));
           ol.appendChild(li);

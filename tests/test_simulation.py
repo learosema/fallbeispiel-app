@@ -139,7 +139,7 @@ def test_tips_are_noted_in_the_evaluation_but_keep_the_verdict(clf):
     plain = evaluate.evaluate(play(clf, "basis-sturz", ["ist die einsatzstelle sicher", "hast du einen tipp", "ich prüfe auf bedrohliche blutungen"]))
     blut = next(i for sec in plain["sections"] for i in sec["items"] if i["id"] == "blutung")
     assert blut["status"] == evaluate.OK and "nach Tipp" in blut["note"]
-    assert "Blutung erst nach Tipp vom Kollegen" in plain["improve"]
+    assert "Blutung erst nach Tipp von Lukas" in plain["improve"]
     other = evaluate.evaluate(play(clf, "basis-sturz", ["ist die einsatzstelle sicher", "okay", "ich prüfe auf bedrohliche blutungen"]))
     assert plain["verdict"] == other["verdict"]
 

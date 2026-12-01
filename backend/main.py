@@ -241,7 +241,7 @@ async def turn(req: RunRequest):
     run = await run_in_threadpool(_run, req)
     last = run.turns[-1]
     return JSONResponse({
-        "lines": [{"who": l.who, "text": l.text, "audio": audio_url(req.scenario, l)} for l in last.lines],
+        "lines": [{"who": l.who, "name": content.display_name(l.who), "text": l.text, "audio": audio_url(req.scenario, l)} for l in last.lines],
         "ended": run.ended,
         "next_event_at": run.next_event_at,
         "intents": [h.intent for h in last.hits],

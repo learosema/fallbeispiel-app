@@ -11,7 +11,7 @@ Aufbau einer Lösung:
       - say: Ist die Einsatzstelle sicher?
         why: Erklärung, warum (optional)
         t: 120                            # Nettozeit in s (optional; sonst nach der Länge des vorigen Satzes)
-      - wait: Rettungsdienst              # warten, bis jemand spricht (oder `until: 200` – bis zur Nettozeit);
+      - wait: Rettungsdienst              # warten, bis jemand spricht (oder eine bestimmte Zeile: `wait: "Tim: (kommt"`) (oder `until: 200` – bis zur Nettozeit);
                                           # Ereignisse laufen als Takte weiter
         meanwhile: [Sätze reihum, etwa alle `pause` s (Standard PAUSE)]
         pause: 4
@@ -98,7 +98,8 @@ def build_log(scenario, steps: list[dict[str, Any]], clf, mode: str = "full",
             i = 0
             for _ in range(400):
                 run = engine.replay(scenario, mode, settings, log, clf)
-                if "wait" in step and any(line.who == step["wait"] for turn in run.turns for line in turn.lines):
+                if "wait" in step and any(line.who == step["wait"] or f"{line.who}: {line.text}".startswith(step["wait"])
+                                          for turn in run.turns for line in turn.lines):
                     break
                 if "until" in step and t >= step["until"]:
                     break
@@ -179,7 +180,7 @@ def transcript(sid: str, clf, embedder=None) -> dict[str, Any]:
             if step.get("phase"):
                 entries.append({"phase": step["phase"]})
             entries.append({"who": "me", "text": turn.text, "t": round(turn.t), "why": step.get("why")})
-        entries += [{"who": line.who, "text": line.text} for line in turn.lines]
+        entries += [{"who": line.who, "name": content.display_name(line.who), "text": line.text} for line in turn.lines]
     result = evaluate.evaluate(run, embedder)
     meta = scenario.meta
     return {
