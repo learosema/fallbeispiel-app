@@ -5,8 +5,8 @@ title: "Funkenflug: Verbrennungen"
 teaser: Brandwunden an Arm und Gesicht
 dispatch: "Funkmeldung Millerntor: Besucher hat sich bei Pyrotechnik verbrannt, hält sich Gesicht und Arm."
 debrief_notes: >
-  Leon (22), Verbrennung 2. Grades linker Unterarm (4–5 % KOF), angeschmolzene Jacke, Funkenpartikel im linken Auge, leichte Heiserkeit.
-  Erwartet: Eigenschutz (Rest-Pyro), angeschmolzene Kleidung nicht abreißen, kühlen (lauwarm, zeitlich begrenzt, Auskühlung bei 5 °C beachten),
+  Leon (22), Verbrennung 2. Grades linker Unterarm (etwa 2–3 % KOF), angeschmolzene Jacke, Funkenpartikel im linken Auge, leichte Heiserkeit.
+  Erwartet: Eigenschutz (Rest-Pyro), angeschmolzene Kleidung nicht abreißen, kühlen (DRK: nur unter 5 % KOF und kurzzeitig – hier 2–3 %; lauwarm, Auskühlung bei 5 °C beachten),
   steriler Verband, Auge nicht reiben, vorsichtig spülen/abdecken, Sehen erfragen, Heiserkeit beobachten, Wärmeerhalt, SAMPLER inkl. Tetanus,
   Rettungsdienst/Augenabklärung.
 
@@ -20,7 +20,7 @@ voices:
 
 conscious: true
 trauma: true
-request: {required: [RTW]}
+request: {required: [RTW, NEF]}   # Heiserkeit nach Funken ins Gesicht: Verdacht auf Inhalationstrauma (Entscheidung Lea, 01.12.2026)
 skip: [hws]
 
 orientation:   # Orientierung in Teilen – „Wie heißen Sie?“ beantwortet nur den Namen (Rückmeldung Lea, 30.11.2026)

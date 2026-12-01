@@ -8,6 +8,8 @@ steps:
   - phase: Sicherheit und Lage
   - say: Ist die Einsatzstelle sicher? Ist das Fahrgeschäft per Not-Aus gestoppt und gesichert?
     why: Erst betreten, wenn klar ist, dass sich nichts mehr bewegt.
+  - say: Ich schaue nach einer bedrohlichen Blutung.
+    why: x zuerst – das dauert nur Sekunden, danach sofort funken.
   - phase: Früher Funkspruch
   - say: RotkreuzHamburg von EVT1, kommen.
     why: Polytrauma ist zeitkritisch – die Nachforderung inklusive Notarzt sofort bestätigen.
@@ -16,7 +18,6 @@ steps:
       wach, Verdacht auf Polytrauma, wir benötigen RTW und NEF, kommen.
   - say: EVT1 Ende.
   - say: Bitte gehen Sie ein Stück zurück, wir brauchen Platz.
-  - say: Ich schaue nach einer bedrohlichen Blutung.
   - phase: Ansprechen
   - say: Hallo, wir sind vom DRK. Was ist passiert?
   - say: Kollege, bitte manuelle HWS-Stabilisierung. Bitte bewegen Sie sich nicht.
@@ -40,6 +41,8 @@ steps:
   - say: Ich gebe Ihnen Sauerstoff über die Maske.
     why: SpO2 88 %, Schmerzen beim Atmen, Lippen bläulich – B-Problem.
   - say: Ich zähle die Atemfrequenz.
+  - say: Ich schaue mir den Brustkorb an und taste ihn vorsichtig ab.
+    why: Bei Trauma gehört der Thorax ins B – Atembewegung, Prellmarken, Druckschmerz, Stabilität.
   - say: Ich höre die Lunge mit dem Stethoskop ab.
   - say: Sind die Halsvenen gestaut?
   - phase: C
@@ -62,6 +65,15 @@ steps:
   - say: Ich bereite Vakuummatratze und Schaufeltrage für eine schonende Rettung vor.
   - phase: Reevaluation und Betreuung bis zum Eintreffen
   - say: Reevaluation. Ich messe noch einmal Atemfrequenz, Sättigung und Blutdruck.
+  - until: 400
+    meanwhile:
+      - Wir bleiben bei Ihnen. Bitte nicht bewegen, der Notarzt ist gleich da.
+      - Ich messe noch einmal die Sättigung.
+  - phase: Nachmeldung an die Leitstelle
+  - say: RotkreuzHamburg von EVT1, kommen.
+    why: Der Zustand hat sich deutlich verschlechtert (gestaute Halsvenen, Verdacht auf Spannungspneumothorax) – das gehört nachgemeldet, damit der Notarzt vorbereitet ist.
+  - say: Nachmeldung zu unserem Patienten, zunehmende Atemnot, jetzt gestaute Halsvenen, Verdacht auf Spannungspneumothorax, kommen.
+  - say: EVT1 Ende.
   - wait: Rettungsdienst
     meanwhile:
       - Wir bleiben bei Ihnen. Bitte nicht bewegen, der Notarzt ist gleich da.

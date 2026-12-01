@@ -2,9 +2,10 @@ id: bw-reanimation
 intro: >
   Kreislaufstillstand beim Laufen, nur noch Schnappatmung, und die ist nicht normal. Sofort HLW, Notruf mit RTW und
   NEF, AED. Durchdrücken, bis der Rettungsdienst übernimmt, bei jeder Analyse „Schock! Alle weg!“, und wer drückt,
-  zählt laut.
-react:   # bei jeder AED-Analyse mit Schockempfehlung sofort
+  zählt laut. Nach jedem Schock wechseln die Rollen: Wer beatmet hat, drückt. Wer nicht drückt, baut an.
+react:   # bei jeder AED-Analyse mit Schockempfehlung sofort; ruft der Kollege zum Wechsel, übernimmst du
   Schock empfohlen: Schock! Alle weg! Ich löse den Schock aus.
+  du drückst!: Ich übernehme die Herzdruckmassage.
 steps:
   - phase: Sicherheit und Lage
   - say: Ist die Einsatzstelle sicher? Bitte gehen Sie ein Stück zurück, wir brauchen Platz.
@@ -20,57 +21,45 @@ steps:
     why: Keine normale Atmung, nur Schnappatmung – sofort Herzdruckmassage. Bei einer Reanimation darfst du dafür den Funk kurz unterbrechen.
   - say: Keine Atmung. Reanimation.
     why: Mehr braucht die Leitstelle nicht. Sie schickt RTW und NEF und bestätigt kurz.
-  - phase: Erster Schock, dann übernehme ich das Drücken
-  - wait: Rettungsdienst   # oder bis zum nächsten Wechsel (stop_after_react)
+  - phase: Der Kollege drückt, ich baue an
+  - say: Ich schalte den AED ein und klebe die Elektroden.
+    why: Wer nicht drückt, baut an – zuerst der AED. Er analysiert, sobald die Elektroden kleben.
+  - wait: Rettungsdienst   # bis zum ersten Wechsel
     stop_after_react: true
     react:
-      Schock empfohlen: Schock! Alle weg! Ich löse den Schock aus. Ich übernehme jetzt die Herzdruckmassage.
-  - phase: Ich drücke und zähle laut, der Kollege beatmet
+      du drückst!: Ich übernehme die Herzdruckmassage.
+  - phase: Ich drücke und zähle laut, der Kollege beatmet und baut an
   - say: "1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30"
-    t: 60
-    why: Sobald Beutel und Maske dran sind, zählt, wer drückt, laut bis 30 – dann beatmet der Kollege zweimal. ABCDE und Anamnese gibt es jetzt nicht, zu zweit ist niemand frei.
-  - say: Kollege, schließ den Sauerstoff an den Beutel an.
-    why: Erst mit Raumluft beatmen, den Sauerstoff schließt der Kollege beim nächsten Beatmungsdurchlauf an den Beutel an.
-  - wait: Rettungsdienst   # oder bis zum nächsten Wechsel (stop_after_react)
+    why: Nach dem Schock wechseln die Rollen – der Kollege ruft „Wechsel“, wer beatmet hat, drückt. Jetzt baut er Beutel und Maske, Absaugung und Sauerstoff an. Sobald beatmet werden kann, zählt, wer drückt, laut bis 30, dann beatmet der andere zweimal.
+  - wait: Rettungsdienst   # bis zur nächsten Analyse
     stop_after_react: true
     pause: 2
     meanwhile:
       - "1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30"
     react:
-      Schock empfohlen: Schock! Alle weg! Ich löse den Schock aus. Wechsel, du drückst jetzt.
-  - phase: Helferwechsel – der Kollege drückt und zählt, ich beatme
-  - wait: Rettungsdienst   # oder bis zum nächsten Wechsel (stop_after_react)
-    stop_after_react: true
-    pause: 14
-    meanwhile:
-      - "Zwei Beatmungen."
-    react:
-      Schock empfohlen: Schock! Alle weg! Ich löse den Schock aus. Wechsel, ich drücke wieder.
-  - phase: Helferwechsel – ich drücke und zähle
-  - wait: Rettungsdienst   # oder bis zum nächsten Wechsel (stop_after_react)
-    stop_after_react: true
-    pause: 2
-    meanwhile:
-      - "1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30"
-    react:
-      Schock empfohlen: Schock! Alle weg! Ich löse den Schock aus. Wechsel, du drückst jetzt.
-  - phase: Helferwechsel – der Kollege drückt und zählt, ich beatme
-  - wait: Rettungsdienst   # oder bis zum nächsten Wechsel (stop_after_react)
-    stop_after_react: true
-    pause: 14
-    meanwhile:
-      - "Zwei Beatmungen."
-    react:
-      Schock empfohlen: Schock! Alle weg! Ich löse den Schock aus. Wechsel, ich drücke wieder.
-  - phase: Durchdrücken, bis der Rettungsdienst übernimmt
+      Schock empfohlen: Schock! Alle weg! Ich löse den Schock aus.
+  - phase: Der Kollege drückt von selbst weiter, ich beatme
   - wait: Rettungsdienst
+    stop_after_react: true
+    pause: 14
+    meanwhile:
+      - "Zwei Beatmungen."
+    react:
+      du drückst!: Ich übernehme die Herzdruckmassage.
+  - phase: Ich drücke und zähle
+  - wait: Rettungsdienst
+    stop_after_react: true
     pause: 2
     meanwhile:
       - "1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30"
-  - phase: Übergabe – weiterdrücken, bis der Rettungsdienst übernimmt
-  - say: Übergabe, wir drücken weiter. Patient männlich, ca. 52 Jahre.
-  - say: Er ist beim Laufen plötzlich zusammengebrochen, Schnappatmung, bewusstlos, kein Puls. Wir haben sofort mit der HLW begonnen.
-  - say: AED nach 15 Sekunden dran, bei jeder Analyse Schock empfohlen und abgegeben. Beatmung mit Beutel und Maske mit Sauerstoff, Guedel-Tubus.
-  - say: Vorerkrankungen und Medikamente sind unbekannt.
-  - say: Verdacht auf Kreislaufstillstand mit Kammerflimmern.
-  - say: Habt ihr noch Fragen?
+    react:
+      Schock empfohlen: Schock! Alle weg! Ich löse den Schock aus.
+  - phase: Durchhalten, bis der Rettungsdienst übernimmt
+  - wait: Rettungsdienst
+    pause: 14
+    meanwhile:
+      - "Zwei Beatmungen."
+  - phase: Kurzübergabe – weiterdrücken, der Rettungsdienst übernimmt sofort
+  - say: Bewusstlos, laufende Reanimation, 4 Schocks abgegeben.
+    why: Bei einer laufenden Reanimation reicht die Kurzform – der Rettungsdienst übernimmt sofort. Kein „kein Puls“ (die Pulskontrolle gehört nicht zur Basisreanimation) und keine Rhythmus-Diagnose (der AED sagt nur „Schock empfohlen“).
+  - say: Übernehmt ihr?

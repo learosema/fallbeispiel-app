@@ -162,6 +162,8 @@ def assign(iid: str, actor: str | None, state: dict[str, Any]) -> tuple[str, Lin
         return who, None
     if iid == "hlw":
         if state.get("hlw"):  # läuft schon: „weiter drücken“ – oder „ich übernehme die Herzdruckmassage“ (Wechsel)
+            if state.get("wechsel_faellig"):
+                return actor or ME, None   # der Kollege hat „Wechsel – du drückst!“ gerufen: wer jetzt zählt, bist du
             return actor or drueckt(state), None
         return actor or ME, None  # wer anfängt zu drücken, lässt dafür auch den Kopf los
     if iid == "abschirmen":

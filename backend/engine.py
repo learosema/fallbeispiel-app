@@ -101,6 +101,7 @@ class Run:
     ended_at: int | None = None             # Äußerung, mit der der Einsatz endete („1. Minute beendet“, Übergabe)
     alone: list[tuple[float, float | None]] = field(default_factory=list)  # Zeiträume, in denen der Patient allein war
     died_at: float | None = None            # Nettozeit, zu der der Patient verstorben ist
+    swaps: list[float] = field(default_factory=list)  # Rollenwechsel bei der HLW (wer drückt), auch automatische
 
 
 _team_close_matrix: dict[int, Any] = {}
@@ -151,6 +152,8 @@ def has_name(name: str, text: str) -> bool:
     return len(sk) >= 3 and sk in skeleton(text)
 
 
+SWAP_AUTO = Line("Kollege", "(übernimmt die Herzdruckmassage und zählt laut)")
+SWAP_CALL = Line("Kollege", "Wechsel – du drückst!")
 AFTER_FUNK = [Line("Kollege", "Gut. Dann machen wir mit der Untersuchung weiter."),
               Line("Kollege", "Okay, weiter mit dem Patienten."),
               Line("Kollege", "Alles klar, machen wir weiter.")]
@@ -383,6 +386,8 @@ def applies(cond: str | None, s: Scenario) -> bool:
         "breathing_abnormal": not s.conscious and s.breathing != "normal",
         "reaction_abnormal": s.reaction == "abnormal",
         "reaction_normal": s.reaction != "abnormal",
+        "cpr": not s.conscious and s.breathing != "normal",      # Reanimationsfall
+        "no_cpr": s.conscious or s.breathing == "normal",
     }[cond]
 
 
@@ -453,6 +458,7 @@ def replay(scenario: Scenario, mode: str, settings: Settings, log: list[dict[str
     last_said = 0.0                     # Nettozeit der letzten Äußerung (für die Stille)
     silence_done = False                # in dieser Pause schon gemeldet
     died_at: float | None = None
+    swaps: list[float] = []             # Rollenwechsel bei der HLW
     st = smalltalk()
     silence_lines = st.silence if scenario.silence is None else scenario.silence
     alone_lines = st.alone if scenario.alone is None else scenario.alone
@@ -486,6 +492,8 @@ def replay(scenario: Scenario, mode: str, settings: Settings, log: list[dict[str
         unhandled: list[str] = []
         refused: set[str] = set()
         by: dict[str, str] = {}
+        was_pressing = state.get("kollege_drueckt")   # Rollenwechsel bei der HLW erkennen
+        analysis_open = bool(state.get("analyse_offen"))
         report_rule: str | None = None  # Wert nur mitgeteilt („Blutzucker 112, das ist doch schön“)
         remind = False  # Funk ohne „… Ende“ verlassen: Die Leitstelle mahnt nach der Antwort
         handover = False
@@ -610,6 +618,21 @@ def replay(scenario: Scenario, mode: str, settings: Settings, log: list[dict[str
                 lines += v.say
                 apply(v, t)
         hits = [h for h in hits if h.intent not in refused]
+        ids_done = {h.intent for h in hits}
+        if (analysis_open and not state.get("analyse_offen") and "schock_ausloesen" in ids_done and state.get("hlw")
+                and not ids_done & {"helferwechsel"} and not state.get("uebergeben")):
+            # Nach dem Schock wechseln die Rollen (bei jeder Analyse): Hat der Kollege beatmet, drückt er jetzt von selbst;
+            # hat er gedrückt, ruft er zum Wechsel – dann übernimmst du (Rückmeldung Lea, 01.12.2026)
+            if state.get("kollege_drueckt"):
+                lines.append(SWAP_CALL)
+                state["wechsel_faellig"] = True
+            else:
+                lines.append(SWAP_AUTO)
+                state["kollege_drueckt"] = True
+        if state.get("wechsel_faellig") and not state.get("kollege_drueckt"):
+            state["wechsel_faellig"] = False
+        if state.get("hlw") and was_pressing is not None and bool(was_pressing) != bool(state.get("kollege_drueckt")):
+            swaps.append(t)
         for h in hits:
             state[h.intent] = True
             if h.intent not in first:
@@ -646,6 +669,9 @@ def replay(scenario: Scenario, mode: str, settings: Settings, log: list[dict[str
         # zeitgesteuerte Ereignisse (Verschlechterung, Besserung, Eintreffen …)
         for k, ev in enumerate(scenario.events):
             due = _due(ev, fired.get(k, 0), first_t)
+            if due is not None and t >= due and ev.repeat and not matches(ev.when, state):
+                fired[k] = fired.get(k, 0) + 1   # wiederkehrend: verpasste Runde entfällt (nicht später nachholen)
+                continue
             if due is not None and t >= due and matches(ev.when, state):
                 fired[k] = fired.get(k, 0) + 1
                 fired_log.append((k, n))
@@ -713,7 +739,7 @@ def replay(scenario: Scenario, mode: str, settings: Settings, log: list[dict[str
         extra.append(last_said + SILENCE_SECONDS)
     nxt = None if state.get("verstorben") else _next_event_at(scenario, state, fired, first_t, now, extra)
     return Run(scenario, mode, settings, turns, state, first, first_t, bool(state.get("_beendet")),
-               nxt, fired_log, ended_at, alone, died_at)
+               nxt, fired_log, ended_at, alone, died_at, swaps)
 
 
 def _due(ev, count: int, first_t: dict[str, float]) -> float | None:

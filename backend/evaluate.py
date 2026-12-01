@@ -336,7 +336,31 @@ def _since(run: Run, flag: str) -> Run | None:
     return replace(run, first=first)
 
 
+ANALYSIS = "Herzrhythmus wird analysiert"
+SWAP_WITHIN = 45.0   # so lange nach einer AED-Analyse darf der Rollenwechsel dauern
+
+
+def check_swaps(ka: dict[str, Any], run: Run) -> dict[str, Any]:
+    """Helferwechsel bei jeder AED-Analyse: nach jeder Analyse (vor dem Eintreffen des Rettungsdienstes) ein
+    Rollenwechsel – auch der automatische des Kollegen."""
+    out = {"id": "key", "label": ka["label"], "short": ka["label"], "status": NA, "note": "", "quote": "", "at": None,
+           "critical": bool(ka.get("critical"))}
+    end = run.turns[-1].t if run.turns else 0.0
+    analyses = [run.turns[n].t for k, n in run.fired
+                if any(ANALYSIS in l.text for l in run.scenario.events[k].variant.say)]
+    analyses = [a for a in analyses if end - a >= SWAP_WITHIN]   # die letzte, noch laufende nicht bewerten
+    if not analyses:
+        return out
+    missed = [a for a in analyses if not any(a <= s <= a + SWAP_WITHIN for s in run.swaps)]
+    out["status"] = OK if not missed else PARTIAL if len(missed) < len(analyses) else MISSING
+    if missed:
+        out["note"] = f"kein Wechsel nach der Analyse bei {', '.join(fmt(a) for a in missed)}"
+    return out
+
+
 def check_key_action(ka: dict[str, Any], run: Run) -> dict[str, Any]:
+    if ka.get("each_analysis"):
+        return check_swaps(ka, run)
     item = {"id": "key", "label": ka["label"]} | {k: ka[k] for k in ("all", "any", "min", "of") if k in ka}
     if ka.get("after"):  # gilt erst ab einem Zeitpunkt im Einsatz (z. B. „sobald beatmet werden kann“)
         view = _since(run, ka["after"])

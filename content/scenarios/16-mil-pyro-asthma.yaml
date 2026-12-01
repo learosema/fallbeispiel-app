@@ -19,7 +19,7 @@ voices:
 
 conscious: true
 trauma: false
-request: {required: [RTW], optional: [NEF]}
+request: {required: [RTW, NEF]}   # wie Fall 04: schwerer Asthmaanfall, hier noch mit Rauch (Entscheidung Lea, 01.12.2026)
 funk_early: [atmung_fragen, atmung_beurteilen]   # schwere Atemnot: Notarzt früh
 skip: [hws]
 

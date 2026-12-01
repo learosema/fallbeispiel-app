@@ -231,6 +231,18 @@ brechbeutel:  # „Kotzbeutel“, „Sic-Sac“ – darf nicht als Beutel-Masken
   default:
     - Befund: (Ein Brechbeutel liegt griffbereit.)
 
+nasenbluten_stillen:  # Nasenflügel zusammendrücken (meist drückt die Person selbst) – kein Abdrücken einer bedrohlichen Blutung
+  label: Nasenflügel zusammengedrückt
+  overrides: [abdruecken]
+  patterns:
+    - nasenflügel
+    - nase (\w+ ){0,3}(zusammendrücken|zudrücken|zuhalten|abdrücken|zusammen|zu)\b
+    - (drück|halt|klemm)\w* (\w+ ){0,4}(die |ihre |deine )?nase (\w+ )?(zu|zusammen|ab)\b
+  examples:
+    - Drücken Sie bitte die Nasenflügel fest zusammen
+  default:
+    - Befund: (Die Nase blutet nicht.)
+
 rucksack:
   label: Material holen
   hands: true   # Handgriff: nicht, wer gerade die HWS hält oder drückt
@@ -429,6 +441,7 @@ beschwerden_fragen:
     - was fehlt (ihnen|dir)
     - wie fühlen sie sich|wie fühlst du dich
     - wie stark (sind|ist) (die |der |ihre |deine )?schmerz|schmerz\w* (\w+ ){0,3}(von )?(0|null) bis (10|zehn)
+    - (ist|wird|war) (ihnen|dir) (\w+ )?(schwindelig|schwindlig|übel|schlecht)|\bschwindel   # SAMPLER-Lücken (Lea, 01.12.2026)
   examples:
     - Wo haben Sie Schmerzen?
     - Wie geht es Ihnen gerade?
@@ -697,6 +710,18 @@ atemanweisung:
     - Atmen Sie ganz langsam mit mir, durch die Nase ein und durch den Mund aus
   default:
     - Patient: (versucht, langsamer zu atmen)
+
+thorax:  # bei Trauma ins B: Brustkorb ansehen und abtasten (Fact-Check 30.11.2026, Entscheidung Lea 01.12.2026)
+  label: Brustkorb angesehen / abgetastet
+  hands: true   # Handgriff: nicht, wer gerade die HWS hält oder drückt
+  fallback: [bodycheck]   # ohne eigene Fallantwort: wie die Ganzkörperuntersuchung – kein erfundener Befund
+  patterns:
+    - \bthorax\b(?! ?kompression)
+    - brustkorb (\w+ ){0,3}(abtasten|ansehen|anschauen|anschaue|inspizieren|untersuchen|tasten|abtaste|taste|stabil)
+    - (tast|schau|seh|guck|untersuch|inspizier)\w* (\w+ ){0,4}(den |deinen |ihren |seinen )?brustkorb\b
+    - atemexkursion|brustkorbbewegung|thoraxstabilität|rippen (\w+ )?(abtasten|tasten|gebrochen)|prellmarke
+  default:   # wie die Ganzkörperuntersuchung (bodycheck) – kein eigener, erfundener Befund
+    - Befund: Keine weiteren Verletzungen zu finden.
 
 halsvenen:
   label: Halsvenen beurteilt
@@ -1194,6 +1219,7 @@ sample_allergie:
   patterns:
     - allergi
     - unverträglich
+    - vertragen (sie|du) (\w+ ){0,3}nicht
   examples:
     - Sind Allergien bekannt?
 
@@ -1203,6 +1229,7 @@ sample_medikamente:
     - medikament|medis\b|tablette|\bpillen?\b
     - (nehmen|nimmst) (sie|du) (regelmässig )?(etwas|was)
     - blutverdünn|gerinnungshemm|marcumar
+    - insulin|(asthma|not)?spray\b|inhalier|spritzen (sie|du)
   examples:
     - Nehmen Sie regelmäßig Medikamente?
 
@@ -1214,6 +1241,11 @@ sample_vorerkrankung:
     - krankengeschichte
     - (sind sie|bist du) (irgendwie )?(krank|in behandlung)
     - herz(probleme|krank|erkrank)
+    - (ärztliche\w* )?behandlung|beim arzt
+    - (hatten|hattest) (sie|du) (das|so was|sowas|so etwas) (\w+ )?(schon )?(mal|einmal|öfter|früher)|schon (mal|einmal|öfter) (so |gehabt)
+    - diabet|zuckerkrank|zucker krank
+    - (was|etwas) mit dem herzen|herzinfarkt|operiert|operation
+    - \basthma(tiker\w*)?\b(?!anfall)|epilep|bluthochdruck|hohe\w* blutdruck
   examples:
     - Haben Sie Vorerkrankungen?
     - Sind Sie sonst gesund?
@@ -1221,7 +1253,8 @@ sample_vorerkrankung:
 sample_mahlzeit:
   label: Letzte Mahlzeit / Stuhlgang / Wasserlassen
   patterns:
-    - stuhlgang|stuhl\b|wasserlassen|urin|ausscheidung|auf (der )?toilette
+    - stuhlgang|stuhl\b|wasserlassen|wasser lassen|pinkeln|urin|ausscheidung|auf (der |die )?toilette
+    - periode|menstruation
     - gegessen|getrunken
     - letzte (mahlzeit|nahrung|essen)
     - mahlzeit
@@ -1234,7 +1267,9 @@ sample_risiko:
   label: Risikofaktoren
   patterns:
     - risikofaktor
-    - rauchen sie|rauchst du|raucher
+    - rauchen sie|rauchst du|raucher|zigarett
+    - drogen|rauschmittel|kiffen|gekifft|konsumier
+    - (treiben|machen) (sie|du) (\w+ )?sport|sport (treiben|machen)
     - schwanger
     - (in der )?familie\w*|familiär|erblich|vererb
     - übergewicht
@@ -1499,6 +1534,7 @@ uebergabe:
   patterns:
     - übergabe|übergebe|übergeben
     - (an|für) (den |die )?(rettungsdienst|kollegen vom rettungsdienst|notarzt)
+    - laufende reanimation|reanimation läuft|wir reanimieren seit   # Kurzübergabe bei der Reanimation
   examples:
     - Übergabe an den Rettungsdienst, wir haben hier einen Patienten, Mitte sechzig
   default:

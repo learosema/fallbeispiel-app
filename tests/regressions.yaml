@@ -384,3 +384,22 @@
 - text: Beatmung mit Beutel und Maske
   expect: [beatmen]
   not: [brechbeutel]
+
+# ---- SAMPLER-Lücken (Rückmeldung Lea, 01.12.2026)
+- {text: "Ist Ihnen schwindelig?", expect: [beschwerden_fragen]}
+- {text: "Ist Ihnen übel?", expect: [beschwerden_fragen]}
+- {text: "Das sieht aber übel aus", not: [beschwerden_fragen]}
+- {text: "Vertragen Sie irgendwelche Medikamente nicht?", expect: [sample_allergie]}
+- {text: "Nehmen Sie Insulin?", expect: [sample_medikamente]}
+- {text: "Sind Sie in ärztlicher Behandlung?", expect: [sample_vorerkrankung]}
+- {text: "Hatten Sie das schon mal?", expect: [sample_vorerkrankung]}
+- {text: "Sind Sie Diabetiker?", expect: [sample_vorerkrankung]}
+- {text: "Haben Sie was mit dem Herzen?", expect: [sample_vorerkrankung]}
+- {text: "Wurden Sie mal operiert?", expect: [sample_vorerkrankung]}
+- {text: "Haben Sie Asthma?", expect: [sample_vorerkrankung]}
+- {text: "Haben Sie Bluthochdruck?", expect: [sample_vorerkrankung], not: [rr]}
+- {text: "Wann waren Sie zuletzt Wasser lassen?", expect: [sample_mahlzeit]}
+- {text: "Wann war Ihre letzte Periode?", expect: [sample_mahlzeit]}
+- {text: "Haben Sie Drogen genommen?", expect: [sample_risiko]}
+- {text: "Treiben Sie Sport?", expect: [sample_risiko]}
+- {text: "Ich messe den Blutdruck", expect: [rr], not: [sample_vorerkrankung]}
