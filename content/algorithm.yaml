@@ -132,24 +132,39 @@ team_close:
 # Übergabe an den Rettungsdienst: Bausteine, die ISOBAR (Identify, Situation, Observations, Background,
 # Assessment/Actions, Responsibility/Read-back) und SINNHAFT gemeinsam haben. Geprüft wird der gesamte Text der
 # (mehrteiligen) Übergabe; je Baustein reicht ein Treffer (bei `min` so viele verschiedene Treffer).
+# Bei der Reanimation (`cpr`) reicht eine kurze Übergabe, der Rettungsdienst übernimmt sofort: „Bewusstlos,
+# laufende Reanimation, X Schocks abgegeben“ (Rückmeldung Lea, 01.12.2026). Die übrigen Bausteine gelten dann nicht.
 handover:
+  - label: Laufende Reanimation
+    only: cpr
+    patterns: [reanim, '\bhlw\b', herzdruck, drücken weiter, '\bcpr\b']
+  - label: Anzahl der Schocks
+    only: cpr
+    patterns: ['\d+ ?(mal )?schock', '(einen|ein|zwei|drei|vier|fünf|sechs|sieben|acht|neun|zehn) ?(mal )?schocks?', 'kein(e|en)? schock']
   - label: Patient (Geschlecht, Alter, ggf. Name)
+    only: no_cpr
     patterns: [männlich, weiblich, '\bherr\b', '\bfrau\b', '\bmann\b', patient, '\d+ ?jahr', jährig, '\balt\b', älter, jung, mitte (zwanzig|dreißig|vierzig|fünfzig|sechzig|siebzig|achtzig)]
   - label: Ereignis / Situation
+    only: no_cpr
     patterns: [passiert, gestürzt, sturz, gefallen, ausgerutscht, gestoßen, angeschlagen, abgerutscht, verletzt, gestolpert, getrunken, gerutscht, aufgefunden, gefunden, unfall, hergang, verschluckt, zusammengebrochen, kollabiert, gekrampft, seit, plötzlich, ereignis, situation]
   - label: Befunde (ABCDE, Vitalwerte)
+    only: no_cpr
     min: 2
     patterns: [atemweg, atmung, atemfrequenz, '\baf\b', spo2, sättigung, puls, '\brr\b', blutdruck, rekap, gcs, bewusst, '\bbz\b', blutzucker, pupille, temperatur, haut, '\bfast\b', orientiert]
   - label: Anamnese (SAMPLER – Allergien, Medikamente, Vorerkrankungen …)
+    only: no_cpr
     patterns: [allergi, medikament, blutverdünner, vorerkrank, vorgeschichte, bekannt, nimmt, letzte mahlzeit, gegessen, sampler, diabet, asthma]
   - label: Maßnahmen
+    only: no_cpr
     patterns: [angelegt, gegeben, gelagert, zugedeckt, stabilisiert, versorgt, verbunden, gekühlt, abgesaugt, beatmet, gedrückt, reanimiert, tourniquet, sauerstoff, decke, seitenlage, schocklage, '\bhlw\b', '\baed\b', geschockt, maßnahme, haben wir, wurde]
   - label: Einschätzung / Verdacht
+    only: no_cpr
     patterns: [verdacht, vermutlich, wahrscheinlich, einschätzung, '\bv ?a\b', gehe von .* aus, denke]
   - label: Uhrzeit des Tourniquets
     if_intent: tourniquet      # nur, wenn eines angelegt wurde
     patterns: ['\d{1,2} ?[:.] ?\d{2}', '\d{1,2} uhr', 'um \d', 'seit \d', 'vor \d+ minuten', 'seit \w+ minuten']
   - label: Rückfragen / Übergabe der Verantwortung
+    only: no_cpr
     patterns: [fragen, rückfrage, übernehm, übernehmt, übergeben, '\bdas wars\b', das wäre alles, das war alles]
 
 finding_language:

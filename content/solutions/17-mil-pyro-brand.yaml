@@ -29,13 +29,15 @@ steps:
   - phase: Teambesprechung
   - say: >
       Kurz zusammengefasst: Patient männlich, Anfang zwanzig. Verbrennung am linken Unterarm,
-      angeschmolzene Jacke, Funken im linken Auge, leicht heiser. Verdacht auf Verbrennung zweiten Grades und
-      Augenverletzung. Wir brauchen einen RTW. Siehst du das auch so?
+      angeschmolzene Jacke, Funken im linken Auge, leicht heiser. Verdacht auf Verbrennung zweiten Grades,
+      Augenverletzung und Inhalationstrauma. Wir brauchen RTW und Notarzt. Siehst du das auch so?
   - phase: Funkspruch
   - say: RotkreuzHamburg von EVT1, kommen.
   - say: >
       Wir haben hier einen Patienten, männlich, Anfang zwanzig, Verbrennung am Unterarm und Funken im Auge durch
-      Pyrotechnik, Verdacht auf Verbrennung zweiten Grades, wir benötigen einen RTW, kommen.
+      Pyrotechnik, leicht heiser, Verdacht auf Verbrennung zweiten Grades und Inhalationstrauma, wir benötigen RTW und
+      NEF, kommen.
+    why: Heiserkeit nach Funken ins Gesicht ist ein Warnzeichen für ein Inhalationstrauma – die Atemwege können zuschwellen, deshalb der Notarzt.
   - say: EVT1 Ende.
   - phase: A und B
   - say: Ich zähle die Atemfrequenz.
@@ -71,9 +73,9 @@ steps:
   - phase: Übergabe
   - say: Übergabe. Das ist Leon, 22 Jahre.
   - say: Ihm ist eine Fackel aus der Hand gerutscht, Funken auf den linken Arm und ins Gesicht.
-  - say: Verbrennung zweiten Grades am linken Unterarm, etwa 4 bis 5 Prozent, Jacke am Ärmel angeschmolzen, Funken im linken Auge, er sieht verschwommen.
+  - say: Verbrennung zweiten Grades am linken Unterarm, etwa 2 bis 3 Prozent, Jacke am Ärmel angeschmolzen, Funken im linken Auge, er sieht verschwommen.
   - say: Leicht heiser, kein Ruß, Atemfrequenz 20, Sättigung 98 Prozent, Puls 108, GCS 15, Schmerz 8 von 10.
   - say: Keine Allergien, keine Medikamente, Tetanusschutz unklar.
   - say: Maßnahmen haben wir lauwarm gekühlt, Kleidung belassen, sterile Brandwundenauflage, Auge gespült und Wärmeerhalt gemacht.
-  - say: Verdacht auf Verbrennung zweiten Grades und Fremdkörper im Auge.
+  - say: Verdacht auf Verbrennung zweiten Grades, Fremdkörper im Auge und beginnendes Inhalationstrauma.
   - say: Habt ihr noch Fragen?

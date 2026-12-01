@@ -151,7 +151,7 @@ rules:
              # Fälle können eigene Antworten setzen (smalltalk: {plaudern: …})
     patterns:
       # nur in der Sie-Form – „Gehst du am Wochenende zum Fußball?“ geht an den Kollegen (nebenbei)
-      - ^(?=.*\b(sie|ihnen|ihr|ihre|ihren|ihrem)\b)(und |na |so |also |sagen sie mal )?(gehen|sind|haben|was|wie|wo|mögen|machen|spielen|waren|fahren|arbeiten|hören|kennen|treiben|interessieren)\b.*\b(dom|fussball|hsv|pauli|spiel|verein|beruf\w*|arbeit|job|hobby\w*|hobbies|urlaub|wetter|haustier\w*|hund\w*|musik|sport|kinder|enkel\w*|wochenende|feierabend|studier\w*|schule)\b.*$
+      - ^(?=.*\b(sie|ihnen|ihr|ihre|ihren|ihrem)\b)(und |na |so |also |sagen sie mal )?(gehen|sind|haben|was|wie|wo|mögen|machen|spielen|waren|fahren|arbeiten|hören|kennen|treiben|interessieren)\b.*\b(dom|fussball|hsv|pauli|spiel|verein|beruf\w*|arbeit|job|hobby\w*|hobbies|urlaub|wetter|haustier\w*|hund\w*|musik|kinder|enkel\w*|wochenende|feierabend|studier\w*|schule)\b.*$
     max_words: 12
     say:
       - Patient: (lächelt schwach) Erzähl ich Ihnen, wenn es mir besser geht.

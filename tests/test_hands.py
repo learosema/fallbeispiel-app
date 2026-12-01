@@ -137,7 +137,7 @@ def test_helper_swap_has_a_direction(clf):
 
 
 def test_you_ventilate_when_colleague_compresses(clf):
-    run = play(clf, "bw-reanimation", ["Kollege, du drückst!"] + ["Weiter drücken"] * 5
+    run = play(clf, "bw-reanimation", ["Kollege, du drückst!", "Ich mache Beutel und Maske fertig"] + ["Weiter drücken"] * 4
                + ["1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30"])
     assert run.state.get("beatmung_moeglich")
     last = run.turns[-1]

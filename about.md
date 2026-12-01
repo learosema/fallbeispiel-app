@@ -181,6 +181,9 @@ Bitte nicht „wegoptimieren“ – im Zweifel nachfragen.
   „Normale Atmung“ bei der Atemkontrolle Bewusstloser ist der Begriff des Algorithmus und auch in Ordnung.
 - **Atmung beurteilen ≠ Patienten fragen:** „Atmung?“ liefert einen Befund (Frequenz, Atemarbeit, Geräusche);
   „Bekommen Sie gut Luft?“ beantwortet der Patient.
+- **Atemwege freimachen = Kopf überstrecken, Kinn anheben** – auch bei Verdacht auf HWS-Verletzung. Der
+  Esmarch-Handgriff wird im Sanitätskurs nicht mehr gelehrt (zu kompliziert in der Stresssituation; Rückmeldung Lea,
+  01.12.2026) und soll in Musterlösungen und Auswertung nicht verlangt werden.
 - **Neurologie in der 1. Minute = nur „Reaktion angemessen?“.** Fällt schon beim ersten „Hallo“ auf. In
   **Teambesprechung und Funkspruch** wird sie nur genannt, wenn sie **auffällig** ist (Fall: `reaction: abnormal`,
   Bewusstlose immer) – sonst ⚠️ dort. Eine unauffällige Reaktion („wach, reagiert angemessen“) muss nicht genannt werden
@@ -209,8 +212,11 @@ Bitte nicht „wegoptimieren“ – im Zweifel nachfragen.
   von EVT1, kommen“ – „Person bewusstlos“), der andere macht Atemwege frei und prüft die Atmung, sagt „keine Atmung“ und
   drückt. Dann per Funk: „Keine Atmung. Reanimation.“ → Leitstelle: „Verstanden, RTW und NEF kommen.“ (ohne eigene
   Anforderung, ohne „kommen“/„… Ende“). Absprachen vor Ort bei offenem Funk sind dann erlaubt, keine Funkdisziplin-Mahnung.
-- **Während der HLW gibt es kein xABCDE und keine Anamnese:** Einer drückt und zählt, der andere beatmet; beim
-  Helferwechsel (bei jeder Analyse) tauschen die Rollen (Flag `kollege_drueckt`). Im Fall sind A–E, SAMPLER und
+- **Während der HLW gibt es kein xABCDE und keine Anamnese:** Einer drückt und zählt, der andere beatmet und baut
+  zwischendurch an. **Nach jedem Schock tauschen die Rollen** (Flag `kollege_drueckt`, Rückmeldung Lea, 01.12.2026):
+  Hat der Kollege beatmet, übernimmt er das Drücken von selbst; hat er gedrückt, ruft er „Wechsel – du drückst!“ und
+  du übernimmst (wer dann zählt, drückt). Schlüsselmaßnahme „Helferwechsel bei jeder Analyse“ (`each_analysis`, auch
+  die automatischen Wechsel zählen). Im Fall sind A–E, SAMPLER und
   Reevaluation ausgeblendet. **Das x bleibt:** Eine kritische Blutung wird immer gestillt, auch bei HLW. Sauerstoff kommt beim nächsten Beatmungsdurchlauf an den Beutel.
 
 - **HLW nur bei Bewusstlosigkeit ohne normale Atmung** (Rückmeldung Lea, 22.11.2026). Sonst stoppt der Kollege
@@ -221,9 +227,15 @@ Bitte nicht „wegoptimieren“ – im Zweifel nachfragen.
 
 - **Kein ROSC.** Es wird durchreanimiert, bis RTW + NEF übernehmen (die haben z. B. Adrenalin). Ohne Nachforderung
   kommt niemand.
-- **Der Kollege fragt nicht** nach Druckpunkt/Tiefe/Frequenz – er geht davon aus, dass es sitzt, und baut an:
-  **AED → Beatmung (Beutel + Maske, Raumluft) → Absaugbereitschaft → Sauerstoff → ggf. Guedel-Tubus**,
-  mit Ansagen wie „Absaugbereitschaft hergestellt“.
+- **Der Kollege fragt nicht** nach Druckpunkt/Tiefe/Frequenz – er geht davon aus, dass es sitzt. **Wer nicht drückt,
+  baut an:** **AED → Beatmung (Beutel + Maske, Raumluft) → Absaugbereitschaft → Sauerstoff → ggf. Guedel-Tubus**.
+  Der Kollege macht das von selbst, solange er nicht drückt („Absaugbereitschaft hergestellt“); drückt er, musst du es
+  ansagen („Ich klebe die Elektroden“, „Ich mache Beutel und Maske fertig“), sonst passiert nichts. Der AED analysiert,
+  sobald die Elektroden kleben, dann alle 2 Minuten.
+- **Übergabe bei laufender Reanimation:** Der Rettungsdienst sagt „Drückt bitte während der Übergabe weiter. Was habt
+  ihr?“ – kurz: „Bewusstlos, laufende Reanimation, 4 Schocks abgegeben.“ Geprüft werden nur „laufende Reanimation“ und
+  „Anzahl der Schocks“ (`only: cpr` in `algorithm.yaml`). Kein „kein Puls“ (Pulskontrolle gehört nicht zur
+  Basisreanimation), keine Rhythmus-Diagnose (der AED sagt nur „Schock empfohlen“).
 - **AED-Ansagen:** „Patient nicht berühren! Herzrhythmus wird analysiert …“ – dann „Schock empfohlen. Blinkende
   Taste drücken.“ (oder „Kein Schock empfohlen“). Darauf **„Schock! Alle weg!“** – ein Kommando, die Warnung in
   derselben Äußerung ist rechtzeitig. Alle 2 Minuten neu.
@@ -232,10 +244,24 @@ Bitte nicht „wegoptimieren“ – im Zweifel nachfragen.
 
 **Einzelne Fälle**
 
-- **Kettensäge / starke Blutung:** in der Regel **zuerst abdrücken und Druckverband**, Tourniquet erst, wenn es nicht
-  anders geht (hier: Druckverband blutet nach 20 s durch). Eigene Intents `abdruecken`, `druckverband`, `tourniquet`
+- **Kettensäge / starke Blutung:** **beide Wege gelten** (Entscheidung Lea, 01.12.2026): schrittweise nach DRK-Lehre –
+  zuerst abdrücken und Druckverband, Tourniquet, wenn es nicht anders geht (hier: Druckverband blutet nach 20 s durch) –
+  oder bei spritzender Extremitätenblutung sofort das Tourniquet (ERC, PHTLS, S3 Polytrauma). Keiner der beiden Wege
+  gibt Abzug. Schocklage bleibt hier erwartet (Schnittwunde ohne Hinweis auf Fraktur); Beine hoch nicht bei Verdacht auf
+  Fraktur am Bein, Becken- oder Wirbelsäulenverletzung. Eigene Intents `abdruecken`, `druckverband`, `tourniquet`
   (alle `implies: blutung_stillen`). Die **Uhrzeit wird auf das Tourniquet geschrieben** („Schreib die Uhrzeit aufs
   Tourniquet“ → Kollege: „10:47“) und gehört in die Übergabe (Baustein mit `if_intent: tourniquet`).
+- **Fact-Check vom 30.11.2026, entschieden mit Lea am 01.12.2026:**
+  - **Nasenbluten:** Vorbeugen (Aspirationsschutz) hat Vorrang vor einer HWS-Stabilisierung, beides zusammen geht nicht
+    (`skip: [hws]`). Erwartet: Nasenflügel zusammendrücken; Kühlpack im Nacken geht, ist aber kein Muss.
+  - **Sturz Fahrgeschäft:** erst x, dann der frühe Funk; Thorax im B ansehen und abtasten (`thorax`); bei
+    Spannungspneu (gestaute Halsvenen) Nachmeldung an die Leitstelle.
+  - **Pyro-Brand:** etwa 2–3 % KOF; Heiserkeit nach Funken ins Gesicht = Verdacht auf Inhalationstrauma → NEF Pflicht.
+  - **Asthma** (Wohnung und Pyro-Rauch): NEF in beiden Fällen Pflicht.
+  - **Unterkühlung:** Temperatur messen geht, wird aber nicht erwartet – in Altona und Mitte gibt es keine Thermometer
+    auf den Rucksäcken.
+  - **Kühlen bei Verbrennungen** (lauwarm/kurz nach S2k oder kühl/≥ 20 min nach ERC): offen, Lea schlägt im
+    DRK-Lehrbuch nach.
 - **Schlaganfall (Entwurf, gegenlesen):** Herr Brandt (72), Supermarkt, Symptombeginn 10:42 (Ehefrau weiß es genau).
   Früher Funk mit Verdacht Schlaganfall als kritische Schlüsselmaßnahme `within: 90`; BZ als Hypo-Ausschluss.
 - **Sturz auf nasser Treppe:** Herr Petersen will nach Hause → Aufklärung (Kopfanprall unter Blutverdünner). Kennt

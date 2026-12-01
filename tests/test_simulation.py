@@ -4,7 +4,7 @@ import re
 import pytest
 
 from backend import content, engine, evaluate
-from backend.classifier import IntentClassifier
+from backend.classifier import IntentClassifier, normalize
 
 # Diese Untersuchungen sollte jeder Fall selbst beantworten, statt auf „nichts Besonderes“ zurückzufallen.
 CORE = ["lage_pruefen", "blutung_pruefen", "vorstellen", "puls", "spo2", "gcs", "bz", "decke", "hautfarbe"]
@@ -975,8 +975,7 @@ def test_chainsaw_pressure_bandage_first_then_tourniquet(clf):
     texts = said(run)
     assert any("durchgeblutet" in x for x in texts) and run.state.get("blutung_steht") and run.died_at is None
     keys = {k["label"]: k for k in keys_of(evaluate.evaluate(run))}
-    assert keys["Erst Druckverband, Tourniquet erst wenn er nicht reicht"]["status"] == evaluate.OK
-    assert keys["Blutung steht (Tourniquet, als der Druckverband durchgeblutet war)"]["status"] == evaluate.OK
+    assert keys["Blutung steht (Tourniquet – sofort oder sobald der Druckverband durchblutet)"]["status"] == evaluate.OK
 
 
 def test_chainsaw_pressure_bandage_alone_is_not_enough(clf):
@@ -984,10 +983,13 @@ def test_chainsaw_pressure_bandage_alone_is_not_enough(clf):
     assert run.died_at is not None
 
 
-def test_chainsaw_tourniquet_without_bandage_is_noted(clf):
-    res = evaluate.evaluate(play(clf, "x-kettensaege", ["tourniquet anlegen"]))
-    key = next(k for k in keys_of(res) if k["label"].startswith("Erst Druckverband"))
-    assert key["status"] == evaluate.MISSING
+def test_chainsaw_immediate_tourniquet_is_fine(clf):
+    """Beide Wege gelten (Entscheidung Lea, 01.12.2026): sofortiges Tourniquet nach ERC/PHTLS oder schrittweise."""
+    run = play(clf, "x-kettensaege", ["kollege drück die wunde ab", "tourniquet anlegen"])
+    assert run.state.get("blutung_steht")
+    keys = keys_of(evaluate.evaluate(run))
+    assert not any("Druckverband" in k["label"] and k["status"] != evaluate.OK for k in keys if k["label"].startswith("Erst"))
+    assert all(k["status"] == evaluate.OK for k in keys if k["label"].startswith(("Blutstillung", "Blutung steht")))
 
 
 @pytest.mark.parametrize("text,intent", [
@@ -1200,3 +1202,62 @@ def test_every_conscious_case_has_orientation_parts():
 def test_small_talk(clf, text, who):
     run = play(clf, "basis-sturz", [text])
     assert run.turns[0].hits == [] and run.turns[0].lines[0].who == who
+
+
+# ---------- Fachliche Bugs aus dem Fact-Check (Entscheidungen Lea, 01.12.2026) ----------
+
+def _rea_until_first_shock(clf, extra=()):
+    lines = ["Kollege, du drückst!", "Ich schalte den AED ein und klebe die Elektroden.", "Schock! Alle weg! Ich löse den Schock aus."]
+    return play(clf, "bw-reanimation", lines + list(extra), step=5)
+
+
+def test_rea_colleague_compressing_calls_for_swap(clf):
+    run = _rea_until_first_shock(clf)
+    assert "Wechsel – du drückst!" in said(run)
+    assert run.state.get("wechsel_faellig")
+
+
+def test_rea_counting_after_swap_call_means_you_compress(clf):
+    run = _rea_until_first_shock(clf, ["1 2 3 4 5 6 7 8 9 10"])
+    assert not run.state.get("kollege_drueckt") and run.swaps
+
+
+def test_rea_colleague_ventilating_takes_over_after_shock(clf):
+    run = play(clf, "bw-reanimation", ["Ich beginne mit der Herzdruckmassage"], step=5)
+    # AED kommt vom Kollegen (er drückt nicht), Analyse sofort danach
+    log = [{"t": 5, "text": "Ich beginne mit der Herzdruckmassage"}, {"t": 21, "text": "", "tick": True},
+           {"t": 23, "text": "Schock! Alle weg! Ich löse den Schock aus."}]
+    run = engine.replay(content.scenarios()["bw-reanimation"], "full", engine.Settings(), log, IntentClassifier(use_embeddings=False))
+    assert "(übernimmt die Herzdruckmassage und zählt laut)" in said(run)
+    assert run.state.get("kollege_drueckt")
+
+
+def test_rea_colleague_does_not_build_while_compressing(clf):
+    run = play(clf, "bw-reanimation", ["Kollege, du drückst!"] + ["weiter drücken"] * 12, step=5)
+    assert not run.state.get("aed_dran") and not run.state.get("beatmung_moeglich")
+
+
+def test_rea_short_handover_is_enough():
+    blocks = [b for b in content.algorithm()["handover"] if engine.applies(b.get("only"), content.scenarios()["bw-reanimation"])]
+    assert {b["label"] for b in blocks} >= {"Laufende Reanimation", "Anzahl der Schocks"}
+    assert evaluate._blocks(normalize("bewusstlos, laufende reanimation, 4 schocks abgegeben"), blocks) == []
+
+
+def test_nose_no_cspine_expected_but_squeezing(clf):
+    res = evaluate.evaluate(play(clf, "dom-nase", ["drücken sie die nasenflügel fest zusammen"]))
+    hws = next(it for it in res["sections"][0]["items"] if it["id"] == "hws")
+    assert hws["status"] == evaluate.NA
+    assert any(k["label"].startswith("Nasenflügel") and k["status"] == evaluate.OK for k in keys_of(res))
+
+
+def test_temperature_not_expected_in_hypothermia(clf):
+    assert not any(k.get("any") == ["temperatur"] for k in content.scenarios()["e-unterkuehlung"].key_actions)
+
+
+@pytest.mark.parametrize("sid", ["mil-pyro-brand", "b-asthma", "mil-pyro-asthma"])
+def test_nef_required(sid):
+    assert "NEF" in content.scenarios()[sid].request_required
+
+
+def test_thorax_finding_in_fall_from_height(clf):
+    assert "Prellmarke rechts" in " ".join(said(play(clf, "dom-sturz-fahrgeschaeft", ["Ich schaue mir den Brustkorb an und taste ihn ab"])))

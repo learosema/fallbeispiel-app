@@ -4,8 +4,8 @@ title: Kettensägen-Unfall
 teaser: Extreme Blutung am Bein
 dispatch: "Einsatzmeldung: Forstarbeiten, Person mit Schnittverletzung am Bein, stark blutend. Ein Kollege ist vor Ort."
 debrief_notes: >
-  Markus (45) hat eine spritzende Blutung am linken Oberschenkel innen. x zuerst: abdrücken und Druckverband;
-  blutet der durch, Tourniquet – bevor irgendetwas anderes passiert. Ohne Blutstillung entwickelt sich rasch ein Schock. Danach Schocklage, Wärmeerhalt, RTW + NEF.
+  Markus (45) hat eine spritzende Blutung am linken Oberschenkel innen. x zuerst, bevor irgendetwas anderes passiert:
+  abdrücken und Druckverband, blutet der durch, Tourniquet – oder gleich das Tourniquet (ERC/PHTLS), beides ist richtig. Ohne Blutstillung entwickelt sich rasch ein Schock. Danach Schocklage, Wärmeerhalt, RTW + NEF.
 
 # Stimmen fürs Vorab-Vertonen (Beschreibung für Qwen3-TTS, siehe content/voices.yaml)
 voices:
@@ -47,7 +47,8 @@ responses:
         - Umstehende: Ich krieg das nicht gestoppt!
     - say:
         - Befund: Die Blutung steht.
-  # ENTWURF: erst abdrücken/Druckverband, Tourniquet erst wenn der Verband nicht reicht (Oberschenkel innen, arteriell)
+  # Beide Wege gelten (Entscheidung Lea, 01.12.2026): schrittweise (abdrücken → Druckverband → Tourniquet, DRK-Lehre)
+  # oder bei spritzender Extremitätenblutung sofort das Tourniquet (ERC, PHTLS, S3 Polytrauma)
   abdruecken:
     - when: {blutung_steht: false}
       say:
@@ -266,15 +267,12 @@ patient_smalltalk:
 key_actions:
   - label: Gefahr beseitigt (Kettensäge aus dem Weg)
     any: [gefahr_beseitigen]
-  - label: Blutstillung (Abdrücken/Druckverband) vor allem anderen
+  - label: Blutstillung (Abdrücken, Druckverband oder Tourniquet) vor allem anderen
     any: [blutung_stillen]
     critical: true
     within: 45
     before: [atmung_fragen, atmung_beurteilen, zyanose, hautfarbe, puls, rekap, orientierung, sample_allergie, sample_medikamente, trauma_check]
-  - label: Erst Druckverband, Tourniquet erst wenn er nicht reicht
-    any: [druckverband]
-    before: [tourniquet]
-  - label: Blutung steht (Tourniquet, als der Druckverband durchgeblutet war)
+  - label: Blutung steht (Tourniquet – sofort oder sobald der Druckverband durchblutet)
     any: [tourniquet]
     critical: true
     within: 120

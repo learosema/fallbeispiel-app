@@ -7,7 +7,8 @@ dispatch: "Funkmeldung DOM: Schlägerei vor einem Imbiss, ein Mann blutet stark 
 debrief_notes: >
   Kevin (28), alkoholisiert, Faustschlag ins Gesicht: starkes Nasenbluten, Blut läuft in den Rachen, leichte Verwirrung (GCS 14),
   kurze Erinnerungslücke. Erwartet: Eigenschutz/Deeskalation, Polizei; sitzend mit vorgeneigtem Oberkörper, Absaugbereitschaft,
-  Nasenbluten stillen (Nasenflügel, Kühlen), Aspirationsrisiko; GCS, an SHT/HWS denken; Alkohol als Fehlerquelle;
+  Nasenbluten stillen (Nasenflügel zusammendrücken; Kühlpack im Nacken geht, ist aber kein Muss), Aspirationsrisiko – Vorbeugen hat
+  Vorrang vor einer HWS-Stabilisierung; GCS, an SHT denken; Alkohol als Fehlerquelle;
   Rettungsdienst; Ablehnung/Einwilligung sauber klären.
 
 reaction: abnormal      # Reaktion beim Ansprechen auffällig → in Teambesprechung und Funkspruch nennen
@@ -18,6 +19,7 @@ voices:
 
 conscious: true
 trauma: true
+skip: [hws]   # Blut im Rachen: Vorbeugen (Aspirationsschutz) hat Vorrang vor der HWS-Stabilisierung – beides zusammen geht nicht (Entscheidung Lea, 01.12.2026)
 request: {required: [RTW], optional: [NEF, Polizei]}
 
 orientation:   # Orientierung in Teilen – „Wie heißen Sie?“ beantwortet nur den Namen (Rückmeldung Lea, 30.11.2026)
@@ -37,6 +39,9 @@ responses:
     - Patient: Achtundzwanzig, wieso?
   lage_pruefen:
     - Befund: "DOM, spät abends, laut, viele Alkoholisierte. Die Beteiligten sind nicht mehr handgreiflich, aber die Stimmung ist aufgeheizt, Freunde drängeln. Der Schläger ist weg. Die Polizei kommt in ca. 5 Minuten. Der Betroffene ist ein junger Mann, etwa Ende zwanzig."
+  nasenbluten_stillen:
+    - Patient: (drückt die Nasenflügel zusammen, nuschelt) Okay …
+    - Befund: Das Nasenbluten wird langsam weniger.
   brechbeutel:
     - Patient: (nimmt den Beutel) Danke … mir ist echt übel.
   polizei:
@@ -157,6 +162,8 @@ key_actions:
   - label: Sitzend mit vorgeneigtem Oberkörper (Aspirationsschutz)
     any: [oberkoerper_hoch]
     critical: true
+  - label: Nasenflügel zusammengedrückt (Nasenbluten stillen)
+    any: [nasenbluten_stillen]
   - label: Absaugbereitschaft
     any: [absaugen]
   - label: Bewusstsein/Orientierung geprüft (SHT?)

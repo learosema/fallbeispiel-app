@@ -80,6 +80,8 @@ responses:
         - Befund: SpO2 93 % unter Sauerstoff.
   auskultation:
     - Befund: Rechts deutlich abgeschwächtes Atemgeräusch. Prellmarke am rechten Brustkorb.
+  thorax:
+    - Befund: Prellmarke rechts seitlich am Brustkorb, rechts weniger Atembewegung, Druckschmerz über den unteren Rippen rechts.
   halsvenen:
     - when: {gestaut: false}
       say:

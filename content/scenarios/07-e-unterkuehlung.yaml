@@ -5,7 +5,7 @@ teaser: Exposure / Wärmeerhalt
 dispatch: "Einsatzmeldung: Waldweg, November, Wanderer (68) liegt im nassen Laub, ist ansprechbar aber verlangsamt, zittert kaum noch."
 debrief_notes: >
   Herr Hartmann (68), 2–3 Stunden im nassen Laub bei 3 °C, Körpertemperatur 31,8 °C. Erwartet: schonender Umgang (Kammerflimmern-Gefahr),
-  horizontal lagern, nicht aufstehen lassen, nasse Kleidung entfernen, Isolation von unten, Wärmeerhalt, Temperatur messen,
+  horizontal lagern, nicht aufstehen lassen, nasse Kleidung entfernen, Isolation von unten, Wärmeerhalt, Temperatur messen (falls ein Thermometer da ist – kein Muss),
   Vitalzeichen länger prüfen, Notarzt, Transport. Keine heißen Getränke, kein Alkohol, keine aktive Bewegung.
 
 reaction: abnormal      # Reaktion beim Ansprechen auffällig → in Teambesprechung und Funkspruch nennen
@@ -153,8 +153,5 @@ key_actions:
   - label: Nasse Kleidung entfernt
     phase: full
     any: [nasse_kleidung]
-  - label: Körpertemperatur gemessen
-    phase: full
-    any: [temperatur]
   - label: Nicht aufstehen lassen / schonend lagern
     any: [nicht_aufstehen, immobilisieren]

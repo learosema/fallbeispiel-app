@@ -1,7 +1,7 @@
 id: dom-nase
 intro: >
   Faustschlag ins Gesicht, starkes Nasenbluten, das Blut läuft in den Rachen, und er ist leicht verwirrt. Eigenschutz
-  und Polizei, sitzen mit vorgebeugtem Oberkörper, Absaugbereitschaft, an SHT und HWS denken und gut aufklären.
+  und Polizei, sitzen mit vorgebeugtem Oberkörper, Absaugbereitschaft, an ein SHT denken und gut aufklären.
 steps:
   - phase: Sicherheit und Lage
   - say: Ist die Einsatzstelle sicher? Wir brauchen die Polizei hier.
@@ -12,11 +12,9 @@ steps:
   - say: Hallo, wir sind vom DRK. Was ist passiert?
   - say: Bitte setzen Sie sich und beugen Sie den Oberkörper nach vorne, damit das Blut nach vorne abläuft.
     why: Blut im Rachen – vornübergebeugt sitzen, damit er es nicht schluckt oder einatmet.
-  - say: Drücken Sie die Nasenflügel fest zusammen. Kollege, leg ihm ein Kühlpack in den Nacken.
-  - say: Kollege, bitte manuelle HWS-Stabilisierung.
-    why: Schlag ins Gesicht mit Verwirrtheit – an die HWS denken.
-  - say: Ich mache die Absaugpumpe bereit.
-    why: Der Kollege hält den Kopf bis zur Übergabe – Handgriffe machst jetzt du.
+  - say: Drücken Sie die Nasenflügel fest zusammen.
+    why: Vornübergebeugt sitzen hat hier Vorrang vor einer HWS-Stabilisierung – beides zusammen geht nicht, und das Blut im Rachen ist die akute Gefahr. Ein Kühlpack im Nacken schadet nicht, ist aber kein Muss.
+  - say: Kollege, mach bitte die Absaugpumpe bereit.
   - phase: Schnellcheck
   - say: Bekommen Sie gut Luft? Tut das Atmen weh?
   - say: Ich schaue auf die Lippenfarbe.
@@ -80,7 +78,7 @@ steps:
   - say: Starkes Nasenbluten, Blut im Rachen, Nase deformiert, ein Zahn locker.
   - say: GCS 14, er wiederholt Fragen. Atemfrequenz 20, Sättigung 95 Prozent, Puls 100, Blutdruck 135 zu 80.
   - say: Keine Allergien, keine Medikamente, viel Bier getrunken.
-  - say: Maßnahmen haben wir sitzend vorgebeugt gelagert, Nasenflügel abgedrückt und Kühlpack in den Nacken gemacht.
-  - say: Dazu HWS-Stabilisierung und Absaugbereitschaft. Die Polizei ist informiert.
+  - say: Maßnahmen haben wir sitzend vorgebeugt gelagert und Nasenflügel abgedrückt.
+  - say: Dazu Absaugbereitschaft. Die Polizei ist informiert.
   - say: Verdacht auf Schädel-Hirn-Trauma und Nasenbeinbruch.
   - say: Habt ihr noch Fragen?
