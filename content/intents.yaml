@@ -1150,7 +1150,7 @@ kuehlen:
     - (lauwarm\w*|kalt\w*)? ?wasser (drüber|darüber|laufen|auf)
     - ablöschen
   examples:
-    - Ich kühle den Arm mit lauwarmem Wasser
+    - Ich kühle den Arm mit Wasser, etwa 20 Grad
   default:
     - Kollege: (holt ein Kühlpack aus dem Rucksack und kühlt)
 
