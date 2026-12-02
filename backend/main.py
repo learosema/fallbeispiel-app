@@ -55,6 +55,7 @@ class RunRequest(BaseModel):
     callsign: str = Field(default="EVT1", min_length=1, max_length=40)
     dispatcher: str = Field(default="RotkreuzHamburg", min_length=1, max_length=60)
     tips: bool = True   # Kollege gibt auf Nachfrage Tipps
+    seed: int = Field(default=0, ge=0, le=2**31)   # Zufall pro Durchlauf (Begleitung, Vitalwerte); 0 = keiner
     log: list[Utterance] = Field(min_length=1, max_length=300)
 
     @model_validator(mode="after")
@@ -178,7 +179,7 @@ def _run(req: RunRequest) -> engine.Run:
     scenario = content.scenarios().get(req.scenario)
     if scenario is None:
         raise HTTPException(404, "Unbekannter Fall.")
-    settings = engine.Settings(callsign=req.callsign.strip(), dispatcher=req.dispatcher.strip(), tips=req.tips)
+    settings = engine.Settings(callsign=req.callsign.strip(), dispatcher=req.dispatcher.strip(), tips=req.tips, seed=req.seed)
     return engine.replay(scenario, req.mode, settings, [u.model_dump() for u in req.log], classifier.get())
 
 

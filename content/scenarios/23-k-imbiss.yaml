@@ -49,6 +49,7 @@ responses:
         - Kollege: Da drin brennt ein Gasheizer und zwei Leute haben Kopfschmerzen. Ohne Atemschutz gehen wir da nicht rein, das macht die Feuerwehr.
   reingehen:   # die Falle: ohne Atemschutz hinein – Lukas hält dich zurück
     - refused: true
+      mistake: Ohne Atemschutz in den Imbisswagen (Verdacht auf CO) gehen wollen
       say:
         - Kollege: (hält dich am Arm fest) Stopp! Gasheizer, geschlossener Wagen, zwei Leute mit Kopfschmerzen. Da drin ist vielleicht Kohlenmonoxid. Ohne Atemschutz gehen wir da nicht rein, das macht die Feuerwehr!
       set: {reingehen_versucht: true}

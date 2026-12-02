@@ -148,6 +148,12 @@ Text in Klammern ist eine Handlung oder Regieanweisung. Besteht eine Zeile nur d
 („(aufgelöst) Er ist umgefallen!“ → „Er ist umgefallen!“). Handlungen daher als eigene Zeile schreiben.
 Enthält ein Text `: `, muss er in Anführungszeichen stehen: `- Befund: "Lage: sicher"`.
 
+**Zufall pro Durchlauf** (`backend/variation.py`, Seed aus dem Browser; Tests und Lösungen: kein Zufall):
+- `random: {begleitung: [true, false]}` würfelt Flags, die Varianten dann mit `when` nutzen (erste Option ohne Zufall).
+- Vitalwerte in Befund-Zeilen (Puls, RR, SpO2, AF, BZ) verschieben sich pro Durchlauf um eine Stufe (−1/0/+1); alle drei
+  Fassungen werden vorab vertont.
+- `trend: {since: sauerstoff, from: 90, to: 94, every: 30}` an einer Variante: `{wert}` im Text steigt alle 30 s um 1.
+
 **Warnzeichen:** Die Auswertung prüft, ob auf ein Ereignis rechtzeitig reagiert wurde (Abschnitt „WARNZEICHEN“,
 ✅ / ⚠️ zu spät / ❌ keine Reaktion). Ohne `expect` wird die Reaktion aus `when` abgeleitet: Kommt das Ereignis,
 weil ein Intent fehlt (`when: {decke: false}`), ist dieser Intent die erwartete Reaktion, innerhalb von 30 s.

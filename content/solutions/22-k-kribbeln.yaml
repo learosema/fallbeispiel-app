@@ -1,7 +1,8 @@
 id: k-kribbeln
 intro: >
   Diesmal ist es wirklich eine Hyperventilation – aber das darfst du erst sagen, wenn die Sättigung gut ist und nichts
-  anderes dafür spricht. Dann: beruhigen, Ruhe schaffen (Behandlungsraum), Atemanweisung, Hyperventilationsmaske.
+  anderes dafür spricht. Dann: beruhigen, Ruhe schaffen (Behandlungsraum), Atemanweisung, Hyperventilationsmaske. Mit
+  Begleitung wird sie vor Ort entlassen (in dieser Lösung ist ihr Freund dabei).
 steps:
   - phase: Sicherheit und Lage
   - say: Ist die Einsatzstelle sicher? Ich schaue mich kurz um.
@@ -23,13 +24,14 @@ steps:
   - say: >
       Kurz zusammengefasst: Patientin weiblich, etwa zwanzig, wach, aufgelöst, antwortet in Satzfetzen. Schnelle Atmung,
       Kribbeln in Händen und um den Mund, kein Atemschmerz, Lippen rosig. Verdacht auf Hyperventilation, die Sättigung
-      messen wir gleich. Ich würde zur Abklärung einen RTW holen. Siehst du das auch so?
+      messen wir gleich. Den Rettungsdienst brauchen wir erst einmal nicht, wir bringen sie in den Behandlungsraum. Siehst
+      du das auch so?
   - phase: Funkspruch
   - say: RotkreuzHamburg von EVT1, kommen.
   - say: >
       Wir haben hier eine Patientin, weiblich, etwa zwanzig, wach, aufgelöst, schnelle Atmung, Kribbeln in den Händen,
-      Verdacht auf Hyperventilation, wir benötigen einen RTW zur Abklärung, kommen.
-    why: Ob es den RTW braucht oder ob ihr sie selbst betreut, entscheidet ihr vor Ort. Hier zur Sicherheit nachgefordert.
+      Verdacht auf Hyperventilation, wir versorgen sie im Behandlungsraum, kommen.
+    why: Ihr Freund ist dabei – ob es einen RTW braucht, entscheidet ihr, wenn es ihr besser geht. Ist sie allein, holt ihr einen.
   - say: EVT1 Ende.
   - phase: A und B
   - say: Die Atemwege sind frei.
@@ -55,19 +57,17 @@ steps:
   - say: Hatten Sie so etwas schon mal, haben Sie Vorerkrankungen?
   - say: Wann haben Sie zuletzt etwas gegessen?
   - say: Ich untersuche Sie jetzt einmal von Kopf bis Fuß.
-  - phase: Reevaluation und Betreuung bis zum Eintreffen
+  - phase: Reevaluation
   - say: Reevaluation. Ich zähle noch einmal die Atemfrequenz und messe die Sättigung.
-  - wait: Rettungsdienst
-    meanwhile:
-      - Sie machen das gut. Ganz langsam ein und aus.
-      - Wie geht es Ihnen jetzt?
-      - Ich zähle noch einmal die Atemfrequenz.
-      - Wir bleiben bei Ihnen.
-  - phase: Übergabe
-  - say: Übergabe. Das ist Jule Hansen, 19 Jahre.
-  - say: Nach einem Streit seit etwa zehn Minuten schnelle Atmung, Kribbeln in Händen und um den Mund, Pfötchenstellung.
-  - say: Atemfrequenz zuerst 32, jetzt 18, Sättigung 99 Prozent, Puls 112, Blutdruck 135 zu 80, Blutzucker 96, GCS 15.
-  - say: Keine Allergien, keine Medikamente, hatte das schon einmal vor dem Abi.
-  - say: Maßnahmen haben wir beruhigt, in den Behandlungsraum gebracht, Atemanweisung und Hyperventilationsmaske gemacht.
-  - say: Verdacht auf Hyperventilation, es geht ihr schon deutlich besser.
-  - say: Habt ihr noch Fragen?
+    why: Atemfrequenz 18, Kribbeln lässt nach – es geht ihr deutlich besser.
+  - say: Wie geht es Ihnen jetzt?
+  - phase: Entlassung vor Ort
+  - say: Wenn es wiederkommt, melden Sie sich bei uns oder bei Ihrem Hausarzt.
+    why: Aufklärung mit Hinweisen, was sie tun soll.
+  - say: Bleiben Sie heute bei ihr, und wenn sie wieder so schnell atmet, melden Sie sich bei uns.
+    why: Die Begleitperson weiß, worauf sie achten soll.
+  - say: Ich fülle noch das Einsatzprotokoll aus.
+  - say: RotkreuzHamburg von EVT1, kommen.
+  - say: Meldung zu unserer Patientin, Hyperventilation, jetzt beschwerdefrei, sie wird in Begleitung vor Ort entlassen, kommen.
+  - say: EVT1 Ende.
+  - say: Sie können jetzt mit Ihrem Freund nach Hause gehen. Gute Besserung!

@@ -11,7 +11,7 @@ import re
 
 from .content import algorithm, display_name, intents
 from .classifier import normalize
-from .engine import REACTION, Run, applies, compact, resolved
+from .engine import REACTION, Run, applies, compact, matches, resolved
 from .hands import BYSTANDERS, COLLEAGUE, ME, THIRD
 
 OK, PARTIAL, MISSING, NA = "✅", "⚠️", "❌", "–"
@@ -63,6 +63,9 @@ def check_item(item: dict[str, Any], run: Run) -> dict[str, Any]:
     if item.get("special") == "reevaluation":
         return out | check_reevaluation(run)
     if item.get("special") == "uebergabe":
+        if "entlassen" in run.first:   # vor Ort entlassen statt Übergabe (Lea, 02.12.2026)
+            return out | {"label": "Entlassung vor Ort (Meldung an die Einsatzleitung, Aufklärung, Dokumentation, Begleitperson)",
+                          "short": "Entlassung"} | check_discharge(run)
         return out | check_handover(run)
     if item.get("special") == "team":
         return out | check_team(run)
@@ -157,9 +160,12 @@ def check_funk(run: Run) -> dict[str, Any]:
     requested = {r.upper() for f in infos for r in f["resources"]}
     s = run.scenario
     # nach einer Verschlechterung kann mehr nötig werden (erst RTW, dann NEF dazu)
-    escalated = [r for k, _ in run.fired for r in s.events[k].request if r not in s.request_required]
-    lacking = [r for r in s.request_required if r not in requested]
-    extra = [r for r in requested if r not in s.request_required + s.request_optional + escalated]
+    # je nach gewürfeltem Zustand mehr Pflicht (z. B. ohne Begleitung: RTW statt Entlassung)
+    required = s.request_required + [r for cond in s.request_if if matches(cond["when"], run.state) for r in cond["required"]]
+    escalated = [r for k, _ in run.fired for r in s.events[k].request if r not in required]
+    lacking = [r for r in required if r not in requested]
+    # eine weitere San-Streife (Verstärkung) nachzufordern ist nie falsch
+    extra = [r for r in requested if r not in required + s.request_optional + escalated + ["STREIFE"]]
     if lacking:
         problems.append("Nachforderung unpassend: " + ", ".join(lacking) + " fehlt")
     late = sorted({r for r in escalated if r not in requested})
@@ -304,6 +310,17 @@ def check_handover(run: Run) -> dict[str, Any]:
         "quote": _quote(parts[0], run),
         "at": (parts[0], 0),
     }
+
+
+def check_discharge(run: Run) -> dict[str, Any]:
+    """Entlassung vor Ort: Meldung per Funk, Aufklärung mit Hinweisen, Dokumentation, Begleitperson eingewiesen."""
+    funk_meldung = any(t.funk and re.search(r"entlass|vor ort", normalize(t.text)) for t in run.turns)
+    parts = [("Meldung an die Einsatzleitung", funk_meldung), ("Aufklärung und Hinweise", "aufklaeren" in run.first),
+             ("Dokumentation", "dokumentation" in run.first), ("Begleitperson eingewiesen", "begleitung_einweisen" in run.first)]
+    missing = [label for label, ok in parts if not ok]
+    n = run.first["entlassen"][0]
+    return {"status": OK if not missing else PARTIAL, "note": ("Fehlt: " + "; ".join(missing)) if missing else "",
+            "quote": _quote(n, run), "at": run.first["entlassen"]}
 
 
 def check_reevaluation(run: Run) -> dict[str, Any]:
@@ -526,11 +543,20 @@ def evaluate(run: Run, embedder=None) -> dict[str, Any]:
                     key=lambda it: (0 if it.get("critical") else 1 if it["id"] == "warn" else 2, it["status"] != MISSING))
     vague = vague_findings(run, embedder)
     improve = [it.get("improve") or it["label"] + (f" ({it['note']})" if it["note"] else "") for it in issues][:4]
+    # gefährliche Versuche, die der Kollege gestoppt hat: ganz oben unter „Verbessern“, das Urteil bleibt (Lea, 02.12.2026)
+    mistakes: list[tuple[str, float]] = []
+    for t in run.turns:
+        for m in t.mistakes:
+            if m not in [x for x, _ in mistakes]:
+                mistakes.append((m, t.t))
+    improve = [f"Vermeiden: {m}" for m, _ in mistakes] + improve
     improve += after_tip
     alone_s = sum((b if b is not None else total) - a for a, b in run.alone)
     course = []
     if run.died_at is not None:
         course.append(f"Patient verstorben nach {fmt(run.died_at)}")
+    for m, at in mistakes:
+        course.append(f"{m} nach {fmt(at)} (vom Kollegen gestoppt)")
     if wrong_cpr is not None:
         course.append(f"HLW bei wacher bzw. normal atmender Person versucht nach {fmt(wrong_cpr.t)} (vom Kollegen gestoppt)")
     if run.alone:

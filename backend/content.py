@@ -25,6 +25,8 @@ class Variant:
     when: dict[str, Any] = field(default_factory=dict)
     set: dict[str, Any] = field(default_factory=dict)
     refused: bool = False   # Maßnahme wird abgelehnt/nicht ausgeführt („Er atmet doch normal“) – zählt nicht als erledigt
+    mistake: str = ""       # gefährlicher Versuch (vom Kollegen gestoppt): steht in der Auswertung unter „Verbessern“
+    trend: dict[str, Any] = field(default_factory=dict)  # {since, from, to, every}: `{wert}` im Text steigt/fällt mit der Zeit
 
 
 @dataclass
@@ -85,6 +87,8 @@ class Scenario:
     # Fallspezifische Antworten auf einzelne Smalltalk-Regeln (z. B. befinden: „Nein, es blutet immer noch!“), vor allem anderen
     smalltalk: dict[str, list[Variant]] = field(default_factory=dict)
     team: int = 2   # 3: Tim (Ersthelfer) ist als dritte Person dabei
+    random: dict[str, list[Any]] = field(default_factory=dict)
+    request_if: list[dict[str, Any]] = field(default_factory=list)  # [{when: {begleitung: false}, required: [RTW]}]  # pro Durchlauf gewürfelte Flags, z. B. {begleitung: [true, false]}
 
 
 def _lines(raw: Any, where: str) -> list[Line]:
@@ -105,12 +109,12 @@ def _variants(raw: Any, where: str, refused: bool = False) -> list[Variant]:
     """Akzeptiert entweder eine Liste von Zeilen oder eine Liste von Varianten mit say/when/set/refused."""
     if raw is None:
         return []
-    keys = ("say", "set", "when", "refused")
+    keys = ("say", "set", "when", "refused", "mistake", "trend")
     if isinstance(raw, dict) and any(k in raw for k in keys):
         raw = [raw]
     if isinstance(raw, list) and raw and isinstance(raw[0], dict) and any(k in raw[0] for k in keys):
         return [Variant(_lines(v.get("say"), where), dict(v.get("when") or {}), dict(v.get("set") or {}),
-                        bool(v.get("refused", refused))) for v in raw]
+                        bool(v.get("refused", refused)), str(v.get("mistake") or ""), dict(v.get("trend") or {})) for v in raw]
     return [Variant(_lines(raw, where), refused=refused)]
 
 
@@ -269,7 +273,7 @@ def _load_scenario(path: Path) -> Scenario:
             raise ValueError(f"{path.name}: Antwort für unbekannten Intent {iid!r}")
         responses[iid] = _variants(raw, f"{path.name}.responses.{iid}")
     events = []
-    flags = set(d.get("state") or {}) | {"angefordert_" + r for r in ("rtw", "nef", "ktw", "polizei", "feuerwehr")}  # setzt der Funk
+    flags = set(d.get("state") or {}) | {"angefordert_" + r for r in ("rtw", "nef", "ktw", "polizei", "streife", "feuerwehr")}  # setzt der Funk
     for raw in list((d.get("responses") or {}).values()) + [d.get("events") or []]:
         for v in raw if isinstance(raw, list) else []:
             if isinstance(v, dict):
@@ -322,6 +326,9 @@ def _load_scenario(path: Path) -> Scenario:
         notes=str(d.get("debrief_notes") or "").strip(),
         funk_early=funk_early,
         team=int(d.get("team", 2)),
+        random={k: list(v) for k, v in (d.get("random") or {}).items()},
+        request_if=[{"when": dict(r.get("when") or {}), "required": [x.upper() for x in r.get("required") or []]}
+                    for r in (req.get("if") or [])],
         silence=_optional_lines(d, "silence", path.name),
         alone=_optional_lines(d, "alone", path.name),
         patient_smalltalk=_optional_lines(d, "patient_smalltalk", path.name) or [],

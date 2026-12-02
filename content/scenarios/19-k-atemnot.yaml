@@ -80,7 +80,8 @@ responses:
   spo2:
     - when: {sauerstoff: true}
       say:
-        - Befund: SpO2 93 %.
+        - Befund: SpO2 {wert} % unter Sauerstoff.
+      trend: {since: sauerstoff, from: 90, to: 93, every: 30}   # steigt langsam unter Sauerstoff (Lea, 02.12.2026)
     - say:
         - Befund: SpO2 89 %.
   auskultation:
@@ -145,9 +146,11 @@ responses:
   rueckatmung:
     - when: {spo2: true}
       refused: true
+      mistake: Hyperventilationsmaske bei Atemnot mit niedriger Sättigung
       say:
         - Kollege: "Warte: Sättigung 89 %. Die bekommt eher zu wenig Sauerstoff. Rückatmung macht das nur schlimmer."
     - refused: true
+      mistake: Hyperventilationsmaske, bevor die Sättigung gemessen war
       say:
         - Kollege: Lass uns erst die Sättigung messen, bevor wir ihr die Hyperventilationsmaske geben.
   aufklaeren:
@@ -181,6 +184,13 @@ events:
     when: {nachforderung: false}
     say:
       - Befund: Ihr wird schwarz vor Augen, sie sackt auf der Bank zusammen, ist aber gleich wieder da. Der Puls rast, ca. 140, die Haut ist grau und kaltschweißig.
+  - at: 420   # Lea, 02.12.2026: „wenn sie zusammensackt: kann man noch HLW machen“ (ENTWURF)
+    when: {nachforderung: false}
+    say:
+      - Befund: Miriam sackt auf der Bank zusammen und reagiert nicht mehr. Nur noch vereinzelte, schnappende Atemzüge.
+      - Umstehende: (Freundin) Miri? Miri!
+    set: {bewusstlos: true, keine_normale_atmung: true}   # Schnappatmung → HLW
+    expect: {any: [laut_ansprechen, atemkontrolle, hlw], within: 15, label: Kreislaufstillstand erkannt (Ansprechen, Atemkontrolle bzw. HLW)}
 
 silence:
   - when: {sauerstoff: false}

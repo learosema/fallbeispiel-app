@@ -10,7 +10,7 @@ import re
 from dataclasses import dataclass, field
 from typing import Any, Protocol
 
-from . import hands
+from . import hands, variation
 from .classifier import Hit, normalize
 from .content import Line, Scenario, Variant, algorithm, intents, smalltalk
 
@@ -48,7 +48,8 @@ RESOURCES = [  # (Kürzel, Muster) in der Reihenfolge, in der die Leitstelle sie
     ("RTW", r"\brtw\b|rettungswagen|rettungsdienst"),
     ("NEF", r"\bnef\b|notarzt|notärzt|notarzteinsatzfahrzeug"),
     ("KTW", r"\bktw\b|krankentransport"),
-    ("Polizei", r"polizei|streife"),
+    ("Polizei", r"polizei"),   # auch „Polizeistreife“
+    ("Streife", r"(?<!polizei)streife|san-? ?trupp|zweite[nr]? trupp|weitere[nr]? trupp|verstärkung"),   # eigener San-Trupp (Lea, 02.12.2026)
     ("Feuerwehr", r"feuerwehr|\bhlf\b"),
 ]
 # Reaktion/Bewusstsein in Teambesprechung oder Funkspruch genannt („reagiert verzögert“, „bewusstlos“) – Pflicht nur bei auffälliger Reaktion
@@ -67,6 +68,7 @@ class Settings:
     callsign: str = "EVT1"
     dispatcher: str = "RotkreuzHamburg"
     tips: bool = True   # Kollege gibt auf Nachfrage einen Tipp zum nächsten offenen Punkt der Checkliste
+    seed: int = 0       # Zufall pro Durchlauf (backend/variation.py); 0 = kein Zufall
 
 
 @dataclass
@@ -83,6 +85,7 @@ class Turn:
     team_closed: bool = False  # mit der Abschlussfrage („Siehst du das auch so?“)
     handover: bool = False   # Teil der Übergabe an den Rettungsdienst
     refused: list[str] = field(default_factory=list)  # abgelehnte Maßnahmen (z. B. HLW bei Wachen) – zählen nicht als erledigt
+    mistakes: list[str] = field(default_factory=list)  # gefährliche Versuche, die der Kollege gestoppt hat (Variante mit `mistake`)
     by: dict[str, str] = field(default_factory=dict)  # Handgriff → wer ihn ausgeführt hat (hands.ME / hands.COLLEAGUE)
 
 
@@ -445,6 +448,9 @@ def next_open(scenario: Scenario, mode: str, done: set[str]) -> dict[str, Any] |
 def replay(scenario: Scenario, mode: str, settings: Settings, log: list[dict[str, Any]], clf: Classifier) -> Run:
     catalogue = intents()
     state: dict[str, Any] = dict(scenario.state)
+    for key, options in scenario.random.items():   # gewürfelte Flags (Begleitung ja/nein …)
+        state[key] = variation.choose(settings.seed, key, options)
+    vital_step = variation.step(settings.seed)
     first: dict[str, tuple[int, int]] = {}
     first_t: dict[str, float] = {}
     fired: dict[int, int] = {}  # Ereignis → wie oft schon ausgelöst
@@ -491,6 +497,7 @@ def replay(scenario: Scenario, mode: str, settings: Settings, log: list[dict[str
         lines: list[Line] = []
         unhandled: list[str] = []
         refused: set[str] = set()
+        mistakes: list[str] = []
         by: dict[str, str] = {}
         was_pressing = state.get("kollege_drueckt")   # Rollenwechsel bei der HLW erkennen
         analysis_open = bool(state.get("analyse_offen"))
@@ -615,6 +622,11 @@ def replay(scenario: Scenario, mode: str, settings: Settings, log: list[dict[str
                     unhandled.append(h.intent)
                     lines.append(UNHANDLED)
                     continue
+                if v.trend:   # z. B. SpO2 unter Sauerstoff steigt langsam
+                    val = str(variation.trend_value(v.trend, first_t, t))
+                    v = Variant([Line(l.who, l.text.replace("{wert}", val)) for l in v.say], v.when, v.set, v.refused, v.mistake)
+                if v.mistake and v.mistake not in mistakes:
+                    mistakes.append(v.mistake)
                 if v.refused:
                     # nicht ausgeführt: auch was dieser Intent impliziert (Zählen → HLW) und andere abgelehnte
                     # Maßnahmen derselben Äußerung nicht – und die Ablehnung nur einmal sagen
@@ -698,6 +710,9 @@ def replay(scenario: Scenario, mode: str, settings: Settings, log: list[dict[str
         if state.get("uebergeben") and not state.get("_beendet"):
             state["_beendet"] = True
             lines.append(Line("Befund", "Der Patient ist übergeben. Du kannst die Auswertung starten."))
+        if state.get("entlassen") and not state.get("_beendet"):
+            state["_beendet"] = True
+            lines.append(Line("Befund", "Der Einsatz ist beendet, die Person ist vor Ort entlassen. Du kannst die Auswertung starten."))
 
         if state.get("_beendet") and ended_at is None:
             ended_at = n
@@ -731,9 +746,11 @@ def replay(scenario: Scenario, mode: str, settings: Settings, log: list[dict[str
             lines.append(rotate("_fallback", smalltalk().fallback))
         seen: set[Line] = set()
         lines = [Line(l.who, _fill(l.text, settings)) for l in lines]
+        if vital_step:
+            lines = [Line(l.who, variation.scatter(l.text, vital_step)) if l.who == "Befund" else l for l in lines]
         lines = [l for l in lines if not (l in seen or seen.add(l))]
         turns.append(Turn(t, text, hits, lines, info, unhandled, tip=tip, smalltalk=st_rule, handover=handover, team=team_part, team_closed=team_closed,
-                          refused=sorted(refused), by={k: v for k, v in by.items() if k not in refused}))
+                          refused=sorted(refused), by={k: v for k, v in by.items() if k not in refused}, mistakes=mistakes))
 
     now = turns[-1].t if turns else 0.0
     extra: list[float] = []

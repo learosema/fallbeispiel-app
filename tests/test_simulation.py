@@ -1338,3 +1338,76 @@ def test_entering_the_co_van_is_stopped(clf, text):
                                         ("Wir bringen sie hier raus aus dem Rauch", "reingehen")])
 def test_entering_no_false_hits(clf, text, wrong):
     assert wrong not in {h.intent for h in clf.classify(text)}
+
+
+@pytest.mark.parametrize("text,expect", [("wir brauchen die polizei", ["Polizei"]), ("bitte eine polizeistreife", ["Polizei"]),
+                                         ("wir brauchen eine zweite streife", ["Streife"]),
+                                         ("wir benötigen verstärkung", ["Streife"])])
+def test_streife_means_san_team_unless_police(text, expect):
+    assert engine.detect_resources(text) == expect
+
+
+def test_stopped_dangerous_attempt_is_listed_but_keeps_the_verdict(clf):
+    run = play(clf, "k-imbiss", ["Ich gehe rein und hole den Mann raus"])
+    assert run.turns[0].mistakes == ["Ohne Atemschutz in den Imbisswagen (Verdacht auf CO) gehen wollen"]
+    res = evaluate.evaluate(run)
+    assert res["improve"][0].startswith("Vermeiden: Ohne Atemschutz")
+    assert any("vom Kollegen gestoppt" in c for c in res["course"])
+
+
+def test_spo2_rises_slowly_under_oxygen():
+    s = content.scenarios()["b-asthma"]
+    clf_ = IntentClassifier(use_embeddings=False)
+    log = [{"t": 10, "text": "Kollege, bitte Sauerstoff über die Maske"}, {"t": 15, "text": "ich messe die sättigung"},
+           {"t": 100, "text": "ich messe die sättigung"}, {"t": 300, "text": "ich messe die sättigung"}]
+    run = engine.replay(s, "full", engine.Settings(), log, clf_)
+    vals = [l for l in said(run) if "SpO2" in l]
+    assert vals == ["SpO2 91 % unter Sauerstoff.", "SpO2 94 % unter Sauerstoff.", "SpO2 94 % unter Sauerstoff."]
+
+
+def test_seed_scatters_vitals_consistently():
+    s = content.scenarios()["k-ruecken"]
+    clf_ = IntentClassifier(use_embeddings=False)
+    log = [{"t": 10, "text": "ich messe den blutdruck an beiden armen"}, {"t": 20, "text": "ich messe den blutdruck an beiden armen"}]
+    texts = {engine.replay(s, "full", engine.Settings(seed=seed), log, clf_).turns[0].lines[0].text for seed in range(1, 30)}
+    assert texts == {"RR rechts 167/95, links 122/75.", "RR rechts 175/100, links 130/80.", "RR rechts 183/105, links 138/85."}
+
+
+# ---------- Vor Ort entlassen (Hyperventilation, Begleitung gewürfelt) ----------
+
+def _seed_for(sid, key, value):
+    from backend import variation
+    s = content.scenarios()[sid]
+    return next(n for n in range(1, 500) if variation.choose(n, key, s.random[key]) == value)
+
+
+def test_discharge_with_companion_ends_the_case(clf):
+    lines = ["ich messe die sättigung", "atmen sie ganz langsam mit mir ein und aus", "Ich fülle das Einsatzprotokoll aus",
+             "Sie können jetzt mit Ihrem Freund nach Hause gehen"]
+    run = play(clf, "k-kribbeln", lines, mode="full")
+    assert run.ended
+    item = next(it for sec in evaluate.evaluate(run)["sections"] for it in sec["items"] if it.get("short") == "Entlassung")
+    assert item["status"] == evaluate.PARTIAL and "Begleitperson" in item["note"] and "Meldung" in item["note"]
+
+
+def test_no_discharge_when_alone_then_rtw_is_required(clf):
+    seed = _seed_for("k-kribbeln", "begleitung", False)
+    s = content.scenarios()["k-kribbeln"]
+    log = [{"t": 8 * (i + 1), "text": t} for i, t in enumerate(
+        ["wie ist die lage", "ich messe die sättigung", "atmen sie ganz langsam mit mir ein und aus", "Sie können jetzt nach Hause gehen"])]
+    run = engine.replay(s, "full", engine.Settings(seed=seed), log, clf)
+    assert "allein" in said(run)[0]
+    assert run.turns[-1].refused == ["entlassen"] and not run.ended
+    funk = next(it for sec in evaluate.evaluate(run)["sections"] for it in sec["items"] if it["id"] == "funk")
+    assert funk["status"] != evaluate.OK
+
+
+@pytest.mark.parametrize("text,intent", [("Sie können jetzt mit Ihrem Freund nach Hause gehen", "entlassen"),
+                                         ("Bleiben Sie heute bei ihr, und wenn sie wieder so schnell atmet, melden Sie sich", "begleitung_einweisen"),
+                                         ("Wenn es wiederkommt, melden Sie sich bei Ihrem Hausarzt", "aufklaeren"),
+                                         ("Sie können nicht nach Hause gehen", "aufklaeren")])
+def test_discharge_phrases(clf, text, intent):
+    hits = {h.intent for h in clf.classify(text)}
+    assert intent in hits, hits
+    if intent == "aufklaeren":
+        assert "entlassen" not in hits
