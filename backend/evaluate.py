@@ -42,7 +42,10 @@ def _quote(turn_idx: int, run: Run) -> str:
     return text if len(text) <= 90 else text[:87] + "…"
 
 
-WHO = {ME: "du", COLLEAGUE: display_name("Kollege"), BYSTANDERS: "Umstehende", THIRD: "Tim"}
+def who_name(who: str, run: Run) -> str:
+    """Wer etwas gemacht hat, in der Auswertung: du, Umstehende oder der Name aus dem Team dieses Durchlaufs."""
+    return {ME: "du", BYSTANDERS: "Umstehende", COLLEAGUE: display_name("Kollege", run.team),
+            THIRD: display_name("Helfer", run.team)}.get(who, who)
 # Kein Muss, aber ein Plus – steht unter „Gut gemacht“, wenn es gemacht wurde (Rückmeldung Lea, 30.11.2026)
 BONUS = {"abschirmen": "Sichtschutz vor Schaulustigen"}
 
@@ -50,7 +53,7 @@ BONUS = {"abschirmen": "Sichtschutz vor Schaulustigen"}
 def _by(at: tuple[int, int], candidates: list[str], run: Run) -> str | None:
     """Wer hat den Handgriff ausgeführt, mit dem der Punkt erledigt wurde? („du“ / „Kollege“, sonst None)"""
     by = run.turns[at[0]].by
-    return next((WHO[by[i]] for i in candidates if run.first.get(i) == at and i in by and i != "helferwechsel"), None)
+    return next((who_name(by[i], run) for i in candidates if run.first.get(i) == at and i in by and i != "helferwechsel"), None)
 
 
 def check_item(item: dict[str, Any], run: Run) -> dict[str, Any]:
@@ -115,8 +118,8 @@ def hands_course(run: Run) -> list[str]:
         for t in run.turns:
             for iid in starts:
                 who = t.by.get(iid)
-                if who and (not phases or phases[-1][0] != WHO[who]):
-                    phases.append((WHO[who], t.t))
+                if who and (not phases or phases[-1][0] != who_name(who, run)):
+                    phases.append((who_name(who, run), t.t))
         if not phases:
             continue
         parts = [f"{who} ab {fmt(t)}" for who, t in phases]
@@ -290,7 +293,7 @@ def check_team(run: Run) -> dict[str, Any]:
         return {"status": MISSING, "note": ""}
     missing = _blocks(normalize(" ".join(run.turns[n].text for n in parts)), algorithm().get("team_talk", []), run)
     if not any(run.turns[n].team_closed for n in parts):
-        missing.append("Abschlussfrage an den Kollegen („Siehst du das auch so?“)")
+        missing.append(f"Abschlussfrage an {display_name('Kollege', run.team)} („Siehst du das auch so?“)")
     return {"status": OK if not missing else PARTIAL, "note": ("Fehlt: " + "; ".join(missing)) if missing else "",
             "quote": _quote(parts[0], run), "at": (parts[0], 0)}
 
@@ -505,11 +508,11 @@ def evaluate(run: Run, embedder=None) -> dict[str, Any]:
     after_tip = []
     for it in minute + full:
         if it["id"] in tipped and it["status"] != NA:
-            remark = f"erst nach Tipp von {display_name('Kollege')}" if it["status"] == OK else f"trotz Tipp von {display_name('Kollege')}"
+            remark = f"erst nach Tipp von {display_name('Kollege', run.team)}" if it["status"] == OK else f"trotz Tipp von {display_name('Kollege', run.team)}"
             it["note"] = f"{it['note']}; {remark}" if it["note"] else remark[0].upper() + remark[1:]
             it["tipped"] = True
             if it["status"] == OK:
-                after_tip.append(f"{it['short']} erst nach Tipp von {display_name('Kollege')}")
+                after_tip.append(f"{it['short']} erst nach Tipp von {display_name('Kollege', run.team)}")
 
     ordered = sorted((it for it in minute if it["at"] is not None and it["status"] != NA), key=lambda it: it["at"])
     # nicht für die Reihenfolge: „unordered“ (Reaktion fällt beim Ansprechen auf) und der frühe Funk, wo er gewollt ist
@@ -556,9 +559,9 @@ def evaluate(run: Run, embedder=None) -> dict[str, Any]:
     if run.died_at is not None:
         course.append(f"Patient verstorben nach {fmt(run.died_at)}")
     for m, at in mistakes:
-        course.append(f"{m} nach {fmt(at)} (vom Kollegen gestoppt)")
+        course.append(f"{m} nach {fmt(at)} (von {display_name('Kollege', run.team)} gestoppt)")
     if wrong_cpr is not None:
-        course.append(f"HLW bei wacher bzw. normal atmender Person versucht nach {fmt(wrong_cpr.t)} (vom Kollegen gestoppt)")
+        course.append(f"HLW bei wacher bzw. normal atmender Person versucht nach {fmt(wrong_cpr.t)} (von {display_name('Kollege', run.team)} gestoppt)")
     if run.alone:
         course.append(f"Patient allein gelassen (insgesamt {fmt(alone_s)})")
     course += hands_course(run)

@@ -60,7 +60,7 @@ steps:
   - say: Raucht sie, trinkt sie Alkohol?
   - say: Ich untersuche sie jetzt einmal von Kopf bis Fuß.
   - phase: Umlagern
-  - wait: "Tim: (kommt"
+  - wait: "Helfer: (kommt"
     meanwhile:
       - Ich kontrolliere noch einmal die Atmung.
       - Ich fühle noch einmal den Puls.

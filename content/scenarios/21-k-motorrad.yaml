@@ -2,7 +2,7 @@
 id: k-motorrad
 group: Komplexe Fallbeispiele
 letter: Helm
-title: Gestürzter Motorradfahrer
+title: Gestürzte Motorradfahrerin
 teaser: Bauchlage, Helm auf, keine Reaktion
 dispatch: "Funkmeldung: Motorradkorso an der Zufahrt zum Veranstaltungsgelände, eine Fahrerin ist gestürzt und rührt sich nicht."
 debrief_notes: >
@@ -15,14 +15,14 @@ debrief_notes: >
   der rechte Arm schlaff bleibt und der rechte Mundwinkel hängt, bei kaum äußeren Verletzungen. Die Diagnose musst du
   als San nicht stellen – aber nicht alles mit dem Sturz erklären: Hergang (ohne Bremsen), Uhrzeit und die
   Halbseitenzeichen gehören in Funkspruch und Übergabe.
-  Ihr seid zu dritt (mit Tim): Tim holt Schaufeltrage und Vakuummatratze vom Wagen (ca. 2 Minuten), dann lagert ihr
+  Ihr seid zu dritt (dritte Person gewürfelt: Tim, Fiona oder Robyn) – sie holt Schaufeltrage und Vakuummatratze vom Wagen (ca. 2 Minuten), dann lagert ihr
   sie zu dritt in Seitenlage auf die Vakuummatratze um.
   Hintergrund für Neugierige: Wahrscheinlich hatte sie während der Fahrt einen Schlaganfall und ist deshalb gestürzt.
 
 voices:
   Umstehende: A German man in his fifties, native German speaker, a biker from the same motorcycle convoy, shaken but clear, speaks fast. Declarative sentences end with a clearly falling intonation.
 
-team: 3   # Tim (Ersthelfer) ist dabei: Becken beim Drehen, Material vom Wagen, Umlagern zu dritt
+team: 3   # dritte Person (Tim, Fiona oder Robyn, gewürfelt) ist dabei: Becken beim Drehen, Material vom Wagen, Umlagern zu dritt
 conscious: false
 breathing: normal
 trauma: true
@@ -63,7 +63,7 @@ responses:
     - Umstehende: Fünf Minuten vielleicht. Ich hab mich nicht getraut, sie umzudrehen.
   drehen:
     - say:
-        - Kollege: "(kniet an die Schulter, Tim ans Becken) Kopf, Schultern, Becken bleiben in einer Linie. Auf drei: eins, zwei, drei."
+        - Kollege: "(kniet an die Schulter, {helfer} ans Becken) Kopf, Schultern, Becken bleiben in einer Linie. Auf drei: eins, zwei, drei."
         - Befund: Ihr dreht sie achsengerecht in einem Zug auf den Rücken, der Kopf mit dem Helm wird dabei mitgeführt. Hinter dem Visier hört man ein leises Schnarchen.
   helm_abnehmen:
     - when: {drehen: false}
@@ -116,18 +116,18 @@ responses:
       set: {flach: true}
   beruhigen:   # Sätze an den Zeugen – der Patient selbst ist bewusstlos
     - Umstehende: (nickt) Hoffentlich wird der wieder.
-  vakuummatratze_holen:   # wer auch immer gefragt wird: Tim läuft (ca. 2 min), ihr zwei bleibt beim Patienten
-    - when: {tim_weg: true}
+  vakuummatratze_holen:   # wer auch immer gefragt wird: die dritte Person läuft (ca. 2 min), ihr zwei bleibt beim Patienten
+    - when: {helfer_weg: true}
       refused: true
       say:
-        - Kollege: Tim ist schon unterwegs.
+        - Kollege: "{helfer} ist schon unterwegs."
     - when: {material_da: true}
       refused: true
       say:
         - Kollege: Die Sachen sind doch schon da.
     - say:
-        - Tim: Mach ich! Schaufeltrage und Vakuummatratze. (läuft zum Wagen)
-      set: {tim_weg: true}
+        - Helfer: Mach ich! Schaufeltrage und Vakuummatratze. (läuft zum Wagen)
+      set: {helfer_weg: true}
   umlagern:
     - when: {material_da: false}
       refused: true
@@ -138,7 +138,7 @@ responses:
       say:
         - Kollege: Erst muss der Helm ab.
     - say:
-        - Befund: Lukas hält den Kopf, du und Tim schiebt die geteilte Schaufeltrage von beiden Seiten unter und schließt sie. Zu dritt hebt ihr sie auf die Vakuummatratze, Schaufeltrage raus.
+        - Befund: "{kollege} hält den Kopf, du und {helfer} schiebt die geteilte Schaufeltrage von beiden Seiten unter und schließt sie. Zu dritt hebt ihr sie auf die Vakuummatratze, Schaufeltrage raus."
         - Befund: Ihr lagert sie in der Matratze auf die Seite, Mund tiefster Punkt, und saugt die Luft ab. Die Matratze wird hart und hält sie in Seitenlage.
       set: {vakuum: true}
   hws_manuell:
@@ -209,11 +209,11 @@ responses:
 
 events:
   - at: 120
-    since: tim_weg
-    when: {tim_weg: true}
+    since: helfer_weg
+    when: {helfer_weg: true}
     say:
-      - Tim: (kommt mit Schaufeltrage und Vakuummatratze zurück) Da bin ich!
-    set: {tim_weg: false, material_da: true}
+      - Helfer: (kommt mit Schaufeltrage und Vakuummatratze zurück) Da bin ich!
+    set: {helfer_weg: false, material_da: true}
   - at: 60
     when: {helm_abnehmen: false}
     say:

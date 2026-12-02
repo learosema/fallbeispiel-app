@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import dataclasses
 import hashlib
+import itertools
 import re
 from dataclasses import dataclass
 from functools import cache
@@ -92,7 +93,10 @@ def _scenario_voices() -> dict[str, dict[str, str]]:
     return out
 
 
-def voice(scenario_id: str | None, role: str) -> Voice | None:
+def voice(scenario_id: str | None, role: str, team: dict[str, str] | None = None) -> Voice | None:
+    if role in content.TEAM_ROLES:   # wer heute mitkommt (voices.yaml `team:`), Schlüssel wie früher: „kollege-<hash>“
+        m = content.member(role, team)
+        return Voice(f"{_slug(role)}-{_h(m.design)}", role, "qwen", design=m.design) if m else None
     if role in ("Patient", "Umstehende"):
         design = _scenario_voices().get(scenario_id or "", {}).get(role)
         if not design:
@@ -107,15 +111,16 @@ def voice(scenario_id: str | None, role: str) -> Voice | None:
     return Voice(f"{_slug(role)}-{_h(d['design'])}", role, "qwen", design=d["design"])
 
 
-def spoken(line: Line) -> tuple[str, str] | None:
+def spoken(line: Line, team: dict[str, str] | None = None) -> tuple[str, str] | None:
     """Was vorgelesen wird und von wem (wie bisher im Frontend):
-    - eine reine Handlung in Klammern erzählt der Befund: „Kollege: (übernimmt die HWS)“ → „Lukas übernimmt die HWS“ (Name aus voices.yaml)
+    - eine reine Handlung in Klammern erzählt der Befund: „Kollege: (übernimmt die HWS)“ → „Sarah übernimmt die HWS“
+      (Name aus dem Team des Durchlaufs)
     - Tonangaben neben gesprochenem Text entfallen: „(aufgelöst) Er ist umgefallen!“ → „Er ist umgefallen!“
     """
     text = re.sub(r"[*_#`]", "", line.text.strip())
     action = re.fullmatch(r"\(([^)]*)\)\.?", text)
     if action:
-        return ("Befund", action[1] if line.who == "Befund" else f"{content.display_name(line.who)} {action[1]}")
+        return ("Befund", action[1] if line.who == "Befund" else f"{content.display_name(line.who, team)} {action[1]}")
     text = re.sub(r"\s+", " ", re.sub(r"\([^)]*\)", "", text)).strip()
     text = re.sub(r"\s+([.,!?;:…])", r"\1", text).strip('"').strip()  # „ein (…).“ → „ein.“
     return (line.who, text) if re.search(r"\w", text) else None
@@ -140,12 +145,12 @@ def for_engine(text: str, engine: str) -> str:
     return re.sub(r"\s+", " ", text).strip()
 
 
-def clip(scenario_id: str | None, line: Line) -> Clip | None:
-    sp = spoken(line)
+def clip(scenario_id: str | None, line: Line, team: dict[str, str] | None = None) -> Clip | None:
+    sp = spoken(line, team)
     if sp is None:
         return None
     role, text = sp
-    v = voice(scenario_id, role)
+    v = voice(scenario_id, role, team)
     if v is None:
         return None
     text = for_engine(text, v.engine)
@@ -154,13 +159,24 @@ def clip(scenario_id: str | None, line: Line) -> Clip | None:
 
 # ---------- Alle Sätze, die vorkommen können (fürs Vorab-Vertonen) ----------
 
+def teams() -> list[dict[str, str]]:
+    """Alle Teams, die gewürfelt werden können."""
+    pool = content.team_pool()
+    return [dict(zip(pool, names)) for names in itertools.product(*([m.name for m in ms] for ms in pool.values()))]
+
+
+def intro(team: dict[str, str], third: bool, mode: str) -> str:
+    """Einleitung, die das Frontend vorliest (public/app.js baut sie genauso; ein Test vergleicht)."""
+    who = f"{team['Kollege']} und {team['Helfer']} (Ersthelfer*in)" if third else team["Kollege"]
+    rest = ("Übe die 1. Minute nach SANmemo bis zum Funkspruch." if mode == "minute"
+            else "Beginne mit der 1. Minute, danach geht der Einsatz weiter.")
+    return f"Du triffst mit {who} ein. {rest}"
+
+
 # Texte, die das Frontend selbst vorliest (public/app.js); ein Test prüft, dass es sie dort noch gibt
-UI_LINES = [
-    Line("Befund", f"Du triffst mit deinem Kollegen {content.display_name('Kollege')} ein. Übe die 1. Minute nach SANmemo bis zum Funkspruch."),
-    Line("Befund", f"Du triffst mit deinem Kollegen {content.display_name('Kollege')} ein. Beginne mit der 1. Minute, danach geht der Einsatz weiter."),
-] + [Line("Befund", f"Du triffst mit deinem Kollegen {content.display_name('Kollege')} und Tim (Ersthelfer) ein. {rest}")
-     for rest in ("Übe die 1. Minute nach SANmemo bis zum Funkspruch.", "Beginne mit der 1. Minute, danach geht der Einsatz weiter.")
-] + [Line("Befund", f"Algorithmus {v}.") for v in ("Erfüllt", "Teilweise erfüllt", "Nicht erfüllt")]
+UI_LINES = list(dict.fromkeys(Line("Befund", intro(tm, third, mode)) for tm in teams() for third in (False, True)
+                              for mode in ("minute", "full"))) \
+    + [Line("Befund", f"Algorithmus {v}.") for v in ("Erfüllt", "Teilweise erfüllt", "Nicht erfüllt")]
 
 
 def dispatch_line(scenario: Scenario) -> Line:
@@ -197,8 +213,17 @@ def _engine_literals() -> Iterator[Line]:
     """Feste Sätze im Code (Line("Wer", "Text") in backend/*.py)."""
     for path in sorted((ROOT / "backend").glob("*.py")):
         for who, text in re.findall(r'Line\("(\w+)",\s*"((?:[^"\\]|\\.)*)"\)', path.read_text(encoding="utf-8")):
-            if who in content.SPEAKERS and "{" not in text:
+            if who in content.SPEAKERS and "{" not in re.sub(r"\{(kollege|helfer)\}", "", text):
                 yield Line(who, text)
+
+
+def _teams_for(line: Line) -> list[dict[str, str] | None]:
+    """Für welche Teams ein Satz eigens vertont werden muss: Stimme oder Name hängen davon ab, wer mitkommt."""
+    roles = [r for r in content.TEAM_ROLES if line.who == r or content.PLACEHOLDER[r] in line.text]
+    if not roles:
+        return [None]
+    pool = content.team_pool()
+    return [dict(zip(roles, names)) for names in itertools.product(*([m.name for m in pool[r]] for r in roles))]
 
 
 def collect() -> list[Clip]:
@@ -207,12 +232,14 @@ def collect() -> list[Clip]:
     out: dict[str, Clip] = {}
     for sid, s in content.scenarios().items():
         for line in [dispatch_line(s), *_walk(s), *common]:
-            # Vitalwerte streuen in drei Stufen (backend/variation.py): alle Fassungen vertonen
-            fassungen = variation.all_fassungen(line.text) if line.who == "Befund" else [line.text]
-            for text in fassungen:
-                c = clip(sid, Line(line.who, text))
-                if c and c.voice.engine == "qwen":
-                    out.setdefault(c.id, c)
+            for team in _teams_for(line):   # jede Stimme im Team, jeder Name im Text
+                text = content.fill_team(line.text, team)
+                # Vitalwerte streuen in drei Stufen (backend/variation.py): alle Fassungen vertonen
+                fassungen = variation.all_fassungen(text) if line.who == "Befund" else [text]
+                for t in fassungen:
+                    c = clip(sid, Line(line.who, t), team)
+                    if c and c.voice.engine == "qwen":
+                        out.setdefault(c.id, c)
     return list(out.values())
 
 

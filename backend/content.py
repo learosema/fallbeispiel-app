@@ -10,7 +10,7 @@ from typing import Any
 import yaml
 
 CONTENT_DIR = Path(__file__).resolve().parent.parent / "content"
-SPEAKERS = ("Patient", "Kollege", "Tim", "Umstehende", "Befund", "Leitstelle", "AED", "Rettungsdienst")
+SPEAKERS = ("Patient", "Kollege", "Helfer", "Umstehende", "Befund", "Leitstelle", "AED", "Rettungsdienst")
 
 
 @dataclass(frozen=True)
@@ -86,7 +86,7 @@ class Scenario:
     orientation: dict[str, list[Variant]] = field(default_factory=dict)
     # Fallspezifische Antworten auf einzelne Smalltalk-Regeln (z. B. befinden: „Nein, es blutet immer noch!“), vor allem anderen
     smalltalk: dict[str, list[Variant]] = field(default_factory=dict)
-    team: int = 2   # 3: Tim (Ersthelfer) ist als dritte Person dabei
+    team: int = 2   # 3: eine dritte Person (Ersthilfe, Rolle „Helfer“) ist dabei
     random: dict[str, list[Any]] = field(default_factory=dict)
     request_if: list[dict[str, Any]] = field(default_factory=list)  # [{when: {begleitung: false}, required: [RTW]}]  # pro Durchlauf gewürfelte Flags, z. B. {begleitung: [true, false]}
 
@@ -118,16 +118,61 @@ def _variants(raw: Any, where: str, refused: bool = False) -> list[Variant]:
     return [Variant(_lines(raw, where), refused=refused)]
 
 
+@dataclass(frozen=True)
+class Member:
+    """Wer im Team mitkommt (voices.yaml `team:`): Rolle „Kollege“ (San) oder „Helfer“ (dritte Person, Ersthilfe)."""
+    role: str
+    name: str
+    match: str    # Regex (kleingeschrieben): so darf der Name aus der Spracherkennung kommen
+    design: str   # Stimme (Qwen VoiceDesign)
+
+
+TEAM_ROLES = ("Kollege", "Helfer")
+PLACEHOLDER = {"Kollege": "{kollege}", "Helfer": "{helfer}"}   # Namen in Fall-Texten: „{helfer} ist noch am Wagen.“
+
+
 @cache
-def team_names() -> dict[str, str]:
-    """Namen der Rollen aus voices.yaml (`roles.Kollege.name: Lukas`). Intern bleibt die Rolle „Kollege“."""
+def team_pool() -> dict[str, tuple[Member, ...]]:
+    """Alle, die mitkommen können, je Rolle; die erste Person ist die ohne Zufall (Seed 0: Tests, Musterlösungen)."""
     data = yaml.safe_load((CONTENT_DIR / "voices.yaml").read_text(encoding="utf-8")) or {}
-    return {role: d["name"] for role, d in (data.get("roles") or {}).items() if isinstance(d, dict) and d.get("name")}
+    out = {}
+    for role in TEAM_ROLES:
+        raw = (data.get("team") or {}).get(role) or []
+        if not raw:
+            raise ValueError(f"voices.yaml: team.{role} braucht mindestens eine Person")
+        members = []
+        for d in raw:
+            match = str(d.get("match") or re.escape(d["name"].lower()))
+            re.compile(match)
+            members.append(Member(role, str(d["name"]), match, str(d["design"]).strip()))
+        out[role] = tuple(members)
+    return out
 
 
-def display_name(who: str) -> str:
-    """Wie ein Sprecher angezeigt und erzählt wird („Kollege“ → „Lukas“)."""
-    return team_names().get(who, who)
+def default_team() -> dict[str, str]:
+    return {role: members[0].name for role, members in team_pool().items()}
+
+
+def member(role: str, team: dict[str, str] | None = None) -> Member | None:
+    pool = team_pool().get(role)
+    if not pool:
+        return None
+    name = (team or {}).get(role)
+    return next((m for m in pool if m.name == name), pool[0])
+
+
+def display_name(who: str, team: dict[str, str] | None = None) -> str:
+    """Wie ein Sprecher angezeigt und erzählt wird („Kollege“ → „Lukas“, „Sarah“ oder „Noa“, je nach Durchlauf)."""
+    m = member(who, team)
+    return m.name if m else who
+
+
+def fill_team(text: str, team: dict[str, str] | None = None) -> str:
+    """Platzhalter für die Namen im Text ersetzen („{helfer} ist noch am Wagen.“ → „Fiona ist noch am Wagen.“)."""
+    for role, ph in PLACEHOLDER.items():
+        if ph in text:
+            text = text.replace(ph, display_name(role, team))
+    return text
 
 
 @cache

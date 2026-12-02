@@ -68,8 +68,8 @@ skip: [hws]                  # Checklistenpunkte, die hier nicht gelten („–�
 funk_early: [was_passiert]   # zeitkritisch: Funk früh absetzen – sobald einer dieser Intents erledigt ist, schlägt der
                              # Kollege den Funk vor; früher Funk ist nicht „außer der Reihe“, „… Ende“ beendet die 1. Minute nicht
 state: {geloest: false}      # Anfangszustand eigener Flags
-team: 3                      # optional: Tim (Ersthelfer) ist als dritte Person dabei – „Tim, hol …“; Standard 2
-                             # Tim übernimmt Handgriffe nur auf Ansage, kann den Kopf halten und ist mit `tim_weg: true` unterwegs
+team: 3                      # optional: dritte Person (Ersthilfe, Rolle `Helfer`: Tim, Fiona oder Robyn) – „Fiona, hol …“; Standard 2
+                             # Die dritte Person übernimmt Handgriffe nur auf Ansage, kann den Kopf halten und ist mit `helfer_weg: true` unterwegs
 # Wird jemand im Verlauf bewusstlos ohne normale Atmung: im Ereignis `set: {bewusstlos: true, keine_normale_atmung: true}`
 # (bzw. `kreislaufstillstand: true`) – sonst lässt die App keine HLW zu
 
@@ -142,10 +142,12 @@ key_actions:                 # fallspezifische Schlüsselmaßnahmen für die Aus
     phase: full                     # gehört ins E des ABCDE – im Modus „1. Minute“ nicht geprüft (Standard: minute)
 ```
 
-Sprecher: `Patient`, `Kollege` (heißt Lukas, Name in `voices.yaml`), `Tim` (nur mit `team: 3`), `Umstehende`, `Befund`, `Leitstelle`, `AED`, `Rettungsdienst`.
+Sprecher: `Patient`, `Kollege` (Lukas, Sarah oder Noa, pro Durchlauf gewürfelt, `voices.yaml` `team:`), `Helfer` (dritte Person: Tim, Fiona oder Robyn, nur mit `team: 3`), `Umstehende`, `Befund`, `Leitstelle`, `AED`, `Rettungsdienst`.
 Text in Klammern ist eine Handlung oder Regieanweisung. Besteht eine Zeile nur daraus, wird sie erzählt
-(„Kollege: (übernimmt die HWS)“ → „Kollege übernimmt die HWS“); neben gesprochenem Text entfällt sie beim Vorlesen
+(„Kollege: (übernimmt die HWS)“ → „Sarah übernimmt die HWS“); neben gesprochenem Text entfällt sie beim Vorlesen
 („(aufgelöst) Er ist umgefallen!“ → „Er ist umgefallen!“). Handlungen daher als eigene Zeile schreiben.
+Namen aus dem Team im Text als Platzhalter: `"{helfer} ist noch am Wagen."` (in Anführungszeichen, sonst liest YAML `{…}`
+als Objekt). Nie „Lukas“ oder „Tim“ fest hineinschreiben – wer mitkommt, wird gewürfelt; für Noa und Robyn keine Pronomen.
 Enthält ein Text `: `, muss er in Anführungszeichen stehen: `- Befund: "Lage: sicher"`.
 
 **Zufall pro Durchlauf** (`backend/variation.py`, Seed aus dem Browser; Tests und Lösungen: kein Zufall):

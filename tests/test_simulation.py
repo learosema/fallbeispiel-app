@@ -1352,7 +1352,7 @@ def test_stopped_dangerous_attempt_is_listed_but_keeps_the_verdict(clf):
     assert run.turns[0].mistakes == ["Ohne Atemschutz in den Imbisswagen (Verdacht auf CO) gehen wollen"]
     res = evaluate.evaluate(run)
     assert res["improve"][0].startswith("Vermeiden: Ohne Atemschutz")
-    assert any("vom Kollegen gestoppt" in c for c in res["course"])
+    assert any("(von Lukas gestoppt)" in c for c in res["course"])
 
 
 def test_spo2_rises_slowly_under_oxygen():
