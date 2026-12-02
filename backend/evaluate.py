@@ -159,7 +159,8 @@ def check_funk(run: Run) -> dict[str, Any]:
     # nach einer Verschlechterung kann mehr nötig werden (erst RTW, dann NEF dazu)
     escalated = [r for k, _ in run.fired for r in s.events[k].request if r not in s.request_required]
     lacking = [r for r in s.request_required if r not in requested]
-    extra = [r for r in requested if r not in s.request_required + s.request_optional + escalated]
+    # eine weitere San-Streife (Verstärkung) nachzufordern ist nie falsch
+    extra = [r for r in requested if r not in s.request_required + s.request_optional + escalated + ["STREIFE"]]
     if lacking:
         problems.append("Nachforderung unpassend: " + ", ".join(lacking) + " fehlt")
     late = sorted({r for r in escalated if r not in requested})
@@ -526,11 +527,20 @@ def evaluate(run: Run, embedder=None) -> dict[str, Any]:
                     key=lambda it: (0 if it.get("critical") else 1 if it["id"] == "warn" else 2, it["status"] != MISSING))
     vague = vague_findings(run, embedder)
     improve = [it.get("improve") or it["label"] + (f" ({it['note']})" if it["note"] else "") for it in issues][:4]
+    # gefährliche Versuche, die der Kollege gestoppt hat: ganz oben unter „Verbessern“, das Urteil bleibt (Lea, 02.12.2026)
+    mistakes: list[tuple[str, float]] = []
+    for t in run.turns:
+        for m in t.mistakes:
+            if m not in [x for x, _ in mistakes]:
+                mistakes.append((m, t.t))
+    improve = [f"Vermeiden: {m}" for m, _ in mistakes] + improve
     improve += after_tip
     alone_s = sum((b if b is not None else total) - a for a, b in run.alone)
     course = []
     if run.died_at is not None:
         course.append(f"Patient verstorben nach {fmt(run.died_at)}")
+    for m, at in mistakes:
+        course.append(f"{m} nach {fmt(at)} (vom Kollegen gestoppt)")
     if wrong_cpr is not None:
         course.append(f"HLW bei wacher bzw. normal atmender Person versucht nach {fmt(wrong_cpr.t)} (vom Kollegen gestoppt)")
     if run.alone:

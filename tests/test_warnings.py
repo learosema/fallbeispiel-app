@@ -134,3 +134,9 @@ def test_shock_position_in_heart_failure_needs_correcting(clf):
     assert any("Brodeln" in l.text for t in run.turns for l in t.lines)
     [w] = lagerung(run)
     assert w["status"] == evaluate.MISSING
+
+
+def test_untreated_pulmonary_embolism_ends_in_cardiac_arrest(clf):
+    run = run_at(clf, "k-atemnot", [(10, "hallo"), (430, None), (440, "ich beginne mit der herzdruckmassage")])
+    assert any("schnappende Atemzüge" in l.text for t in run.turns for l in t.lines)
+    assert "hlw" not in run.turns[-1].refused

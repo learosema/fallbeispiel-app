@@ -1338,3 +1338,18 @@ def test_entering_the_co_van_is_stopped(clf, text):
                                         ("Wir bringen sie hier raus aus dem Rauch", "reingehen")])
 def test_entering_no_false_hits(clf, text, wrong):
     assert wrong not in {h.intent for h in clf.classify(text)}
+
+
+@pytest.mark.parametrize("text,expect", [("wir brauchen die polizei", ["Polizei"]), ("bitte eine polizeistreife", ["Polizei"]),
+                                         ("wir brauchen eine zweite streife", ["Streife"]),
+                                         ("wir benötigen verstärkung", ["Streife"])])
+def test_streife_means_san_team_unless_police(text, expect):
+    assert engine.detect_resources(text) == expect
+
+
+def test_stopped_dangerous_attempt_is_listed_but_keeps_the_verdict(clf):
+    run = play(clf, "k-imbiss", ["Ich gehe rein und hole den Mann raus"])
+    assert run.turns[0].mistakes == ["Ohne Atemschutz in den Imbisswagen (Verdacht auf CO) gehen wollen"]
+    res = evaluate.evaluate(run)
+    assert res["improve"][0].startswith("Vermeiden: Ohne Atemschutz")
+    assert any("vom Kollegen gestoppt" in c for c in res["course"])

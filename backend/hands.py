@@ -261,7 +261,7 @@ def by_third(v: Variant, it: Intent, state: dict[str, Any]) -> Variant:
         own_say = list(alt.say) if alt else []
         say = [Line("Befund", l.text.replace("Du ", "Tim ").replace("du ", "Tim ")) for l in own_say] + \
               [l for l in say if not is_narration(l)]
-    return Variant(say, v.when, v.set, v.refused)
+    return Variant(say, v.when, v.set, v.refused, v.mistake)
 
 
 def own(v: Variant, it: Intent, state: dict[str, Any]) -> Variant:
@@ -271,4 +271,4 @@ def own(v: Variant, it: Intent, state: dict[str, Any]) -> Variant:
         from .engine import pick  # Zirkelimport vermeiden
         alt = pick(it.self_say, state)
         say = list(alt.say) if alt else []
-    return Variant(say, v.when, v.set, v.refused)
+    return Variant(say, v.when, v.set, v.refused, v.mistake)

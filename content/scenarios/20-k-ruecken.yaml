@@ -101,6 +101,7 @@ responses:
     - Patient: Hm. Besser als Sitzen.
   behandlungsraum:
     - refused: true
+      mistake: Patienten mit Verdacht auf ein lebensbedrohliches C-Problem laufen lassen wollen
       say:
         - Kollege: Laufen? Auf keinen Fall. Der bleibt hier ganz ruhig, bis der Rettungsdienst da ist.
   nicht_aufstehen:

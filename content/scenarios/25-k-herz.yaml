@@ -113,6 +113,7 @@ responses:
     - Patient: (nickt) Ich … kann eh nicht.
   behandlungsraum:
     - refused: true
+      mistake: Patientin im Schock laufen lassen wollen
       say:
         - Kollege: Laufen lassen wir sie nicht. Sie bleibt ganz ruhig hier, bis der Notarzt da ist.
   brechbeutel:

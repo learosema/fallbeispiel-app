@@ -25,6 +25,7 @@ class Variant:
     when: dict[str, Any] = field(default_factory=dict)
     set: dict[str, Any] = field(default_factory=dict)
     refused: bool = False   # Maßnahme wird abgelehnt/nicht ausgeführt („Er atmet doch normal“) – zählt nicht als erledigt
+    mistake: str = ""       # gefährlicher Versuch (vom Kollegen gestoppt): steht in der Auswertung unter „Verbessern“
 
 
 @dataclass
@@ -105,12 +106,12 @@ def _variants(raw: Any, where: str, refused: bool = False) -> list[Variant]:
     """Akzeptiert entweder eine Liste von Zeilen oder eine Liste von Varianten mit say/when/set/refused."""
     if raw is None:
         return []
-    keys = ("say", "set", "when", "refused")
+    keys = ("say", "set", "when", "refused", "mistake")
     if isinstance(raw, dict) and any(k in raw for k in keys):
         raw = [raw]
     if isinstance(raw, list) and raw and isinstance(raw[0], dict) and any(k in raw[0] for k in keys):
         return [Variant(_lines(v.get("say"), where), dict(v.get("when") or {}), dict(v.get("set") or {}),
-                        bool(v.get("refused", refused))) for v in raw]
+                        bool(v.get("refused", refused)), str(v.get("mistake") or "")) for v in raw]
     return [Variant(_lines(raw, where), refused=refused)]
 
 
@@ -269,7 +270,7 @@ def _load_scenario(path: Path) -> Scenario:
             raise ValueError(f"{path.name}: Antwort für unbekannten Intent {iid!r}")
         responses[iid] = _variants(raw, f"{path.name}.responses.{iid}")
     events = []
-    flags = set(d.get("state") or {}) | {"angefordert_" + r for r in ("rtw", "nef", "ktw", "polizei", "feuerwehr")}  # setzt der Funk
+    flags = set(d.get("state") or {}) | {"angefordert_" + r for r in ("rtw", "nef", "ktw", "polizei", "streife", "feuerwehr")}  # setzt der Funk
     for raw in list((d.get("responses") or {}).values()) + [d.get("events") or []]:
         for v in raw if isinstance(raw, list) else []:
             if isinstance(v, dict):
