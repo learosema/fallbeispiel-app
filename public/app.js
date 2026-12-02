@@ -16,6 +16,7 @@
 
   // ---------- Zustand ----------
   let SCENARIOS = [];
+  let runSeed = 0;
   let scenario = null;
   let mode = "minute";    // "minute" = nur 1. Minute, "full" = ganzer Fall
   let busy = false;
@@ -197,6 +198,7 @@
     $("handsfree").checked = settings.handsfree;
     keepAwake();
     const dispatch = s.dispatch.replace(/^Einsatzmeldung:\s*/, "Einsatzmeldung: ");
+    runSeed = 1 + Math.floor(Math.random() * 2147483000);   // Zufall pro Durchlauf (Begleitung, Vitalwerte)
     const team = s.team === 3 ? "deinem Kollegen Lukas und Tim (Ersthelfer)" : "deinem Kollegen Lukas";
     const intro = mode === "minute"
       ? `Du triffst mit ${team} ein (Funkrufname ${settings.callsign}, Leitstelle ${settings.dispatcher}). Übe die 1. Minute nach SANmemo bis zum Funkspruch.`
@@ -498,7 +500,7 @@
   }
 
   // ---------- Backend ----------
-  const payload = () => ({ scenario: scenario.id, mode, callsign: settings.callsign, dispatcher: settings.dispatcher, tips: settings.tips !== false, log: [...userLog] });
+  const payload = () => ({ scenario: scenario.id, mode, callsign: settings.callsign, dispatcher: settings.dispatcher, tips: settings.tips !== false, seed: runSeed, log: [...userLog] });
   async function api(path, body = payload()) {
     const res = await fetch(path, {
       method: "POST",

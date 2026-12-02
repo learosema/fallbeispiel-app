@@ -18,7 +18,7 @@ from typing import Any, Iterable, Iterator
 
 import yaml
 
-from . import content
+from . import content, variation
 from .content import Line, Scenario
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -174,6 +174,11 @@ def _walk(obj: Any, seen: set[int] | None = None) -> Iterator[Line]:
     seen.add(id(obj))
     if isinstance(obj, Line):
         yield obj
+    elif isinstance(obj, content.Variant) and obj.trend:
+        for val in variation.trend_values(obj.trend):   # jeder Wert des Trends ein eigener Satz
+            for l in obj.say:
+                yield Line(l.who, l.text.replace("{wert}", str(val)))
+        yield from _walk(obj.set, seen)
     elif dataclasses.is_dataclass(obj) and not isinstance(obj, type):
         for f in dataclasses.fields(obj):
             yield from _walk(getattr(obj, f.name), seen)
@@ -202,9 +207,12 @@ def collect() -> list[Clip]:
     out: dict[str, Clip] = {}
     for sid, s in content.scenarios().items():
         for line in [dispatch_line(s), *_walk(s), *common]:
-            c = clip(sid, line)
-            if c and c.voice.engine == "qwen":
-                out.setdefault(c.id, c)
+            # Vitalwerte streuen in drei Stufen (backend/variation.py): alle Fassungen vertonen
+            fassungen = variation.all_fassungen(line.text) if line.who == "Befund" else [line.text]
+            for text in fassungen:
+                c = clip(sid, Line(line.who, text))
+                if c and c.voice.engine == "qwen":
+                    out.setdefault(c.id, c)
     return list(out.values())
 
 

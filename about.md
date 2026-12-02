@@ -296,6 +296,20 @@ Bitte nicht „wegoptimieren“ – im Zweifel nachfragen.
     bei „Hexenschuss“ und Herz abgelehnt (nicht laufen lassen).
   - Patientinnen: Lea fand die App zu männerlastig (19 von 25). Motorrad, CO-Imbiss und Herz haben jetzt eine Patientin;
     bestehende, schon vertonte Fälle bleiben vorerst.
+- **Zufall, Entlassen, Streife (Lea, 02.12.2026, Entwurf):**
+  - **Zufall pro Durchlauf** (`backend/variation.py`): Der Browser würfelt beim Fallstart einen Seed. Gewürfelte Flags
+    im Fall (`random: {begleitung: [true, false]}`, bisher nur Hyperventilation). Vitalwerte in Befund-Zeilen um eine
+    Stufe verschoben (Puls ±6, RR ±8/5, SpO2 ±1, AF ±2, BZ ±8) – alle drei Fassungen werden vertont. SpO2 steigt unter
+    Sauerstoff langsam (`trend`), wo Sauerstoff richtig ist (beide Asthma-Fälle, Sturz Fahrgeschäft, Atemnot am
+    Weihnachtsmarkt, Herz). Seed 0 (Tests, Lösungen): kein Zufall.
+  - **Vor Ort entlassen** (`entlassen`): beendet den Fall statt der Übergabe. Bewertet werden Meldung an die
+    Einsatzleitung (Funk mit „entlassen“), Aufklärung mit Hinweisen, Dokumentation (`dokumentation`) und Einweisung der
+    Begleitperson (`begleitung_einweisen`). Ohne Begleitung lehnt Lukas ab, dann ist ein RTW Pflicht (`request: if:`).
+  - **Streife:** „Streife“ allein, „zweiter Trupp“, „Verstärkung“ = eigener San-Trupp (nie überflüssig);
+    „Polizei(streife)“ = Polizei.
+  - **Gestoppte gefährliche Versuche** (`mistake:` an einer Variante): „Vermeiden: …“ ganz oben unter „Verbessern“ und
+    im Verlauf, das Urteil bleibt.
+  - **Atemnot am Weihnachtsmarkt:** ohne Nachforderung nach 7 min Kreislaufstillstand, dann HLW (Lea).
 - **Trupp mit Namen (Lea, 01./02.12.2026):** Der Kollege heißt **Lukas** (fester Name in `voices.yaml`, damit die
   Clips passen; intern bleibt die Rolle `Kollege`). „Lukas, …“ wirkt wie „Kollege, …“, andere Namen vorn bleiben
   Umstehende. In Fällen mit `team: 3` ist **Tim** (Ersthelfer) dabei: „Tim, …“ (die Anrede gilt auch für die folgenden

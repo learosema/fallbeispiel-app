@@ -73,7 +73,8 @@ responses:
       say:
         - Befund: SpO2 90 %.
     - say:
-        - Befund: SpO2 94 % unter Sauerstoff.
+        - Befund: SpO2 {wert} % unter Sauerstoff.
+      trend: {since: sauerstoff, from: 91, to: 94, every: 30}   # steigt langsam unter Sauerstoff (Lea, 02.12.2026)
   auskultation:
     - Befund: Beidseits exspiratorisches Pfeifen und Giemen, verlängertes Ausatmen.
   halsvenen:

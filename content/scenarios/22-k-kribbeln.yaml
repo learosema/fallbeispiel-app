@@ -4,7 +4,7 @@ group: Komplexe Fallbeispiele
 letter: B
 title: Kribbeln und Atemnot im Stadion
 teaser: Wieder nur Panik – oder doch nicht?
-dispatch: "Funkmeldung Millerntor: Junge Frau auf der Gegengerade, Atemnot, Hände kribbeln, Freund ist bei ihr."
+dispatch: "Funkmeldung Millerntor: Junge Frau auf der Gegengerade, Atemnot, die Hände kribbeln."
 debrief_notes: >
   Jule (19) hat nach einem Streit mit ihrem Freund eine Hyperventilation: schnelle, tiefe Atmung, Kribbeln um den Mund
   und in den Händen, Pfötchenstellung, Angst. Das Gegenstück zur „Atemnot am Weihnachtsmarkt“: Hier stimmt der erste
@@ -12,6 +12,9 @@ debrief_notes: >
   Blutzucker normal, keine Risikofaktoren, so etwas hatte sie schon einmal. Erwartet: Sättigung messen, bevor du von
   Hyperventilation ausgehst, beruhigen, aus dem Trubel holen (am besten in den Behandlungsraum, warm und ruhig),
   Atemanweisung, gern die Hyperventilationsmaske. Mit Ruhe und Atemanweisung bessert es sich innerhalb weniger Minuten.
+  Danach entscheidet die Begleitung (wird pro Durchlauf gewürfelt): Ist ihr Freund dabei, kann sie vor Ort entlassen
+  werden – mit Meldung an die Einsatzleitung, Aufklärung („wenn es wiederkommt …“), Dokumentation und Einweisung des
+  Freundes. Ist sie allein, kommt ein RTW.
 
 reaction: abnormal      # aufgelöst, spricht in Satzfetzen → in Teambesprechung und Funkspruch nennen
 voices:
@@ -20,7 +23,13 @@ voices:
 
 conscious: true
 trauma: false
-request: {required: [], optional: [RTW]}   # ENTWURF: betreuen vor Ort / im Behandlungsraum – nachfordern nur bei Zweifel
+request:   # mit Begleitung vor Ort entlassen, allein RTW (Lea, 02.12.2026)
+  required: []
+  optional: [RTW]
+  if:
+    - when: {begleitung: false}
+      required: [RTW]
+random: {begleitung: [true, false]}   # pro Durchlauf gewürfelt
 skip: [hws]
 state: {behandlungsraum_da: true}
 
@@ -36,7 +45,11 @@ orientation:
 
 responses:
   lage_pruefen:
-    - Befund: "Gegengerade, zweite Halbzeit, laut und eng, keine akute Gefahr. Eine junge Frau, etwa zwanzig, kauert auf einer Stufe, atmet hektisch und weint. Ein junger Mann steht hilflos daneben, Leute drehen sich um."
+    - when: {begleitung: false}
+      say:
+        - Befund: "Gegengerade, zweite Halbzeit, laut und eng, keine akute Gefahr. Eine junge Frau, etwa zwanzig, kauert allein auf einer Stufe, atmet hektisch und weint. Leute drehen sich um."
+    - say:
+        - Befund: "Gegengerade, zweite Halbzeit, laut und eng, keine akute Gefahr. Eine junge Frau, etwa zwanzig, kauert auf einer Stufe, atmet hektisch und weint. Ein junger Mann steht hilflos daneben, Leute drehen sich um."
   platz_schaffen:
     - Umstehende: (die Leute rücken ein Stück ab)
   abschirmen:
@@ -53,9 +66,17 @@ responses:
   vorstellen:
     - Patient: (atmet hektisch) Hilfe … ich krieg … keine Luft!
   was_passiert:
-    - Umstehende: Wir haben uns gestritten, voll laut. Und dann hat sie auf einmal so geatmet und angefangen zu zittern. Das ist meine Schuld, oder?
+    - when: {begleitung: false}
+      say:
+        - Patient: Mein Freund … hat Schluss gemacht … am Telefon. Und dann … ging das los.
+    - say:
+        - Umstehende: Wir haben uns gestritten, voll laut. Und dann hat sie auf einmal so geatmet und angefangen zu zittern. Das ist meine Schuld, oder?
   symptombeginn:
-    - Umstehende: Vor so zehn Minuten.
+    - when: {begleitung: false}
+      say:
+        - Patient: Zehn Minuten … vielleicht.
+    - say:
+        - Umstehende: Vor so zehn Minuten.
   beschwerden_fragen:
     - Patient: Keine Luft … Herz rast … und die Hände … und der Mund … alles kribbelt!
   schmerz_beschreiben:
@@ -153,13 +174,41 @@ responses:
   sample_vorerkrankung:
     - Patient: Das hatte ich … schon mal. Vor dem Abi.
   sample_mahlzeit:
-    - Umstehende: Vor dem Spiel 'ne Wurst. Sie hat nichts getrunken, also Alkohol, mein ich.
+    - when: {begleitung: false}
+      say:
+        - Patient: Vor dem Spiel … 'ne Wurst. Kein Alkohol.
+    - say:
+        - Umstehende: Vor dem Spiel 'ne Wurst. Sie hat nichts getrunken, also Alkohol, mein ich.
   sample_risiko:
     - Patient: Rauch nicht … nix.
   sample:
     - Patient: Keine Allergien, keine Medikamente. Das hatte ich schon mal … vor dem Abi.
   aufklaeren:
-    - Patient: Okay … und wenn es nicht besser wird?
+    - Patient: Okay. Wenn es wiederkommt, melde ich mich bei euch.
+  entlassen:
+    - when: {begleitung: false}
+      refused: true
+      say:
+        - Kollege: Allein schicken wir sie nicht nach Hause. Lass uns einen RTW holen.
+    - when: {spo2: false}
+      refused: true
+      say:
+        - Kollege: Erst messen wir noch die Sättigung.
+    - when: {atemanweisung: false, beruhigt: false}
+      refused: true
+      say:
+        - Kollege: Noch nicht, es geht ihr ja noch nicht besser.
+    - say:
+        - Patient: Danke … es geht wieder.
+        - Befund: (Jule geht mit ihrem Freund nach Hause.)
+      set: {entlassen: true}
+  begleitung_einweisen:
+    - when: {begleitung: false}
+      refused: true
+      say:
+        - Kollege: Hier ist doch niemand von ihr.
+    - say:
+        - Umstehende: Okay. Ich bleib heute bei ihr. Und wenn es wieder losgeht, ruf ich euch an.
   reevaluation:
     - when: {atemanweisung: true}
       say:
@@ -175,7 +224,6 @@ events:
     when: {atemanweisung: false, beruhigt: false}
     say:
       - Patient: (verkrampft die Hände) Meine Finger … ich kann die nicht … bewegen! Ich sterbe!
-      - Umstehende: Was hat sie denn?!
     expect: {any: [atemanweisung, beruhigen, rueckatmung], within: 30, label: "Auf die Panik reagiert (beruhigen, Atemanweisung)"}
   - at: 150
     when: {atemanweisung: false, beruhigt: false, im_raum: false}
@@ -184,6 +232,9 @@ events:
     expect: {any: [abschirmen, behandlungsraum, platz_schaffen, aus_gefahr_bringen], within: 30, label: "Ruhe geschaffen (abschirmen, Behandlungsraum)"}
 
 silence:
+  - when: {atemanweisung: false, begleitung: false}
+    say:
+      - Patient: (hechelt) Bitte … sagt doch was!
   - when: {atemanweisung: false}
     say:
       - Patient: (hechelt) Bitte … sagt doch was!

@@ -1450,6 +1450,49 @@ reingehen:  # in einen Gefahrenbereich hineingehen (Imbisswagen mit CO) – Eige
       say:
         - Kollege: Wohin denn? Wir bleiben hier beim Patienten.
 
+entlassen:  # vor Ort entlassen statt Übergabe – z. B. Hyperventilation mit Begleitung (Lea, 02.12.2026)
+  label: Vor Ort entlassen
+  exclusive: true
+  overrides: [aufklaeren]   # „Sie können jetzt nach Hause gehen“ ist Entlassen, nicht Aufklärung
+  patterns:
+    - entlass\w*
+    - (sie|du) (können|kannst|dürfen|darfst) (?:(?!nicht\b|nur\b)\w+ ){0,5}(nach hause|gehen|wieder gehen|wieder los)\b
+    - wir lassen (sie|dich) (?:(?!nicht\b)\w+ ){0,3}(gehen|nach hause)\b
+    - verbleib\w* vor ort
+  examples:
+    - Sie können jetzt mit Ihrem Freund nach Hause gehen
+  default:
+    - refused: true
+      say:
+        - Kollege: Entlassen? Dafür ist es zu ernst. Das muss sich der Rettungsdienst ansehen.
+
+dokumentation:  # Einsatzprotokoll – gehört zum Entlassen dazu
+  label: Einsatz dokumentiert
+  hands: true   # Handgriff: nicht, wer gerade die HWS hält oder drückt
+  self:
+    - Befund: (Das Einsatzprotokoll ist ausgefüllt.)
+  patterns:
+    - dokumentier\w*|dokumentation|einsatzprotokoll|einsatzbericht|patientenprotokoll
+    - protokoll (\w+ ){0,2}(aus|ausfüllen|schreiben|fertig|machen)\b
+    - (fülle|schreibe|mache|füll|schreib|mach) (\w+ ){0,3}(das |ein |den )?protokoll
+  examples:
+    - Ich fülle noch das Einsatzprotokoll aus
+  default:
+    - Kollege: (füllt das Einsatzprotokoll aus)
+
+begleitung_einweisen:  # Begleitperson weiß, worauf sie achten soll (beim Entlassen)
+  label: Begleitperson eingewiesen
+  exclusive: true
+  overrides: [aufklaeren]   # „Bleiben Sie bei ihr, und wenn …, melden Sie sich“ richtet sich an die Begleitung
+  patterns:
+    - (passen sie|pass du|passt du|achten sie|achte|achtet) (\w+ ){0,5}(auf sie|auf ihn|darauf|auf ihre freundin|auf ihren freund)
+    - bleiben sie (\w+ ){0,3}bei (ihr|ihm)|lassen sie (sie|ihn) (\w+ ){0,2}nicht allein
+    - (wenn|falls) (sie|er) wieder (\w+ ){0,3}(schnell atmet|kribbel\w*|schlechter wird|anfängt)
+  examples:
+    - Bleiben Sie heute bei ihr, und wenn sie wieder so schnell atmet, melden Sie sich bei uns
+  default:
+    - Umstehende: (nickt) Okay.
+
 seitenlage:
   label: Stabile Seitenlage
   hands: true   # Handgriff: nicht, wer gerade die HWS hält oder drückt
@@ -1663,6 +1706,7 @@ aufklaeren:
     - (wir empfehlen|ich empfehle|ich rate|ich würde (ihnen|dir) raten)
     - risiko
     - nach hause
+    - (wenn|falls) (es|das) wieder(kommt| kommt| anfängt| auftritt)|melden sie sich (\w+ ){0,3}(bei uns|beim hausarzt|bei ihrem hausarzt)|hausarzt
     - lass\w* (sie |du )?(sich |dich )?(\w+ ){0,2}(untersuchen|anschauen|ansehen|checken|durchchecken)
     - (arzt|ärztin|klinik|krankenhaus|notarzt)\w* (\w+ ){0,4}(ansehen|anschauen|abklären|untersuchen|angucken)
     - muss sich (ein|eine|der|die) (arzt|ärztin)

@@ -77,7 +77,8 @@ responses:
       say:
         - Befund: SpO2 88 %.
     - say:
-        - Befund: SpO2 93 % unter Sauerstoff.
+        - Befund: SpO2 {wert} % unter Sauerstoff.
+      trend: {since: sauerstoff, from: 89, to: 93, every: 30}   # steigt langsam unter Sauerstoff (Lea, 02.12.2026)
   auskultation:
     - Befund: Rechts deutlich abgeschwächtes Atemgeräusch. Prellmarke am rechten Brustkorb.
   thorax:
