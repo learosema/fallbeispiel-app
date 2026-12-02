@@ -12,7 +12,7 @@ from typing import Any, Protocol
 
 from . import hands, variation
 from .classifier import Hit, normalize
-from .content import Line, Scenario, Variant, algorithm, intents, smalltalk
+from .content import Line, Scenario, Variant, algorithm, fill_team, intents, smalltalk
 
 ARRIVAL_SECONDS = 480  # Rettungsdienst trifft ca. 8 Minuten nach der Nachforderung ein
 SILENCE_SECONDS = 30   # so lange ohne Äußerung, dann meldet sich der (wache) Patient
@@ -105,6 +105,7 @@ class Run:
     alone: list[tuple[float, float | None]] = field(default_factory=list)  # Zeiträume, in denen der Patient allein war
     died_at: float | None = None            # Nettozeit, zu der der Patient verstorben ist
     swaps: list[float] = field(default_factory=list)  # Rollenwechsel bei der HLW (wer drückt), auch automatische
+    team: dict[str, str] = field(default_factory=dict)  # wer mitkommt: {"Kollege": "Sarah", "Helfer": "Robyn"}
 
 
 _team_close_matrix: dict[int, Any] = {}
@@ -451,6 +452,7 @@ def replay(scenario: Scenario, mode: str, settings: Settings, log: list[dict[str
     for key, options in scenario.random.items():   # gewürfelte Flags (Begleitung ja/nein …)
         state[key] = variation.choose(settings.seed, key, options)
     vital_step = variation.step(settings.seed)
+    team = variation.team(settings.seed)
     first: dict[str, tuple[int, int]] = {}
     first_t: dict[str, float] = {}
     fired: dict[int, int] = {}  # Ereignis → wie oft schon ausgelöst
@@ -745,7 +747,7 @@ def replay(scenario: Scenario, mode: str, settings: Settings, log: list[dict[str
         if not hits and not lines and not tick:
             lines.append(rotate("_fallback", smalltalk().fallback))
         seen: set[Line] = set()
-        lines = [Line(l.who, _fill(l.text, settings)) for l in lines]
+        lines = [Line(l.who, fill_team(_fill(l.text, settings), team)) for l in lines]
         if vital_step:
             lines = [Line(l.who, variation.scatter(l.text, vital_step)) if l.who == "Befund" else l for l in lines]
         lines = [l for l in lines if not (l in seen or seen.add(l))]
@@ -762,7 +764,7 @@ def replay(scenario: Scenario, mode: str, settings: Settings, log: list[dict[str
         extra.append(last_said + SILENCE_SECONDS)
     nxt = None if state.get("verstorben") else _next_event_at(scenario, state, fired, first_t, now, extra)
     return Run(scenario, mode, settings, turns, state, first, first_t, bool(state.get("_beendet")),
-               nxt, fired_log, ended_at, alone, died_at, swaps)
+               nxt, fired_log, ended_at, alone, died_at, swaps, team)
 
 
 def _due(ev, count: int, first_t: dict[str, float]) -> float | None:

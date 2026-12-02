@@ -1,7 +1,7 @@
 """Wer macht's – und wer hat gerade die Hände voll (HWS halten, Herzdruckmassage)? Siehe backend/hands.py."""
 import pytest
 
-from backend import content, engine, evaluate, hands
+from backend import content, engine, evaluate, hands, variation
 from backend.classifier import IntentClassifier, normalize
 
 
@@ -216,7 +216,7 @@ def test_other_names_are_still_bystanders():
     assert hands.actors("Uwe, holen Sie bitte die Decke")[-1][2] != hands.COLLEAGUE
 
 
-# ---------- Tim: dritte Person, nur in Fällen mit `team: 3` ----------
+# ---------- Dritte Person (Tim, Fiona oder Robyn), nur in Fällen mit `team: 3` ----------
 
 def play3(sid, lines):
     clf = IntentClassifier(use_embeddings=False)
@@ -231,7 +231,7 @@ def test_tim_is_addressed_by_name():
 def test_tim_only_where_the_case_has_him():
     run = play3("basis-sturz", ["Tim, übernimm bitte den Kopf"])
     assert run.turns[0].refused == ["hws_manuell"]
-    assert any("nicht dabei" in l.text for l in run.turns[0].lines)
+    assert any("nur zu zweit" in l.text for l in run.turns[0].lines)
 
 
 def test_tim_holds_the_head_and_is_bound():
@@ -243,7 +243,7 @@ def test_tim_holds_the_head_and_is_bound():
 def test_tim_narrates_what_he_does():
     run = play3("k-motorrad", ["Tim, leg ihm bitte eine Decke drüber"])
     assert run.turns[0].by == {"decke": hands.THIRD}
-    assert [l.who for l in run.turns[0].lines] == ["Tim"]
+    assert [l.who for l in run.turns[0].lines] == ["Helfer"]
 
 
 def test_tim_fetches_the_vacuum_mattress_and_comes_back():
@@ -255,4 +255,36 @@ def test_tim_fetches_the_vacuum_mattress_and_comes_back():
     clf = IntentClassifier(use_embeddings=False)
     run = engine.replay(content.scenarios()["k-motorrad"], "full", engine.Settings(), log, clf)
     assert run.turns[1].refused == ["umlagern"]         # Material noch nicht da
-    assert any(l.who == "Tim" and "zurück" in l.text for l in run.turns[2].lines)
+    assert any(l.who == "Helfer" and "zurück" in l.text for l in run.turns[2].lines)
+
+
+# ---------- Das Team wird ausgewürfelt (Lea, 02.12.2026) ----------
+
+@pytest.mark.parametrize("text, who", [("Sarah, hol bitte die Decke", hands.COLLEAGUE), ("sara kannst du die decke holen", hands.COLLEAGUE),
+                                       ("Noa, hol bitte die Decke", hands.COLLEAGUE), ("noah hol bitte die decke", hands.COLLEAGUE),
+                                       ("Fiona, hol bitte die Decke", hands.THIRD), ("Robyn, hol bitte die Decke", hands.THIRD),
+                                       ("robin hol bitte die decke", hands.THIRD)])
+def test_every_team_name_is_recognised(text, who):
+    assert hands.actors(normalize(text))[-1][2] == who
+
+
+def seed_for(kollege, helfer):
+    return next(s for s in range(1, 5000) if variation.team(s) == {"Kollege": kollege, "Helfer": helfer})
+
+
+def test_team_is_drawn_per_run():
+    assert variation.team(0) == {"Kollege": "Lukas", "Helfer": "Tim"}   # ohne Zufall: Tests, Musterlösungen
+    drawn = {tuple(variation.team(s).values()) for s in range(1, 400)}
+    assert len(drawn) == 9                                             # jede Kombination kommt vor
+
+
+def test_names_in_the_case_follow_the_team():
+    seed = seed_for("Noa", "Fiona")
+    clf = IntentClassifier(use_embeddings=False)
+    log = [{"t": 8, "text": "Fiona, hol bitte Schaufeltrage und Vakuummatratze vom Wagen"},
+           {"t": 20, "text": "Fiona, leg ihr bitte eine Decke drüber"}]
+    run = engine.replay(content.scenarios()["k-motorrad"], "full", engine.Settings(seed=seed), log, clf)
+    assert run.team == {"Kollege": "Noa", "Helfer": "Fiona"}
+    texts_ = [l.text for t in run.turns for l in t.lines]
+    assert "Fiona ist noch am Wagen." in texts_
+    assert not any("{" in t for t in texts_)

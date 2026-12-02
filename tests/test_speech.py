@@ -4,7 +4,7 @@ from pathlib import Path
 
 import pytest
 
-from backend import content, solutions, speech
+from backend import content, solutions, speech, variation
 from backend.classifier import IntentClassifier
 from backend.content import Line
 
@@ -36,6 +36,27 @@ def test_spoken_narrates_actions_and_drops_stage_directions():
     assert speech.spoken(Line("Befund", "(keine Reaktion)")) == ("Befund", "keine Reaktion")
     assert speech.spoken(Line("Umstehende", "(aufgelöst) Er ist umgefallen!")) == ("Umstehende", "Er ist umgefallen!")
     assert speech.spoken(Line("Befund", "Du triffst ein (Funkrufname EVT1). Los.")) == ("Befund", "Du triffst ein. Los.")
+
+
+def test_narration_uses_the_name_of_this_run():
+    assert speech.spoken(Line("Kollege", "(übernimmt die HWS)"), {"Kollege": "Noa"}) == ("Befund", "Noa übernimmt die HWS")
+    assert speech.spoken(Line("Helfer", "(läuft zum Wagen)"), {"Helfer": "Robyn"}) == ("Befund", "Robyn läuft zum Wagen")
+
+
+def test_every_team_member_has_an_own_voice():
+    keys = {speech.voice(None, role, {role: m.name}).key for role, pool in content.team_pool().items() for m in pool}
+    assert len(keys) == 6
+    # Lukas behält seinen Stimmschlüssel – die vorhandenen Clips bleiben gültig
+    lukas = content.team_pool()["Kollege"][0]
+    assert speech.voice(None, "Kollege").key == f"kollege-{speech._h(lukas.design)}"
+
+
+def test_intro_matches_frontend():
+    """public/app.js baut die Einleitung aus den Namen des Durchlaufs – genauso wie speech.intro (fürs Vertonen)."""
+    app = (ROOT / "public" / "app.js").read_text(encoding="utf-8")
+    assert "`${crew.Kollege} und ${crew.Helfer} (Ersthelfer*in)`" in app and "`Du triffst mit ${team} ein. " in app
+    assert speech.intro({"Kollege": "Sarah", "Helfer": "Robyn"}, True, "full") == \
+        "Du triffst mit Sarah und Robyn (Ersthelfer*in) ein. Beginne mit der 1. Minute, danach geht der Einsatz weiter."
 
 
 def test_voices():
@@ -78,3 +99,30 @@ def test_every_line_of_the_solutions_is_rendered(sid, all_clip_ids):
                 if c and c.voice.engine == "qwen" and c.id not in all_clip_ids:
                     missing.append(f"{line.who}: {line.text}")
     assert not missing, "nicht in speech.collect():\n" + "\n".join(sorted(set(missing)))
+
+
+@pytest.mark.parametrize("sid", ["k-motorrad", "basis-sturz", "bw-reanimation"])
+@pytest.mark.parametrize("kollege, helfer", [("Sarah", "Fiona"), ("Noa", "Robyn")])
+def test_every_line_is_rendered_for_other_teams(sid, kollege, helfer, all_clip_ids):
+    """Mit gewürfeltem Team: andere Stimme, andere Namen im Text – auch das muss vertont sein."""
+    seed = next(s for s in range(1, 5000) if variation.team(s) == {"Kollege": kollege, "Helfer": helfer})
+    clf = IntentClassifier(use_embeddings=False)
+    run, _ = solutions.play(sid, clf, "full", seed=seed)
+    assert run.team == {"Kollege": kollege, "Helfer": helfer}
+    missing = []
+    for turn in run.turns:
+        for line in turn.lines:
+            assert "{kollege}" not in line.text and "{helfer}" not in line.text
+            c = speech.clip(sid, line, run.team)
+            if c and c.voice.engine == "qwen" and c.id not in all_clip_ids:
+                missing.append(f"{line.who}: {line.text}")
+    assert not missing, "nicht in speech.collect():\n" + "\n".join(sorted(set(missing)))
+
+
+def test_no_fixed_team_names_in_spoken_lines():
+    """Wer mitkommt, wird gewürfelt: Namen in Texten nur als {kollege}/{helfer} (content/README.md)."""
+    names = [m.name for pool in content.team_pool().values() for m in pool]
+    rx = re.compile(r"\b(" + "|".join(names) + r")\b")
+    lines = list(speech._walk([content.smalltalk(), content.intents(), content.algorithm(), *content.scenarios().values()]))
+    lines += list(speech._engine_literals())
+    assert not [f"{l.who}: {l.text}" for l in lines if rx.search(l.text)]

@@ -1,5 +1,6 @@
 """Zufall pro Durchlauf (Lea, 02.12.2026) – reproduzierbar über einen Seed, den der Browser beim Fallstart würfelt.
 
+- `team`: wer mitkommt (Kollegin/Kollege und dritte Person, voices.yaml `team:`).
 - `choose`: gewürfelte Fall-Flags (`random: {begleitung: [true, false]}` im Fall).
 - `scatter`: Vitalwerte in den Befund-Zeilen um eine Stufe verschieben (−1, 0, +1 für den ganzen Durchlauf). Nur drei
   Stufen, damit alle Fassungen vorab vertont werden können.
@@ -23,6 +24,12 @@ def _h(seed: int, key: str) -> int:
 
 def choose(seed: int, key: str, options: list[Any]) -> Any:
     return options[0] if not seed else options[_h(seed, key) % len(options)]
+
+
+def team(seed: int) -> dict[str, str]:
+    """Wer mitkommt: {"Kollege": "Sarah", "Helfer": "Robyn"} – Seed 0: jeweils die erste Person (Lukas, Tim)."""
+    from .content import team_pool
+    return {role: choose(seed, f"team.{role}", [m.name for m in pool]) for role, pool in team_pool().items()}
 
 
 def step(seed: int) -> int:

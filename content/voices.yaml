@@ -7,12 +7,30 @@
 #
 # Patient und Umstehende stehen pro Fall in scenarios/*.yaml unter `voices:`.
 
-roles:
+# Das Team wird pro Durchlauf gewürfelt (backend/variation.py, Seed 0 = jeweils die erste Person): wer als Kollegin oder
+# Kollege (San) mitkommt und wer in Fällen mit `team: 3` als dritte Person (Ersthilfe) dabei ist. Intern heißen die Rollen
+# „Kollege“ und „Helfer“; angezeigt, erzählt und angesprochen werden die Namen. `match`: so darf der Name in der
+# Spracherkennung ankommen (Regex, kleingeschrieben). Noa und Robyn sind nichtbinär: in Texten den Namen statt Pronomen.
+team:
   Kollege:
-    name: Lukas   # so heißt der Kollege in Anzeige, Erzählung und Anrede („Lukas, hol die Decke“); fest, damit die Clips passen
-    design: A German man in his late twenties, native speaker, friendly and focused first-aid volunteer, calm but quick, natural everyday speech.
-  Tim:   # Ersthelfer, dritte Person im Trupp (nur in Fällen mit `team: 3`)
-    design: A German young man around twenty, native speaker, first-aid volunteer on one of his first shifts, eager and a little nervous, friendly, natural everyday speech. Declarative sentences end with a clearly falling intonation.
+    - name: Lukas
+      design: A German man in his late twenties, native speaker, friendly and focused first-aid volunteer, calm but quick, natural everyday speech.
+    - name: Sarah
+      match: sarah?
+      design: A German woman in her early thirties, native speaker, experienced and composed first-aid volunteer, warm but direct, natural everyday speech. Declarative sentences end with a clearly falling intonation.
+    - name: Noa
+      match: noah?
+      design: A German person in their mid-twenties with an androgynous, gender-neutral voice in a mid-range pitch, neither clearly male nor clearly female, native speaker, calm and attentive first-aid volunteer, natural everyday speech. Declarative sentences end with a clearly falling intonation.
+  Helfer:
+    - name: Tim
+      design: A German young man around twenty, native speaker, first-aid volunteer on one of his first shifts, eager and a little nervous, friendly, natural everyday speech. Declarative sentences end with a clearly falling intonation.
+    - name: Fiona
+      design: A German young woman around twenty-two, native speaker, first-aid volunteer on one of her first shifts, motivated and a little excited, friendly, natural everyday speech. Declarative sentences end with a clearly falling intonation.
+    - name: Robyn
+      match: rob[iy]nn?
+      design: A German young person around nineteen with an androgynous, gender-neutral voice in a mid-range pitch, neither clearly male nor clearly female, native speaker, first-aid volunteer on one of their first shifts, quiet, attentive and friendly, natural everyday speech. Declarative sentences end with a clearly falling intonation.
+
+roles:
   Befund:
     design: A calm, neutral German male narrator in his fifties, native speaker, clear standard pronunciation like an audiobook reader, matter-of-fact, unhurried. Declarative statements with a clearly falling intonation at the end of every sentence, never rising like a question.
   # Gerätestimme: Piper klingt synthetisch und gleichmäßig – genau richtig für einen Defi (auf dem Server erzeugt)
@@ -30,6 +48,7 @@ roles:
 
 # Referenzsatz fürs Casting, wenn eine Rolle keine eigenen Zeilen hat (sonst werden echte Zeilen der Rolle genommen)
 reference:
+  Helfer: "Mach ich! Ich hole die Sachen vom Wagen und bin gleich wieder da. Soll ich danach den Kopf halten?"
   Kollege: "Ich übernehme den Kopf und halte ihn ruhig. Die Rettungsdecke liegt neben dir. Sag Bescheid, wenn du was brauchst."
   Befund: "Atmung ruhig und regelmäßig, etwa sechzehn pro Minute, keine Atemnot. Die Haut ist blass und kühl."
   Rettungsdienst: "Rettungsdienst und Notarzt sind da. Was habt ihr bisher gemacht? Gut, wir übernehmen."

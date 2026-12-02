@@ -89,8 +89,8 @@
   }
 
   // Antwort der Simulation: eine Zeile pro Sprecher (Patient, Kollege, Umstehende, Befund, Leitstelle, AED, Rettungsdienst)
-  const WHO_CLASS = { Patient: "them", Kollege: "them kollege", Tim: "them kollege", Umstehende: "them", Befund: "sys befund", Leitstelle: "them funk", AED: "them funk", Rettungsdienst: "them kollege" };
-  const PITCH = { Patient: 1, Kollege: 0.8, Tim: 0.9, Umstehende: 1.2, Befund: 0.9, Leitstelle: 0.65, AED: 0.6, Rettungsdienst: 0.85 };
+  const WHO_CLASS = { Patient: "them", Kollege: "them kollege", Helfer: "them kollege", Umstehende: "them", Befund: "sys befund", Leitstelle: "them funk", AED: "them funk", Rettungsdienst: "them kollege" };
+  const PITCH = { Patient: 1, Kollege: 0.8, Helfer: 0.9, Umstehende: 1.2, Befund: 0.9, Leitstelle: 0.65, AED: 0.6, Rettungsdienst: 0.85 };
   function addReply(segs) {
     for (const seg of segs) {
       const li = document.createElement("li");
@@ -199,14 +199,21 @@
     keepAwake();
     const dispatch = s.dispatch.replace(/^Einsatzmeldung:\s*/, "Einsatzmeldung: ");
     runSeed = 1 + Math.floor(Math.random() * 2147483000);   // Zufall pro Durchlauf (Begleitung, Vitalwerte)
-    const team = s.team === 3 ? "deinem Kollegen Lukas und Tim (Ersthelfer)" : "deinem Kollegen Lukas";
-    const intro = mode === "minute"
-      ? `Du triffst mit ${team} ein (Funkrufname ${settings.callsign}, Leitstelle ${settings.dispatcher}). Übe die 1. Minute nach SANmemo bis zum Funkspruch.`
-      : `Du triffst mit ${team} ein. Beginne mit der 1. Minute, danach geht der Einsatz weiter.`;
     addMsg(dispatch, "sys");
-    addMsg(intro, "sys");
     // nacheinander vorlesen (speak() bricht laufende Ausgaben ab, deshalb abwarten)
     (async () => {
+      // Wer heute mitkommt, würfelt der Server aus dem Seed (Kollegin/Kollege, in manchen Fällen eine dritte Person)
+      let crew = { Kollege: "Lukas", Helfer: "Tim" };
+      try {
+        const res = await fetch(`/api/team?seed=${runSeed}`);
+        if (res.ok) crew = await res.json();
+      } catch {}
+      if (scenario !== s) return;
+      const team = s.team === 3 ? `${crew.Kollege} und ${crew.Helfer} (Ersthelfer*in)` : crew.Kollege;
+      const intro = mode === "minute"
+        ? `Du triffst mit ${team} ein (Funkrufname ${settings.callsign}, Leitstelle ${settings.dispatcher}). Übe die 1. Minute nach SANmemo bis zum Funkspruch.`
+        : `Du triffst mit ${team} ein. Beginne mit der 1. Minute, danach geht der Einsatz weiter.`;
+      addMsg(intro, "sys");
       const introClip = findClip("Befund", intro);
       for (const [text, clip] of [[dispatch, s.dispatch_audio], [intro, await introClip]]) {
         if (scenario !== s) return;

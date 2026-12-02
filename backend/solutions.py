@@ -11,7 +11,7 @@ Aufbau einer Lösung:
       - say: Ist die Einsatzstelle sicher?
         why: Erklärung, warum (optional)
         t: 120                            # Nettozeit in s (optional; sonst nach der Länge des vorigen Satzes)
-      - wait: Rettungsdienst              # warten, bis jemand spricht (oder eine bestimmte Zeile: `wait: "Tim: (kommt"`) (oder `until: 200` – bis zur Nettozeit);
+      - wait: Rettungsdienst              # warten, bis jemand spricht (oder eine bestimmte Zeile: `wait: "Helfer: (kommt"`) (oder `until: 200` – bis zur Nettozeit);
                                           # Ereignisse laufen als Takte weiter
         meanwhile: [Sätze reihum, etwa alle `pause` s (Standard PAUSE)]
         pause: 4
@@ -162,11 +162,12 @@ def build_log(scenario, steps: list[dict[str, Any]], clf, mode: str = "full",
     return log, origin
 
 
-def play(sid: str, clf, mode: str = "full") -> tuple[engine.Run, list[dict[str, Any] | None]]:
+def play(sid: str, clf, mode: str = "full", seed: int = 0) -> tuple[engine.Run, list[dict[str, Any] | None]]:
+    """Musterlösung durchspielen; `seed` würfelt nur das Abspielen (Team, Vitalwerte), der Ablauf entsteht ohne Zufall."""
     scenario = content.scenarios()[sid]
     sol = solutions()[sid]
     log, origin = build_log(scenario, sol["steps"], clf, mode, react=sol.get("react"))
-    run = engine.replay(scenario, mode, engine.Settings(tips=False), log, _CachedClassifier(clf))
+    run = engine.replay(scenario, mode, engine.Settings(tips=False, seed=seed), log, _CachedClassifier(clf))
     return run, origin
 
 

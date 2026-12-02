@@ -4,6 +4,7 @@
   POST /api/turn        Protokoll → Antwort der Simulation auf die letzte Äußerung
   POST /api/debrief     Protokoll → regelbasierte Auswertung
   POST /api/clip        Satz → URL des vorab vertonten Clips (für Texte, die das Frontend selbst vorliest)
+  GET  /api/team?seed=  wer in diesem Durchlauf mitkommt (Kollege, Helfer)
   GET  /audio/<id>.mp3  Clip (vorab vertont aus audio/clips/, Leitstelle per Piper auf Zuruf)
 
 Umgebungsvariablen: siehe README.md (INTENT_*, PRELOAD_MODEL, RATE_LIMIT, PIPER).
@@ -20,7 +21,7 @@ from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Literal
 
-from fastapi import FastAPI, HTTPException, Request
+from fastapi import FastAPI, HTTPException, Query, Request
 from fastapi.concurrency import run_in_threadpool
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import FileResponse, JSONResponse
@@ -29,7 +30,7 @@ from pydantic import BaseModel, Field, model_validator
 
 from functools import lru_cache
 
-from . import classifier, content, engine, evaluate, solutions, speech, tts_piper
+from . import classifier, content, engine, evaluate, solutions, speech, tts_piper, variation
 
 log = logging.getLogger(__name__)
 PUBLIC_DIR = Path(__file__).resolve().parent.parent / "public"
@@ -106,8 +107,8 @@ _pending_lock = threading.Lock()
 PIPER_ON = tts_piper.enabled()
 
 
-def audio_url(scenario_id: str | None, line: content.Line) -> str | None:
-    c = speech.clip(scenario_id, line)
+def audio_url(scenario_id: str | None, line: content.Line, team: dict[str, str] | None = None) -> str | None:
+    c = speech.clip(scenario_id, line, team)
     if c is None:
         return None
     if c.voice.engine == "qwen":
@@ -189,6 +190,12 @@ async def list_scenarios():
                          for s in content.scenarios().values()], headers={"Cache-Control": "no-cache"})
 
 
+@app.get("/api/team")
+async def team(seed: int = Query(default=0, ge=0, le=2**31)):
+    """Wer in diesem Durchlauf mitkommt (für die Einleitung): {"Kollege": "Sarah", "Helfer": "Robyn"}."""
+    return JSONResponse(variation.team(seed), headers={"Cache-Control": "no-cache"})
+
+
 class ClipRequest(BaseModel):
     scenario: str | None = Field(default=None, max_length=100)
     who: str = Field(max_length=40)
@@ -242,7 +249,8 @@ async def turn(req: RunRequest):
     run = await run_in_threadpool(_run, req)
     last = run.turns[-1]
     return JSONResponse({
-        "lines": [{"who": l.who, "name": content.display_name(l.who), "text": l.text, "audio": audio_url(req.scenario, l)} for l in last.lines],
+        "lines": [{"who": l.who, "name": content.display_name(l.who, run.team), "text": l.text,
+                   "audio": audio_url(req.scenario, l, run.team)} for l in last.lines],
         "ended": run.ended,
         "next_event_at": run.next_event_at,
         "intents": [h.intent for h in last.hits],

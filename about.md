@@ -310,12 +310,17 @@ Bitte nicht „wegoptimieren“ – im Zweifel nachfragen.
   - **Gestoppte gefährliche Versuche** (`mistake:` an einer Variante): „Vermeiden: …“ ganz oben unter „Verbessern“ und
     im Verlauf, das Urteil bleibt.
   - **Atemnot am Weihnachtsmarkt:** ohne Nachforderung nach 7 min Kreislaufstillstand, dann HLW (Lea).
-- **Trupp mit Namen (Lea, 01./02.12.2026):** Der Kollege heißt **Lukas** (fester Name in `voices.yaml`, damit die
-  Clips passen; intern bleibt die Rolle `Kollege`). „Lukas, …“ wirkt wie „Kollege, …“, andere Namen vorn bleiben
-  Umstehende. In Fällen mit `team: 3` ist **Tim** (Ersthelfer) dabei: „Tim, …“ (die Anrede gilt auch für die folgenden
-  Teilsätze), er kann den Kopf halten (dann gebunden), holt Material vom Wagen (`tim_weg`, ca. 2 min) und macht keine
-  HLW. Ohne `team: 3`: „Tim ist heute nicht dabei“. Motorradfall: Tim am Becken beim Drehen, holt Schaufeltrage und
-  Vakuummatratze, dann zu dritt in Seitenlage auf die Vakuummatratze (`vakuummatratze_holen`, `umlagern`, Entwurf).
+- **Trupp mit Namen, ausgewürfelt (Lea, 01./02.12.2026):** Wer mitkommt, würfelt jeder Durchlauf aus dem Seed
+  (`voices.yaml` `team:`, `variation.team`): als Kollegin/Kollege (San) **Lukas, Sarah oder Noa**, in Fällen mit
+  `team: 3` als dritte Person (Ersthilfe) **Tim, Fiona oder Robyn**. Noa und Robyn sind nichtbinär: in Texten der
+  Name statt Pronomen, Stimmen androgyn beschrieben. Seed 0 (Tests, Musterlösungen) = Lukas und Tim. Intern bleiben
+  die Rollen `Kollege` und `Helfer`; Namen in Fall-Texten als `{kollege}`/`{helfer}`. Jeder Name wird erkannt
+  („Sarah, …“, „Robin, …“ wie „Kollege, …“), auch wenn heute jemand anderes dabei ist. Jede Person hat eine eigene
+  Stimme, deshalb wird jeder Satz der Rolle in allen drei Stimmen vertont, Lukas' Clips bleiben gültig. Die Einleitung
+  holt das Team über `GET /api/team?seed=`. Die dritte Person kann den Kopf halten (dann gebunden), holt Material vom
+  Wagen (`helfer_weg`, ca. 2 min) und macht keine HLW; ohne `team: 3`: „Heute sind wir nur zu zweit.“ Motorradfall:
+  dritte Person am Becken beim Drehen, holt Schaufeltrage und Vakuummatratze, dann zu dritt in Seitenlage auf die
+  Vakuummatratze (`vakuummatratze_holen`, `umlagern`, Entwurf).
 - **Ungünstige Lagerung (Lea, 01.12.2026, Entwurf):** Schocklage bei Atemnot (Asthma, Pyro-Asthma, Atemnot am
   Weihnachtsmarkt), beim Schlaganfall (Schluckstörung) und bei Bewusstlosen mit normaler Atmung wird ausgeführt, der
   Patient meldet sich aber sofort. Wer innerhalb von 30 s umlagert (Oberkörper hoch bzw. Seitenlage), hat nichts falsch
