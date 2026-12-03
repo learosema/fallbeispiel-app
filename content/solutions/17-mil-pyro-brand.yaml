@@ -32,7 +32,7 @@ steps:
       angeschmolzene Jacke, Funken im linken Auge, leicht heiser. Verdacht auf Verbrennung zweiten Grades,
       Augenverletzung und Inhalationstrauma. Wir brauchen RTW und Notarzt. Siehst du das auch so?
   - phase: Funkspruch
-  - say: RotkreuzHamburg von EVT1, kommen.
+  - say: Leitstelle Pauli von EVT1, kommen.
   - say: >
       Wir haben hier einen Patienten, männlich, Anfang zwanzig, Verbrennung am Unterarm und Funken im Auge durch
       Pyrotechnik, leicht heiser, Verdacht auf Verbrennung zweiten Grades und Inhalationstrauma, wir benötigen RTW und

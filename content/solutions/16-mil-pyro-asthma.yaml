@@ -15,7 +15,7 @@ steps:
   - say: Bekommen Sie gut Luft? Tut das Atmen weh?
   - say: Ich schaue auf die Lippenfarbe.
   - phase: Früher Funkspruch
-  - say: RotkreuzHamburg von EVT1, kommen.
+  - say: Leitstelle Pauli von EVT1, kommen.
     why: Schwere Atemnot ist zeitkritisch.
   - say: >
       Wir haben hier eine Patientin, weiblich, Ende zwanzig, Asthmatikerin, schwere Atemnot nach Pyro-Rauch, kein Spray

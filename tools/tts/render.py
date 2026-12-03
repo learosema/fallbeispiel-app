@@ -1,4 +1,5 @@
 """Vertonung: klont alle Sätze von den Referenzstimmen (audio/voices/) mit Qwen3-TTS Base → audio/clips/<id>.mp3.
+Leitstelle und AED spricht Piper: tools/tts/render_piper.py.
 
 Fortsetzbar: Was schon da ist, wird übersprungen. Ohne Referenzclip (cast.py) wird eine Stimme ausgelassen.
 
@@ -91,15 +92,17 @@ def main() -> None:
 
     todo: dict[str, list[speech.Clip]] = defaultdict(list)
     for c in clips:
-        if c.id not in have and (not args.voice or c.voice.key in args.voice):
+        if c.voice.engine == "qwen" and c.id not in have and (not args.voice or c.voice.key in args.voice):
             todo[c.voice.key].append(c)
     no_ref = [k for k in todo if not (speech.VOICES_DIR / f"{k}.wav").exists()]
 
     if args.status:
-        total = len(clips)
-        print(f"{total - sum(map(len, todo.values()))}/{total} Clips vorhanden")
+        print(f"{len(have & {c.id for c in clips})}/{len(clips)} Clips vorhanden")
         for k, cs in sorted(todo.items(), key=lambda kv: -len(kv[1])):
             print(f"  {len(cs):4d} fehlen  {k}" + ("  (noch kein Casting)" if k in no_ref else ""))
+        piper = sum(1 for c in clips if c.voice.engine == "piper" and c.id not in have)
+        if piper:
+            print(f"  {piper:4d} fehlen  Piper (Leitstelle, AED) – tools/tts/render_piper.py")
         return
     for k in no_ref:
         print(f"überspringe {k}: kein Referenzclip – erst tools/tts/cast.py", file=sys.stderr)

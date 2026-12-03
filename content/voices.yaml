@@ -33,14 +33,14 @@ team:
 roles:
   Befund:
     design: A calm, neutral German male narrator in his fifties, native speaker, clear standard pronunciation like an audiobook reader, matter-of-fact, unhurried. Declarative statements with a clearly falling intonation at the end of every sentence, never rising like a question.
-  # Gerätestimme: Piper klingt synthetisch und gleichmäßig – genau richtig für einen Defi (auf dem Server erzeugt)
+  # Gerätestimme: Piper klingt synthetisch und gleichmäßig – genau richtig für einen Defi (tools/tts/render_piper.py)
   AED:
     engine: piper
     model: de_DE-thorsten-high
   Rettungsdienst:
     design: A German paramedic in his forties, native speaker, calm, confident and slightly hurried, professional.
-  # Die Leitstelle spricht über Digitalfunk und braucht Rufname und Leitstelle aus den Einstellungen: Piper auf dem
-  # Server, auf Zuruf erzeugt, mit Funkfilter. Piper buchstabiert Abkürzungen korrekt deutsch.
+  # Die Leitstelle spricht über Digitalfunk: Piper mit Funkfilter, vorab vertont für jeden Rufnamen und jede Leitstelle
+  # (content.CALLSIGNS, content.LEITSTELLEN; tools/tts/render_piper.py). Piper buchstabiert Abkürzungen korrekt deutsch.
   Leitstelle:
     engine: piper
     model: de_DE-kerstin-medium

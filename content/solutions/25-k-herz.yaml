@@ -14,7 +14,7 @@ steps:
     why: Übelkeit, Druck oben im Bauch, Luft schlecht – das ist weder Magen noch ein Kreislauf-Kollaps wie nach der Achterbahn.
   - say: Wie fühlt sich der Schmerz an, strahlt er irgendwohin aus?
   - phase: Früher Funkspruch
-  - say: RotkreuzHamburg von EVT1, kommen.
+  - say: RotkreuzDOM von EVT1, kommen.
   - say: >
       Wir haben hier eine Patientin, weiblich, Mitte sechzig, wach, matt, Druck im Oberbauch mit Ausstrahlung in den
       Kiefer, Atemnot, blass und kaltschweißig, Verdacht auf Herzinfarkt, wir benötigen RTW und NEF, kommen.

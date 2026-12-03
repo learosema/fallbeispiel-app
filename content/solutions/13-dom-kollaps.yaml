@@ -25,7 +25,7 @@ steps:
       Fahrgeschäft, blass, Puls langsam. Verdacht auf Kreislaufkollaps, C-Problem. Wir brauchen einen RTW zur Abklärung.
       Siehst du das auch so?
   - phase: Funkspruch
-  - say: RotkreuzHamburg von EVT1, kommen.
+  - say: RotkreuzDOM von EVT1, kommen.
   - say: >
       Wir haben hier eine Patientin, weiblich, siebzehn, nach Fahrgeschäft kurz zusammengesackt, Verdacht auf
       Kreislaufkollaps, wir benötigen einen RTW, kommen.

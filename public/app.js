@@ -4,14 +4,17 @@
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
 
   // ---------- Einstellungen ----------
-  const DEFAULTS = { rate: 1, speak: true, voices: true, handsfree: false, mode: "minute", callsign: "EVT1", dispatcher: "RotkreuzHamburg", tips: true, keepAwake: true };
+  const DEFAULTS = { rate: 1, speak: true, voices: true, handsfree: false, mode: "minute", callsign: "EVT1", tips: true, keepAwake: true };
   let settings = { ...DEFAULTS };
   try {
     settings = { ...DEFAULTS, ...JSON.parse(localStorage.getItem("settings") || "{}") };
     // Altlasten aus früheren Versionen entfernen (Browser-Key, Zugangscode für die KI-Bewertung)
-    for (const k of ["apiKey", "baseUrl", "model", "accessCode"]) delete settings[k];
+    for (const k of ["apiKey", "baseUrl", "model", "accessCode", "dispatcher"]) delete settings[k];
     localStorage.setItem("settings", JSON.stringify(settings));
   } catch {}
+  // Rufnamen gibt es nur aus der Auswahl (index.html); ein früher frei eingetippter fällt auf EVT1 zurück
+  const CALLSIGNS = [...document.querySelectorAll("#callsign option")].map((o) => o.value);
+  if (!CALLSIGNS.includes(settings.callsign)) settings.callsign = DEFAULTS.callsign;
   const saveSettings = () => { try { localStorage.setItem("settings", JSON.stringify(settings)); } catch {} };
 
   // ---------- Zustand ----------
@@ -211,7 +214,7 @@
       if (scenario !== s) return;
       const team = s.team === 3 ? `${crew.Kollege} und ${crew.Helfer} (Ersthelfer*in)` : crew.Kollege;
       const intro = mode === "minute"
-        ? `Du triffst mit ${team} ein (Funkrufname ${settings.callsign}, Leitstelle ${settings.dispatcher}). Übe die 1. Minute nach SANmemo bis zum Funkspruch.`
+        ? `Du triffst mit ${team} ein (Funkrufname ${settings.callsign}, Leitstelle ${s.leitstelle}). Übe die 1. Minute nach SANmemo bis zum Funkspruch.`
         : `Du triffst mit ${team} ein. Beginne mit der 1. Minute, danach geht der Einsatz weiter.`;
       addMsg(intro, "sys");
       const introClip = findClip("Befund", intro);
@@ -264,7 +267,7 @@
   let speechEpoch = 0;    // zählt hoch, wenn die App in den Hintergrund geht: Rest der Antwort nicht mehr vorlesen
 
   // ---------- Natürliche Stimmen: vorab vertonte Clips ----------
-  // Der Server liefert pro Zeile eine Clip-URL (Qwen3-TTS bzw. Leitstelle per Piper). Fehlt der Clip oder klappt die
+  // Der Server liefert pro Zeile eine Clip-URL (Qwen3-TTS, Leitstelle und AED mit Piper). Fehlt der Clip oder klappt die
   // Wiedergabe nicht, liest wie bisher die Browserstimme. Ein einziges <audio> für alles: iOS erlaubt Wiedergabe ohne
   // Fingertipp nur auf einem Element, das schon einmal durch einen Fingertipp gestartet wurde (unlockAudio).
   const player = new Audio();
@@ -507,7 +510,7 @@
   }
 
   // ---------- Backend ----------
-  const payload = () => ({ scenario: scenario.id, mode, callsign: settings.callsign, dispatcher: settings.dispatcher, tips: settings.tips !== false, seed: runSeed, log: [...userLog] });
+  const payload = () => ({ scenario: scenario.id, mode, callsign: settings.callsign, tips: settings.tips !== false, seed: runSeed, log: [...userLog] });
   async function api(path, body = payload()) {
     const res = await fetch(path, {
       method: "POST",
@@ -599,7 +602,6 @@
     $("tips").checked = settings.tips !== false;
     $("keepAwake").checked = settings.keepAwake !== false;
     $("callsign").value = settings.callsign;
-    $("dispatcher").value = settings.dispatcher;
     $("settings").showModal();
   }
 
@@ -613,8 +615,7 @@
       settings.voices = $("voices").checked;
       settings.tips = $("tips").checked;
       settings.keepAwake = $("keepAwake").checked;
-      settings.callsign = $("callsign").value.trim() || DEFAULTS.callsign;
-      settings.dispatcher = $("dispatcher").value.trim() || DEFAULTS.dispatcher;
+      settings.callsign = $("callsign").value || DEFAULTS.callsign;
       saveSettings();
       if (settings.keepAwake) keepAwake(); else releaseAwake();
     }

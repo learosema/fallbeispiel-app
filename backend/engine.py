@@ -6,8 +6,9 @@ die letzte Äußerung. Dieselbe Wiederholung dient später als Grundlage der Aus
 """
 from __future__ import annotations
 
+import itertools
 import re
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from typing import Any, Protocol
 
 from . import hands, variation
@@ -65,8 +66,8 @@ class Classifier(Protocol):
 
 @dataclass
 class Settings:
-    callsign: str = "EVT1"
-    dispatcher: str = "RotkreuzHamburg"
+    callsign: str = "EVT1"      # content.CALLSIGNS (die App lässt nur diese zu – alle Funksätze sind vorab vertont)
+    dispatcher: str = ""        # leer = die Leitstelle des Falls (content.Scenario.leitstelle)
     tips: bool = True   # Kollege gibt auf Nachfrage einen Tipp zum nächsten offenen Punkt der Checkliste
     seed: int = 0       # Zufall pro Durchlauf (backend/variation.py); 0 = kein Zufall
 
@@ -164,8 +165,13 @@ AFTER_FUNK = [Line("Kollege", "Gut. Dann machen wir mit der Untersuchung weiter.
 FUNK_ALREADY_ENDED = Line("Kollege", "Der Funkspruch ist schon beendet.")
 
 
-def detect_resources(text: str) -> list[str]:
+def detect_resources(text: str, callsign: str = "") -> list[str]:
+    """Nachgeforderte Kräfte. Der eigene Rufname zählt nicht mit: „… von Streife 2“ fordert keine Streife an."""
     t = normalize(text)
+    if callsign:
+        t = re.sub(r"\b(" + "|".join(_NUMBERS) + r")\b", lambda m: _NUMBERS[m.group(1)], t)
+        parts = re.findall(r"[a-zäöü]+|\d+", normalize(callsign))
+        t = re.sub(r"\b" + r"[\s-]*".join(map(re.escape, parts)) + r"\b", " ", t) if parts else t
     return [name for name, pat in RESOURCES if re.search(pat, t)]
 
 
@@ -238,6 +244,16 @@ REQUEST = re.compile(r"brauch|bräucht|benötig|anforder|nachforder|forder\w* (\
 MELDUNG = re.compile(r"verdacht|patient|männlich|weiblich|\bmann\b|\bfrau\b|jahre|\bjahrig|reanim")
 
 
+def resources_ack(resources: list[str] | tuple[str, ...]) -> Line:
+    return Line("Leitstelle", " ".join(resources) + " kommt, verstanden.")
+
+
+def resources_acks() -> list[Line]:
+    """Alle Quittungen für Nachforderungen (zum Vorab-Vertonen): Kräfte stehen immer in der Reihenfolge von RESOURCES."""
+    names = [n for n, _ in RESOURCES]
+    return [resources_ack(c) for k in range(1, len(names) + 1) for c in itertools.combinations(names, k)]
+
+
 def funk(text: str, s: Settings, state: dict[str, Any], mode: str,
          end_minute: bool = True, force: bool = False) -> tuple[list[Hit], list[Line], dict[str, Any]] | None:
     """Funkverkehr mit der Leitstelle. `force`: Der Funk ist offen und die Äußerung gehört dazu (Teil der Meldung)."""
@@ -248,7 +264,7 @@ def funk(text: str, s: Settings, state: dict[str, Any], mode: str,
     kommen = bool(re.search(r"\bkommen\b", t))
     ende = bool(re.search(r"\bende?\W*$", t)) and (has_call or state.get("funk_offen"))
     was_open = bool(state.get("funk_offen"))
-    mentioned = detect_resources(text)
+    mentioned = detect_resources(text, s.callsign)
     resources = mentioned if REQUEST.search(t) else []
     in_funk = force or has_disp or (has_call and (kommen or ende)) or (state.get("funk_offen") and (kommen or ende or mentioned))
     if not in_funk:
@@ -289,11 +305,11 @@ def funk(text: str, s: Settings, state: dict[str, Any], mode: str,
             info["ende"] = info["ende_mit_rufname"] = True
         elif resources:
             hits.append(Hit("nachforderung", 2, 1.0, "funk"))
-            lines.append(Line("Leitstelle", " ".join(resources) + " kommt, verstanden."))
+            lines.append(resources_ack(resources))
         else:
             lines.append(Line("Leitstelle", "Verstanden."))
     elif anruf:
-        lines.append(Line("Leitstelle", f"Hier {s.dispatcher}."))
+        lines.append(Line("Leitstelle", "Hier {dispatcher}."))
     if ende:
         hits.append(Hit("funk_ende", 3, 1.0, "funk"))
         state["funk_offen"] = False
@@ -452,6 +468,8 @@ def replay(scenario: Scenario, mode: str, settings: Settings, log: list[dict[str
     for key, options in scenario.random.items():   # gewürfelte Flags (Begleitung ja/nein …)
         state[key] = variation.choose(settings.seed, key, options)
     vital_step = variation.step(settings.seed)
+    if not settings.dispatcher:
+        settings = replace(settings, dispatcher=scenario.leitstelle)
     team = variation.team(settings.seed)
     first: dict[str, tuple[int, int]] = {}
     first_t: dict[str, float] = {}

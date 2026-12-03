@@ -34,7 +34,7 @@ steps:
       Gesicht, starkes Nasenbluten mit Blut im Rachen, alkoholisiert. Verdacht auf Schädel-Hirn-Trauma und
       Nasenbeinbruch. Wir brauchen einen RTW. Siehst du das auch so?
   - phase: Funkspruch
-  - say: RotkreuzHamburg von EVT1, kommen.
+  - say: RotkreuzDOM von EVT1, kommen.
   - say: >
       Wir haben hier einen Patienten, männlich, Ende zwanzig, nach Faustschlag ins Gesicht, starkes Nasenbluten, wach,
       aber leicht verwirrt, Verdacht auf Schädel-Hirn-Trauma, wir benötigen einen RTW, kommen.

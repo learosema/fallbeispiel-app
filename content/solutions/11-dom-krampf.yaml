@@ -37,7 +37,7 @@ steps:
       etwa zweieinhalb Minuten, bekannte Epilepsie, Platzwunde am Hinterkopf. Verdacht auf Krampfanfall mit
       Kopfverletzung, D-Problem. Wir brauchen einen RTW. Siehst du das auch so?
   - phase: Funkspruch
-  - say: RotkreuzHamburg von EVT1, kommen.
+  - say: RotkreuzDOM von EVT1, kommen.
   - say: >
       Wir haben hier einen Patienten, männlich, Mitte zwanzig, Krampfanfall von etwa zweieinhalb Minuten, jetzt
       schläfrig und reagiert verzögert, Platzwunde am Hinterkopf, Verdacht auf epileptischen Anfall, wir benötigen

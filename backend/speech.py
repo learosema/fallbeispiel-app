@@ -19,7 +19,7 @@ from typing import Any, Iterable, Iterator
 
 import yaml
 
-from . import content, variation
+from . import content, engine, variation
 from .content import Line, Scenario
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -39,7 +39,7 @@ LETTERS = {"A": "A", "B": "Be", "C": "Ze", "D": "De", "E": "E", "F": "Eff", "G":
 class Voice:
     key: str            # Dateiname der Referenz bzw. Teil des Clip-Hashes, z. B. "kollege-3fa2c1"
     role: str
-    engine: str         # "qwen" (vorab vertont) | "piper" (auf dem Server, auf Zuruf)
+    engine: str         # "qwen" (geklonte Stimme, GPU) | "piper" (Leitstelle, AED; CPU) – beide vorab vertont
     design: str = ""    # Beschreibung für Qwen VoiceDesign
     model: str = ""     # Piper-Stimme
     filter: str = ""    # z. B. "funk-leicht"
@@ -140,6 +140,7 @@ def for_engine(text: str, engine: str) -> str:
         # Übrige Großbuchstaben-Wörter sind Rufe („MARKUS!“) oder Wörter („DOM“) – normal schreiben
         text = re.sub(r"\b[A-ZÄÖÜ]{2,}\b", lambda m: WORDS.get(m[0], m[0].capitalize()), text)
     else:
+        text = re.sub(r"([a-zäöü])([A-ZÄÖÜ]{2,4})\b", r"\1 \2", text)  # „RotkreuzDOM“ → „Rotkreuz DOM“ → „Rotkreuz Dom“
         text = re.sub(r"\b([A-ZÄÖÜ]{2,4})(\d*)\b",
                       lambda m: (WORDS.get(m[1]) or _spell(m[1])) + (f" {m[2]}" if m[2] else ""), text)
     return re.sub(r"\s+", " ", text).strip()
@@ -210,11 +211,20 @@ def _walk(obj: Any, seen: set[int] | None = None) -> Iterator[Line]:
 
 
 def _engine_literals() -> Iterator[Line]:
-    """Feste Sätze im Code (Line("Wer", "Text") in backend/*.py)."""
+    """Feste Sätze im Code (Line("Wer", "Text") in backend/*.py) und die Quittungen der Leitstelle für Nachforderungen."""
     for path in sorted((ROOT / "backend").glob("*.py")):
         for who, text in re.findall(r'Line\("(\w+)",\s*"((?:[^"\\]|\\.)*)"\)', path.read_text(encoding="utf-8")):
-            if who in content.SPEAKERS and "{" not in re.sub(r"\{(kollege|helfer)\}", "", text):
+            if who in content.SPEAKERS and "{" not in re.sub(r"\{(kollege|helfer|callsign|dispatcher)\}", "", text):
                 yield Line(who, text)
+    yield from engine.resources_acks()
+
+
+def _funk_names(line: Line, scenario: Scenario) -> list[str]:
+    """Rufname und Leitstelle einsetzen: jeder Rufname aus content.CALLSIGNS, die Leitstelle des Falls."""
+    if "{callsign}" not in line.text and "{dispatcher}" not in line.text:
+        return [line.text]
+    text = line.text.replace("{dispatcher}", scenario.leitstelle)
+    return list(dict.fromkeys(text.replace("{callsign}", c) for c in content.CALLSIGNS))
 
 
 def _teams_for(line: Line) -> list[dict[str, str] | None]:
@@ -227,19 +237,20 @@ def _teams_for(line: Line) -> list[dict[str, str] | None]:
 
 
 def collect() -> list[Clip]:
-    """Alle vorab zu vertonenden Clips (nur Qwen-Stimmen), eindeutig nach id."""
+    """Alle vorab zu vertonenden Clips (Qwen und Piper), eindeutig nach id."""
     common = list(_walk([content.smalltalk(), content.intents(), content.algorithm()])) + list(_engine_literals()) + UI_LINES
     out: dict[str, Clip] = {}
     for sid, s in content.scenarios().items():
         for line in [dispatch_line(s), *_walk(s), *common]:
             for team in _teams_for(line):   # jede Stimme im Team, jeder Name im Text
-                text = content.fill_team(line.text, team)
-                # Vitalwerte streuen in drei Stufen (backend/variation.py): alle Fassungen vertonen
-                fassungen = variation.all_fassungen(text) if line.who == "Befund" else [text]
-                for t in fassungen:
-                    c = clip(sid, Line(line.who, t), team)
-                    if c and c.voice.engine == "qwen":
-                        out.setdefault(c.id, c)
+                for named in _funk_names(line, s):
+                    text = content.fill_team(named, team)
+                    # Vitalwerte streuen in drei Stufen (backend/variation.py): alle Fassungen vertonen
+                    fassungen = variation.all_fassungen(text) if line.who == "Befund" else [text]
+                    for t in fassungen:
+                        c = clip(sid, Line(line.who, t), team)
+                        if c:
+                            out.setdefault(c.id, c)
     return list(out.values())
 
 

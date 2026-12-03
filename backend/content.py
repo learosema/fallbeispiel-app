@@ -11,6 +11,11 @@ import yaml
 
 CONTENT_DIR = Path(__file__).resolve().parent.parent / "content"
 SPEAKERS = ("Patient", "Kollege", "Helfer", "Umstehende", "Befund", "Leitstelle", "AED", "Rettungsdienst")
+# Funk (Lea, 03.12.2026): feste Auswahl, damit alle Sätze der Leitstelle vorab vertont werden können.
+# Rufname wählt man in den Einstellungen (EVT ist Standard in Altona und Mitte, Streife gibt es auch noch);
+# die Leitstelle hängt vom Fall ab (`leitstelle:` im Fall): DOM → RotkreuzDOM, Millerntor → Leitstelle Pauli.
+CALLSIGNS = tuple(f"{prefix}{n}" for prefix in ("EVT", "Streife ") for n in range(1, 10))
+LEITSTELLEN = ("RotkreuzHamburg", "RotkreuzDOM", "Leitstelle Pauli")
 
 
 @dataclass(frozen=True)
@@ -84,6 +89,7 @@ class Scenario:
     patient_smalltalk: list[Variant] = field(default_factory=list)
     # Orientierung in Teilen (person, ort, zeit, situation): „Wie heißen Sie?“ beantwortet nur den Namen
     orientation: dict[str, list[Variant]] = field(default_factory=dict)
+    leitstelle: str = LEITSTELLEN[0]  # wen man anfunkt (content.LEITSTELLEN)
     # Fallspezifische Antworten auf einzelne Smalltalk-Regeln (z. B. befinden: „Nein, es blutet immer noch!“), vor allem anderen
     smalltalk: dict[str, list[Variant]] = field(default_factory=dict)
     team: int = 2   # 3: eine dritte Person (Ersthilfe, Rolle „Helfer“) ist dabei
@@ -353,9 +359,13 @@ def _load_scenario(path: Path) -> Scenario:
         if ref not in known:
             raise ValueError(f"{path.name}: funk_early: unbekannter Intent {ref!r}")
     req = d.get("request") or {}
+    leitstelle = d.get("leitstelle", LEITSTELLEN[0])
+    if leitstelle not in LEITSTELLEN:
+        raise ValueError(f"{path.name}: leitstelle: {leitstelle!r} (erlaubt: {', '.join(LEITSTELLEN)})")
     return Scenario(
         id=sid,
-        meta={k: d.get(k) for k in ("id", "group", "letter", "title", "teaser", "dispatch")} | {"group": d.get("group", "Grundlagen"), "team": int(d.get("team", 2))},
+        meta={k: d.get(k) for k in ("id", "group", "letter", "title", "teaser", "dispatch")}
+             | {"group": d.get("group", "Grundlagen"), "team": int(d.get("team", 2)), "leitstelle": leitstelle},
         conscious=bool(d.get("conscious", True)),
         trauma=bool(d.get("trauma", False)),
         bleeding=bool(d.get("bleeding", False)),
@@ -379,6 +389,7 @@ def _load_scenario(path: Path) -> Scenario:
         patient_smalltalk=_optional_lines(d, "patient_smalltalk", path.name) or [],
         smalltalk=st_over,
         orientation=_orientation(d, path.name),
+        leitstelle=leitstelle,
     )
 
 

@@ -15,7 +15,7 @@ steps:
   - say: Bitte bleiben Sie sitzen und stehen Sie nicht auf. Sie gehen jetzt nicht auf Ihren Posten.
     why: Absolute Ruhe. Jede Anstrengung kann den Riss in der Schlagader vergrößern.
   - phase: Früher Funkspruch
-  - say: RotkreuzHamburg von EVT1, kommen.
+  - say: Leitstelle Pauli von EVT1, kommen.
     why: Vernichtungsschmerz plus blasse, kaltschweißige Haut – nicht bis zum Ende der 1. Minute warten.
   - say: >
       Wir haben hier einen Patienten, männlich, Ende fünfzig, wach, plötzlicher reißender Schmerz zwischen den

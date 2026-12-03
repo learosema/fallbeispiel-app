@@ -11,7 +11,7 @@ steps:
   - phase: Ansprechen
   - say: Hallo, wir sind vom DRK. Was ist passiert?
   - phase: Früher Funkspruch
-  - say: RotkreuzHamburg von EVT1, kommen.
+  - say: RotkreuzDOM von EVT1, kommen.
     why: Der Kollege liegt im Wagen. Ohne Atemschutz geht niemand hinein – das kann nur die Feuerwehr.
   - say: >
       Wir haben hier einen Imbisswagen mit Gasheizung, eine Person liegt im Wagen, eine Patientin weiblich, Mitte vierzig,

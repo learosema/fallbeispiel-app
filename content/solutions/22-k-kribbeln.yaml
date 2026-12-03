@@ -27,7 +27,7 @@ steps:
       messen wir gleich. Den Rettungsdienst brauchen wir erst einmal nicht, wir bringen sie in den Behandlungsraum. Siehst
       du das auch so?
   - phase: Funkspruch
-  - say: RotkreuzHamburg von EVT1, kommen.
+  - say: Leitstelle Pauli von EVT1, kommen.
   - say: >
       Wir haben hier eine Patientin, weiblich, etwa zwanzig, wach, aufgelöst, schnelle Atmung, Kribbeln in den Händen,
       Verdacht auf Hyperventilation, wir versorgen sie im Behandlungsraum, kommen.
@@ -67,7 +67,7 @@ steps:
   - say: Bleiben Sie heute bei ihr, und wenn sie wieder so schnell atmet, melden Sie sich bei uns.
     why: Die Begleitperson weiß, worauf sie achten soll.
   - say: Ich fülle noch das Einsatzprotokoll aus.
-  - say: RotkreuzHamburg von EVT1, kommen.
+  - say: Leitstelle Pauli von EVT1, kommen.
   - say: Meldung zu unserer Patientin, Hyperventilation, jetzt beschwerdefrei, sie wird in Begleitung vor Ort entlassen, kommen.
   - say: EVT1 Ende.
   - say: Sie können jetzt mit Ihrem Freund nach Hause gehen. Gute Besserung!
