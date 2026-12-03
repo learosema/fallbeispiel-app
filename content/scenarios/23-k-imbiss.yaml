@@ -18,6 +18,9 @@ reaction: abnormal      # etwas verlangsamt → in Teambesprechung und Funkspruc
 voices:
   Patient: A 45-year-old woman from Hamburg with a slight Turkish accent, native-level German speaker, tired and dazed, holds his head, speaks slowly. Declarative sentences end with a clearly falling intonation.
   Umstehende: A German woman in her sixties, native German speaker, runs the neighbouring candy stall, worried and quick. Declarative sentences end with a clearly falling intonation.
+  # Referenz fürs Casting selbst vorgegeben: „Da liegt doch noch jemand drin!“ wurde zu „jemand'n drin“ (Lea)
+  reference:
+    Umstehende: "Bei der Kälte haben die den ganzen Tag die Tür zu und den Heizer an. Ich steh hier nebenan am Süßigkeitenstand."
 
 conscious: true
 trauma: false

@@ -20,7 +20,7 @@ team:
       design: A German woman in her early thirties, native speaker, experienced and composed first-aid volunteer, warm but direct, natural everyday speech. Declarative sentences end with a clearly falling intonation.
     - name: Noa
       match: noah?
-      design: A German person in their mid-twenties with an androgynous, gender-neutral voice in a mid-range pitch, neither clearly male nor clearly female, native speaker, calm and attentive first-aid volunteer, natural everyday speech. Declarative sentences end with a clearly falling intonation.
+      design: A German nonbinary person in their mid-twenties with a soft androgynous voice that leans slightly feminine, mid-range pitch, native speaker, calm and attentive first-aid volunteer, natural everyday speech. Declarative sentences end with a clearly falling intonation.
   Helfer:
     - name: Tim
       design: A German young man around twenty, native speaker, first-aid volunteer on one of his first shifts, eager and a little nervous, friendly, natural everyday speech. Declarative sentences end with a clearly falling intonation.
@@ -28,7 +28,7 @@ team:
       design: A German young woman around twenty-two, native speaker, first-aid volunteer on one of her first shifts, motivated and a little excited, friendly, natural everyday speech. Declarative sentences end with a clearly falling intonation.
     - name: Robyn
       match: rob[iy]nn?
-      design: A German young person around nineteen with an androgynous, gender-neutral voice in a mid-range pitch, neither clearly male nor clearly female, native speaker, first-aid volunteer on one of their first shifts, quiet, attentive and friendly, natural everyday speech. Declarative sentences end with a clearly falling intonation.
+      design: A German young person around nineteen with an androgynous, gender-neutral voice in a mid-range pitch, neither clearly male nor clearly female, native speaker, first-aid volunteer on one of their first shifts, quiet, attentive and friendly, relaxed natural everyday speech with even, unexaggerated stress on words. Declarative sentences end with a clearly falling intonation.
 
 roles:
   Befund:

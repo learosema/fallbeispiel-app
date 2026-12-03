@@ -18,8 +18,11 @@ debrief_notes: >
 
 reaction: abnormal      # aufgelöst, spricht in Satzfetzen → in Teambesprechung und Funkspruch nennen
 voices:
-  Patient: A 19-year-old German woman, native German speaker, breathing fast and frightened, crying a little, speaks in short bursts between breaths. Declarative sentences end with a clearly falling intonation. Speaks standard German with a native German accent, no English or American accent.
+  Patient: A 19-year-old German woman from Hamburg, native German speaker with standard German pronunciation and no English accent, breathing fast and frightened, crying a little, speaks in short phrases between breaths. Declarative sentences end with a clearly falling intonation.
   Umstehende: A German young man around twenty, native German speaker, the patient's boyfriend, guilty and nervous, talks too much. Declarative sentences end with a clearly falling intonation. Speaks standard German with a native German accent, no English or American accent.
+  # Referenz fürs Casting selbst vorgegeben: ihre Zeilen sind kurz und voller Pausen, daraus wurde ein englischer Akzent (Lea)
+  reference:
+    Patient: "Mir kribbelt alles, die Hände und um den Mund. Ich krieg keine Luft. Das hatte ich schon mal, vor dem Abi."
 
 conscious: true
 trauma: false

@@ -1,0 +1,6 @@
+{
+ "role": "Patient",
+ "scenario": "k-herz",
+ "design": "A 66-year-old German woman from Hamburg, native German speaker, a fairground showwoman, weak and frightened, short of breath, speaks quietly in short sentences. Declarative sentences end with a clearly falling intonation.",
+ "label": "Take 1"
+}
