@@ -18,7 +18,7 @@ debrief_notes: >
 
 reaction: normal
 voices:
-  Patient: A 58-year-old German man from Hamburg, native German speaker, gruff and downplaying, in pain, breathing through the pain between sentences. Declarative sentences end with a clearly falling intonation.
+  Patient: A 58-year-old German man from Hamburg, native German speaker, in severe tearing pain that he tries to downplay, strained and pressed voice, gruff, short pained breaths and small groans between sentences. Declarative sentences end with a clearly falling intonation.
   Umstehende: A German woman in her fifties from Hamburg, native German speaker, the kiosk manager, brisk and practical, worried underneath. Declarative sentences end with a clearly falling intonation.
   reference:
     Patient: "Das ist nur der Rücken. Hab ich schon mal gehabt. Gebt mir eine Tablette, dann geht das wieder."

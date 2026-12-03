@@ -19,6 +19,9 @@ reaction: abnormal      # ängstlich und matt → in Teambesprechung und Funkspr
 voices:
   Patient: A 66-year-old German woman from Hamburg, native German speaker, a fairground showwoman, weak and frightened, short of breath, speaks quietly in short sentences. Declarative sentences end with a clearly falling intonation.
   Umstehende: A German man in his late sixties from Hamburg, native German speaker, the patient's husband who runs the ride with her, worried but practical. Declarative sentences end with a clearly falling intonation.
+  # Referenz fürs Casting selbst vorgegeben: mit vielen „…“ kippt die Stimme ins Amerikanische (Lea)
+  reference:
+    Patient: "Mir ist so schlecht, und es wird immer schlimmer. Hier oben drückt es. Ich hab im Kassenhäuschen am Riesenrad gesessen."
 
 conscious: true
 trauma: false

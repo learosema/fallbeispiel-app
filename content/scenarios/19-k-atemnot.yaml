@@ -17,8 +17,11 @@ debrief_notes: >
 
 reaction: abnormal      # ängstlich, spricht in kurzen Sätzen → in Teambesprechung und Funkspruch nennen
 voices:
-  Patient: A 26-year-old German woman, native German speaker, short of breath and frightened, speaks in short gasps between breaths. Declarative sentences end with a clearly falling intonation. Speaks standard German with a native German accent, no English or American accent.
+  Patient: A 26-year-old German woman from Hamburg, native German speaker with standard German pronunciation and no English accent, short of breath and frightened, speaks in short phrases between breaths. Declarative sentences end with a clearly falling intonation.
   Umstehende: A German woman in her mid twenties, native German speaker, the patient's friend, trying to sound calm, a bit dismissive at first, then worried. Declarative sentences end with a clearly falling intonation. Speaks standard German with a native German accent, no English or American accent.
+  # Referenz fürs Casting selbst vorgegeben: ihre Zeilen sind kurz und voller Pausen, daraus wurde ein englischer Akzent (Lea)
+  reference:
+    Patient: "Ich krieg so schlecht Luft. Das kam ganz plötzlich, am Glühweinstand. Ich hab manchmal Panikattacken, aber das hier ist anders."
 
 conscious: true
 trauma: false

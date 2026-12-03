@@ -1,0 +1,6 @@
+{
+ "role": "Patient",
+ "scenario": "k-atemnot",
+ "design": "A 26-year-old German woman from Hamburg, native German speaker with standard German pronunciation and no English accent, short of breath and frightened, speaks in short phrases between breaths. Declarative sentences end with a clearly falling intonation.",
+ "label": "Take 2"
+}
