@@ -32,7 +32,7 @@ steps:
       Viel Alkohol, Treppensturz mit Kopfanprall, erbrochen. Verdacht auf Alkoholintoxikation und
       Schädel-Hirn-Trauma, D-Problem. Wir brauchen einen RTW. Siehst du das auch so?
   - phase: Funkspruch
-  - say: RotkreuzHamburg von EVT1, kommen.
+  - say: Leitstelle Pauli von EVT1, kommen.
   - say: >
       Wir haben hier einen Patienten, männlich, Mitte dreißig, stark alkoholisiert, Treppensturz mit Kopfanprall,
       eingetrübt, reagiert nur auf lautes Ansprechen, Verdacht auf Schädel-Hirn-Trauma, wir benötigen einen RTW, kommen.

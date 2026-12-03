@@ -11,7 +11,7 @@ steps:
   - say: Ich schaue nach einer bedrohlichen Blutung.
     why: x zuerst – das dauert nur Sekunden, danach sofort funken.
   - phase: Früher Funkspruch
-  - say: RotkreuzHamburg von EVT1, kommen.
+  - say: RotkreuzDOM von EVT1, kommen.
     why: Polytrauma ist zeitkritisch – die Nachforderung inklusive Notarzt sofort bestätigen.
   - say: >
       Wir haben hier einen Patienten, männlich, Anfang dreißig, Sturz aus etwa vier Metern aus einem Fahrgeschäft,
@@ -70,7 +70,7 @@ steps:
       - Wir bleiben bei Ihnen. Bitte nicht bewegen, der Notarzt ist gleich da.
       - Ich messe noch einmal die Sättigung.
   - phase: Nachmeldung an die Leitstelle
-  - say: RotkreuzHamburg von EVT1, kommen.
+  - say: RotkreuzDOM von EVT1, kommen.
     why: Der Zustand hat sich deutlich verschlechtert (gestaute Halsvenen, Verdacht auf Spannungspneumothorax) – das gehört nachgemeldet, damit der Notarzt vorbereitet ist.
   - say: Nachmeldung zu unserem Patienten, zunehmende Atemnot, jetzt gestaute Halsvenen, Verdacht auf Spannungspneumothorax, kommen.
   - say: EVT1 Ende.

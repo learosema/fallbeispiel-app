@@ -4,7 +4,7 @@ from pathlib import Path
 
 import pytest
 
-from backend import content, solutions, speech, variation
+from backend import content, engine, solutions, speech, variation
 from backend.classifier import IntentClassifier
 from backend.content import Line
 
@@ -29,6 +29,8 @@ def test_sprechfassung_qwen(raw, said):
 def test_piper_spells_callsign_and_abbreviations():
     said = speech.for_engine("EVT1 von RotkreuzHamburg, verstanden, RTW und NEF kommen.", "piper")
     assert said == "E Fau Te 1 von Rotkreuz Hamburg, verstanden, Er Te We und Neff kommen."
+    assert speech.for_engine("Hier RotkreuzDOM.", "piper") == "Hier Rotkreuz Dom."
+    assert speech.for_engine("Streife 3 von Leitstelle Pauli", "piper") == "Streife 3 von Leitstelle Pauli"
 
 
 def test_spoken_narrates_actions_and_drops_stage_directions():
@@ -96,7 +98,7 @@ def test_every_line_of_the_solutions_is_rendered(sid, all_clip_ids):
         for turn in run.turns:
             for line in turn.lines:
                 c = speech.clip(sid, line)
-                if c and c.voice.engine == "qwen" and c.id not in all_clip_ids:
+                if c and c.id not in all_clip_ids:
                     missing.append(f"{line.who}: {line.text}")
     assert not missing, "nicht in speech.collect():\n" + "\n".join(sorted(set(missing)))
 
@@ -114,7 +116,7 @@ def test_every_line_is_rendered_for_other_teams(sid, kollege, helfer, all_clip_i
         for line in turn.lines:
             assert "{kollege}" not in line.text and "{helfer}" not in line.text
             c = speech.clip(sid, line, run.team)
-            if c and c.voice.engine == "qwen" and c.id not in all_clip_ids:
+            if c and c.id not in all_clip_ids:
                 missing.append(f"{line.who}: {line.text}")
     assert not missing, "nicht in speech.collect():\n" + "\n".join(sorted(set(missing)))
 
@@ -126,3 +128,35 @@ def test_no_fixed_team_names_in_spoken_lines():
     lines = list(speech._walk([content.smalltalk(), content.intents(), content.algorithm(), *content.scenarios().values()]))
     lines += list(speech._engine_literals())
     assert not [f"{l.who}: {l.text}" for l in lines if rx.search(l.text)]
+
+
+@pytest.mark.parametrize("callsign", content.CALLSIGNS)
+def test_every_leitstelle_line_is_rendered(callsign, all_clip_ids):
+    """Jeder Rufname aus der Auswahl, jede Leitstelle: Anruf, Funkdisziplin und Nachforderungen sind vorab vertont."""
+    clf = IntentClassifier(use_embeddings=False)
+    missing = []
+    for sid in ("basis-sturz", "dom-krampf", "mil-alkohol"):
+        s = content.scenarios()[sid]
+        run = engine.replay(s, "minute", engine.Settings(callsign=callsign), [
+            {"t": 5, "text": f"{s.leitstelle} von {callsign} kommen"},
+            {"t": 10, "text": "männlicher Patient, 60 Jahre, wir brauchen RTW, NEF, Polizei und noch eine Streife"},
+        ], clf)
+        lines = [l for t in run.turns for l in t.lines if l.who == "Leitstelle"]
+        lines += [Line("Leitstelle", engine.FUNK_DISCIPLINE.text.replace("{callsign}", callsign)
+                       .replace("{dispatcher}", s.leitstelle))]
+        assert len(lines) == 3
+        missing += [l.text for l in lines if speech.clip(sid, l).id not in all_clip_ids]
+    assert not missing, missing
+
+
+def test_all_collected_clips_are_on_disk():
+    """Der Server erzeugt keine Sprache mehr: Was gesprochen wird, muss als Datei da sein."""
+    missing = [f"{c.voice.role}: {c.text}" for c in speech.collect() if c.id not in speech.available()]
+    assert not missing, f"{len(missing)} Clips fehlen (make audio-piper / tools/tts/render.py):\n" + "\n".join(missing[:20])
+
+
+def test_callsign_choice_matches_backend():
+    """Die Auswahl im Einstellungsdialog ist genau content.CALLSIGNS."""
+    html = (ROOT / "public" / "index.html").read_text(encoding="utf-8")
+    select = re.search(r'<select id="callsign">(.*?)</select>', html, re.S)[1]
+    assert tuple(re.findall(r"<option>([^<]+)</option>", select)) == content.CALLSIGNS

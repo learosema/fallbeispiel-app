@@ -57,11 +57,32 @@
   <dialog id="settings" aria-labelledby="settingsHeading">
     <form method="dialog" id="settingsForm">
       <h2 id="settingsHeading">Einstellungen</h2>
+      <!-- Feste Auswahl (content.CALLSIGNS): alle Funksätze sind vorab vertont. Die Leitstelle kommt aus dem Fall. -->
       <label>Funkrufname (dein Team)
-        <input id="callsign" type="text" placeholder="EVT1" autocapitalize="off" spellcheck="false">
-      </label>
-      <label>Leitstelle
-        <input id="dispatcher" type="text" placeholder="RotkreuzHamburg" autocapitalize="off" spellcheck="false">
+        <select id="callsign">
+          <optgroup label="EVT">
+            <option>EVT1</option>
+            <option>EVT2</option>
+            <option>EVT3</option>
+            <option>EVT4</option>
+            <option>EVT5</option>
+            <option>EVT6</option>
+            <option>EVT7</option>
+            <option>EVT8</option>
+            <option>EVT9</option>
+          </optgroup>
+          <optgroup label="Streife">
+            <option>Streife 1</option>
+            <option>Streife 2</option>
+            <option>Streife 3</option>
+            <option>Streife 4</option>
+            <option>Streife 5</option>
+            <option>Streife 6</option>
+            <option>Streife 7</option>
+            <option>Streife 8</option>
+            <option>Streife 9</option>
+          </optgroup>
+        </select>
       </label>
       <!-- Label und output getrennt: ein <label> gilt immer für das erste beschriftbare Element darin, und das wäre <output> -->
       <div class="field">

@@ -189,6 +189,29 @@ def test_custom_callsigns(clf):
     assert said(run, "Leitstelle") == ["Hier Florian Hamburg."]
 
 
+@pytest.mark.parametrize("sid, leitstelle", [("basis-sturz", "RotkreuzHamburg"), ("dom-krampf", "RotkreuzDOM"),
+                                             ("k-herz", "RotkreuzDOM"), ("mil-alkohol", "Leitstelle Pauli"),
+                                             ("k-kribbeln", "Leitstelle Pauli")])
+def test_leitstelle_comes_from_the_scenario(clf, sid, leitstelle):
+    """Lea, 03.12.2026: beim DOM RotkreuzDOM, am Millerntor Leitstelle Pauli, sonst RotkreuzHamburg."""
+    s = content.scenarios()[sid]
+    assert s.leitstelle == leitstelle and s.meta["leitstelle"] == leitstelle
+    run = engine.replay(s, "minute", engine.Settings(), [{"t": 5, "text": f"{leitstelle} von EVT 1 kommen"}], clf)
+    assert said(run, "Leitstelle") == [f"Hier {leitstelle}."]
+
+
+def test_own_streife_callsign_is_not_a_request(clf):
+    """„Streife“ ist auch eine nachforderbare Kraft – der eigene Rufname „Streife 2“ fordert aber keine an."""
+    run = engine.replay(content.scenarios()["basis-sturz"], "minute", engine.Settings(callsign="Streife 2"), [
+        {"t": 5, "text": "RotkreuzHamburg von Streife zwei kommen"},
+        {"t": 10, "text": "Streife 2, männlicher Patient Ende sechzig gestürzt, Verdacht auf SHT, wir brauchen einen RTW, kommen"},
+        {"t": 20, "text": "Streife zwei Ende"},
+    ], clf)
+    assert said(run, "Leitstelle") == ["Hier RotkreuzHamburg.", "RTW kommt, verstanden."]
+    assert run.ended
+    assert engine.detect_resources("wir brauchen noch eine Streife", "Streife 2") == ["Streife"]
+
+
 def test_bleeding_control_changes_vitals(clf):
     run = play(clf, "x-kettensaege", ["ich lege sofort ein tourniquet an", "ich fühle den puls"])
     assert "112" in said(run, "Befund")[-1]

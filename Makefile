@@ -6,7 +6,7 @@ HOST ?= 127.0.0.1
 UV   := $(shell command -v uv 2>/dev/null)
 
 .DEFAULT_GOAL := help
-.PHONY: help install serve test test-fast docker check-uv voices-cast audio-status
+.PHONY: help install serve test test-fast docker check-uv voices-cast audio-status audio-piper
 TTS_PY := .venv-tts/bin/python
 
 help: ## diese Übersicht
@@ -37,6 +37,9 @@ docker: ## wie auf dem Server: im Docker-Container bauen und starten
 
 voices-cast: ## Stimmen casten: Referenzclips nach audio/voices (siehe tools/tts/README.md)
 	$(TTS_PY) tools/tts/cast.py
+
+audio-piper: check-uv ## Leitstelle und AED mit Piper vertonen (CPU, ca. 1 min)
+	uv run --group piper python tools/tts/render_piper.py
 
 audio-status: ## wie viele vertonte Clips fehlen
 	uv run python tools/tts/render.py --status

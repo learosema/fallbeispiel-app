@@ -67,7 +67,8 @@ Antwortsuche je Intent, in dieser Reihenfolge:
    Besonderes auf“; ein Test prüft jetzt jede Kombination aus Fall × Intent).
 
 Funkverkehr mit der Leitstelle (Anruf, Meldung, „… Ende“) und das Eintreffen des Rettungsdienstes ~8 Minuten nach
-der Nachforderung übernimmt die Engine selbst. Rufnamen sind in den Einstellungen änderbar.
+der Nachforderung übernimmt die Engine selbst. Den eigenen Rufnamen wählt man in den Einstellungen (EVT1–9,
+Streife 1–9), die Leitstelle hängt vom Fall ab (RotkreuzHamburg, beim DOM RotkreuzDOM, am Millerntor Leitstelle Pauli).
 
 **Eskalation** (alle Fälle, Stellen mit `# ENTWURF Eskalation` markiert – fachlich gegenlesen). Tod ohne Hilfe nur bei
 Kettensäge (4:30), Bolus (5:30), Reanimation ohne HLW (5:00), Asthma und Pyro-Asthma (7:30); sonst Verschlechterung bis

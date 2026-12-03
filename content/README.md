@@ -57,6 +57,7 @@ letter: "1."
 title: Sturz auf nasser Treppe
 teaser: Kurzbeschreibung
 dispatch: "Funkmeldung: …"   # wird vorgelesen
+leitstelle: RotkreuzDOM      # wen man anfunkt: RotkreuzHamburg (Standard), RotkreuzDOM, Leitstelle Pauli
 debrief_notes: >             # worauf es ankommt – erscheint erst nach der Auswertung, nie während des Einsatzes
   …
 conscious: true              # false → Checkliste „bewusstlos“
@@ -172,7 +173,10 @@ Jede nachgeforderte Kraft setzt ein Flag `angefordert_<kraft>` (`angefordert_feu
 kann ein Fall z. B. die Feuerwehr mit `since: angefordert_feuerwehr` eintreffen lassen.
 
 Die Leitstelle (Anruf, Meldung, „Ende“) und das Eintreffen des Rettungsdienstes ca. 8 Minuten nach der
-Nachforderung übernimmt die Engine; `{callsign}` und `{dispatcher}` werden in Texten ersetzt.
+Nachforderung übernimmt die Engine; `{callsign}` und `{dispatcher}` werden in Texten ersetzt. Wen man anfunkt,
+steht im Fall: `leitstelle: RotkreuzDOM` (erlaubt: `RotkreuzHamburg` (Standard), `RotkreuzDOM`, `Leitstelle Pauli`;
+`content.LEITSTELLEN`). Den eigenen Rufnamen wählt man in den Einstellungen aus EVT1–9 und Streife 1–9
+(`content.CALLSIGNS`). Die Auswahl ist fest, damit alle Funksätze vorab vertont sind.
 
 ## `solutions/*.yaml` – Musterlösungen
 
